@@ -103,6 +103,7 @@ table.cal{border-collapse:collapse;font-size:16px;margin:auto;background:var(--c
 .nl{position:relative;padding-top:56px;margin:8px 0}.frog{position:absolute;top:0;transform:translateX(-50%);transition:left .6s}
 .nlt{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;border-top:4px solid var(--blue);padding-top:6px}.nlt button{background:var(--soft);font-weight:800;font-size:17px;padding:0;min-height:48px}.nlt button.sel{background:var(--good);color:#fff}
 .timer:empty{display:none}
+.ltc h3{margin:0 0 4px;font-size:22px;color:var(--blue)}.ltc p{margin:0;font-size:18px;line-height:1.55}.lt{display:grid;gap:12px}.lt h2{margin:10px 0 0}.lt-b{background:var(--soft)}
 [hidden]{display:none!important}
 svg text{font-family:"Baloo 2",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -114,7 +115,7 @@ svg text{font-family:"Baloo 2",system-ui,sans-serif}
 </head>
 <body>
 <header><div class="hw">
-<div><h1>Ôn thi Toán 2 – Học kì 1</h1><div class="note" style="color:inherit">Sách Kết nối tri thức · tia số, cộng trừ có nhớ, lời văn, kg, lít, hình, đồng hồ, lịch</div></div>
+<div><h1>Ôn thi Toán 2 – Học kì 1</h1><div class="note" style="color:inherit">Sách Kết nối tri thức · ghi nhớ lý thuyết, tia số, cộng trừ có nhớ, lời văn, kg, lít, hình, đồng hồ, lịch</div></div>
 <div class="row"><a class="chip" href="../" style="color:inherit;text-decoration:none">‹ Các môn khác</a><span id="who"></span><span class="chip" id="cd"></span><span class="chip" id="tot"></span></div>
 </div></header>
 <main>
@@ -124,6 +125,9 @@ svg text{font-family:"Baloo 2",system-ui,sans-serif}
 <button class="big b2" id="bWrong"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#fff"/><path d="M18 29l7 7 14-16" stroke="#2350d8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ôn lại câu sai<small id="wn"></small></span></button>
 </div>
 <div id="me" hidden></div>
+<h2>Ghi nhớ trước khi luyện</h2>
+<p class="note">Lý thuyết ngắn gọn của từng phần, có hình minh họa, ví dụ và 3 câu hỏi nhanh để con tự kiểm tra.</p>
+<div class="row" id="lts"></div>
 <h2>8 trạm luyện tập</h2>
 <div class="grid" id="stations"></div>
 <h2>Vừa học vừa chơi</h2>
@@ -441,6 +445,65 @@ T.gio.push(
 ()=>{const h=R(13,22),m=pick([0,30,15]);const H=h-12;const C=[[H,m],[H%12+1,m],[(H+6)%12||12,m],[H,m==0?30:0]];const o=shuf(C.map(c=>c.join(':')));return mcFix(`Đồng hồ nào chỉ cùng giờ với đồng hồ điện tử <b>${h}:${String(m).padStart(2,'0')}</b>?`,o.map(s=>clock(+s.split(':')[0],+s.split(':')[1],110)),o.indexOf(`${H}:${m}`),`${h} giờ là ${H} giờ chiều hoặc tối (${h} ${M} 12 = ${H}). ${tGio(H,m)}: kim ngắn ${m?'ở gần':'chỉ'} số ${H}, kim dài chỉ số ${m==0?12:m/5}.`)},
 ()=>{const w=R(0,6);const ty=R(0,2);const k=ty==0?1:ty==1?-1:R(2,4);const r=(w+k+7)%7;const q=ty==0?'Ngày mai':ty==1?'Hôm qua':`${k} ngày nữa`;return mc(`Hôm nay là <b>${W[w]}</b>. ${q} là thứ mấy?`,W[r],[W[(r+1)%7],W[(r+6)%7],W[(r+2)%7]],`Thứ tự trong tuần: Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật. ${q} là ${W[r]}.`)});
 /* mcFix với đáp án xáo trộn: sửa chỉ số */
+/* ---------- GHI NHỚ: lý thuyết từng trạm ---------- */
+function colFig(a,b,op,r,note){const d=s=>String(s).padStart(3,' ').split('');const X=[60,90,120];let t='';const row=(arr,y,c)=>arr.forEach((ch,i)=>{if(ch.trim())t+=`<text x="${X[i]}" y="${y}" font-size="30" font-weight="800" text-anchor="middle" fill="${c||'currentColor'}" stroke="none">${ch}</text>`});
+row(d(a),40);row(d(b),78);t+=`<text x="28" y="62" font-size="30" font-weight="800" fill="#ff5a4e" stroke="none">${op=='+'?'+':'−'}</text><line x1="40" y1="90" x2="138" y2="90"/>`;row(d(r),126,'#2350d8');if(note)t+=`<text x="150" y="40" font-size="15" font-weight="700" fill="#ff5a4e" stroke="none">${note}</text>`;return svgw(240,138,t)}
+const box2=(a,b,c)=>`<span class="tag ok">${a}</span> ${b} <span class="tag no">${c}</span>`;
+const GHI={
+so:{t:'Số và tia số',c:[
+['Chục và đơn vị','Số có hai chữ số gồm <b>chục</b> (chữ số bên trái) và <b>đơn vị</b> (chữ số bên phải).<br>Ví dụ: <b>45</b> gồm 4 chục và 5 đơn vị, viết là 45 = 40 + 5.',svgw(260,80,`${[0,1,2,3].map(i=>`<rect x="${10+i*22}" y="10" width="16" height="60" rx="3" fill="#2350d8" stroke="none"/>`).join('')}${[0,1,2,3,4].map(i=>`<circle cx="${130+i*24}" cy="40" r="9" fill="#ff5a4e" stroke="none"/>`).join('')}${tx(50,80,'4 chục',14)}${tx(178,80,'5 đơn vị',14)}`)],
+['Đọc số cho đúng','21, 31, … đọc là “<b>mốt</b>”: 21 → hai mươi mốt.<br>Hàng đơn vị là 5 đọc là “<b>lăm</b>”: 15 → mười lăm, 35 → ba mươi lăm.<br>Hàng đơn vị là 4 có thể đọc “<b>tư</b>”: 54 → năm mươi tư.<br>Chữ số 7 viết là “<b>bảy</b>”, không viết “bẩy”.'],
+['Liền trước, liền sau','Số <b>liền sau</b> = thêm 1. Số <b>liền trước</b> = bớt 1.<br>Ví dụ: 39 → liền sau là 40, liền trước là 38.<br>Số tròn chục: 10, 20, 30, … 90 (hàng đơn vị là 0).',nline([37,38,39,40,41,42,43],[])],
+['Tia số','Các số trên tia số cách đều nhau và lớn dần từ trái sang phải. Tìm khoảng cách giữa hai số cạnh nhau để điền số còn thiếu.',nline([10,20,30,40,50,60,70],[3])],
+['So sánh, sắp xếp','So sánh <b>hàng chục</b> trước. Nếu hàng chục bằng nhau thì so <b>hàng đơn vị</b>.<br>Ví dụ: 58 &lt; 61 (vì 5 &lt; 6); 47 &gt; 43 (vì 7 &gt; 3).<br>Tăng dần: bé → lớn. Giảm dần: lớn → bé.'],
+['Số chẵn, số lẻ','Số <b>chẵn</b> có hàng đơn vị là 0, 2, 4, 6, 8. Số <b>lẻ</b> có hàng đơn vị là 1, 3, 5, 7, 9.<br>Số lớn nhất có hai chữ số: 99. Số bé nhất có hai chữ số: 10. Số tròn chục lớn nhất có hai chữ số: 90.']],
+q:[mcFix('Số gồm 6 chục và 3 đơn vị là:',['36','63','603','9'],1,'6 chục là 60, 3 đơn vị là 3: 63.'),mcFix('Số 25 đọc là:',['Hai mươi năm','Hai năm','Hai mươi lăm','Hai lăm'],2,'Hàng đơn vị là 5 đọc là “lăm”.',null,{txt:1}),mcFix('Số liền trước của 70 là:',['71','69','60','80'],1,'Liền trước = bớt 1: 70 – 1 = 69.')]},
+bang:{t:'Bảng cộng, trừ qua 10',c:[
+['Cộng qua 10: “làm tròn 10”','Tách số thứ hai để cộng cho đủ 10 trước.<br><b>8 + 5</b> = 8 + 2 + 3 = 10 + 3 = <b>13</b>.',svgw(300,70,`${[...Array(8)].map((_,i)=>`<circle cx="${18+i*24}" cy="22" r="9" fill="#2350d8" stroke="none"/>`).join('')}${[0,1].map(i=>`<circle cx="${18+(8+i)*24}" cy="22" r="9" fill="#ff5a4e" stroke="none"/>`).join('')}${[0,1,2].map(i=>`<circle cx="${18+i*24}" cy="52" r="9" fill="#ff5a4e" stroke="none"/>`).join('')}${tx(150,58,'10 + 3 = 13',16)}`)],
+['Trừ qua 10: “về 10”','Tách số trừ để trừ về 10 trước.<br><b>13 − 5</b> = 13 − 3 − 2 = 10 − 2 = <b>8</b>.'],
+['Cộng và trừ là “anh em”','Biết <b>8 + 5 = 13</b> thì biết luôn <b>13 − 5 = 8</b> và <b>13 − 8 = 5</b>.<br>Khi trừ khó, hãy nghĩ: “số nào cộng với 5 được 13?”'],
+['Đổi chỗ các số hạng','<b>6 + 9 = 9 + 6 = 15</b>. Đổi chỗ hai số hạng thì tổng không đổi, nên cộng số lớn với số bé sẽ nhẩm nhanh hơn.']],
+q:[mcFix('7 + 6 = ?',['12','13','14','11'],1,'7 + 3 = 10, 10 + 3 = 13.'),mcFix('14 − 6 = ?',['7','9','8','10'],2,'14 − 4 = 10, 10 − 2 = 8.'),mcFix('Biết 9 + 4 = 13. Vậy 13 − 9 = ?',['4','9','13','5'],0,'Cộng, trừ là “anh em”: 13 − 9 = 4.')]},
+tinh:{t:'Cộng, trừ có nhớ trong phạm vi 100',c:[
+['Đặt tính','Viết các số <b>thẳng cột</b>: đơn vị dưới đơn vị, chục dưới chục. Kẻ gạch ngang rồi tính <b>từ phải sang trái</b> (hàng đơn vị trước).'],
+['Cộng có nhớ','<b>27 + 46</b>: 7 + 6 = 13, viết 3 nhớ 1. 2 + 4 = 6, thêm 1 bằng 7, viết 7. Kết quả <b>73</b>.',colFig(27,46,'+',73,'nhớ 1')],
+['Trừ có nhớ','<b>52 − 17</b>: 2 không trừ được 7, lấy 12 − 7 = 5, viết 5 nhớ 1. 1 thêm 1 bằng 2; 5 − 2 = 3, viết 3. Kết quả <b>35</b>.',colFig(52,17,'-',35,'nhớ 1')],
+['Tính lần lượt','Có nhiều phép tính thì tính <b>từ trái sang phải</b>: 35 − 6 + 21 = 29 + 21 = 50.'],
+['Tự kiểm tra','Thử lại phép trừ bằng phép cộng: 52 − 17 = 35 vì <b>35 + 17 = 52</b>.<br>Lỗi hay gặp: <b>quên nhớ 1</b> (27 + 46 ra 63 là sai).']],
+q:[mcFix('38 + 25 = ?',['53','63','513','73'],1,'8 + 5 = 13, viết 3 nhớ 1; 3 + 2 + 1 = 6. Được 63.'),mcFix('61 − 16 = ?',['55','45','47','35'],1,'11 − 6 = 5, nhớ 1; 6 − 2 = 4. Được 45.'),mcFix('Khi đặt tính, ta tính từ đâu?',['Từ trái sang phải','Từ phải sang trái (hàng đơn vị trước)','Hàng nào trước cũng được'],1,'Luôn tính hàng đơn vị trước, từ phải sang trái.',null,{txt:1})]},
+tp:{t:'Tên gọi trong phép tính',c:[
+['Phép cộng','<b>Số hạng + Số hạng = Tổng</b><br>Ví dụ: 25 + 18 = 43. 25 và 18 là số hạng, 43 là tổng. “25 + 18” cũng gọi là tổng.',svgw(280,70,`${tx(45,30,'25',26)}${tx(85,30,'+',26)}${tx(125,30,'18',26)}${tx(165,30,'=',26)}${tx(210,30,'43',26)}${tx(45,60,'số hạng',13)}${tx(125,60,'số hạng',13)}${tx(210,60,'tổng',13)}`)],
+['Phép trừ','<b>Số bị trừ − Số trừ = Hiệu</b><br>Ví dụ: 42 − 9 = 33. 42 là số bị trừ, 9 là số trừ, 33 là hiệu.',svgw(280,70,`${tx(45,30,'42',26)}${tx(85,30,'−',26)}${tx(125,30,'9',26)}${tx(165,30,'=',26)}${tx(210,30,'33',26)}${tx(45,60,'số bị trừ',13)}${tx(125,60,'số trừ',13)}${tx(210,60,'hiệu',13)}`)],
+['Tìm số chưa biết','<b>Số hạng</b> chưa biết = Tổng − Số hạng kia: ? + 18 = 43 → 43 − 18 = 25.<br><b>Số bị trừ</b> = Hiệu + Số trừ: ? − 28 = 22 → 22 + 28 = 50.<br><b>Số trừ</b> = Số bị trừ − Hiệu: 50 − ? = 22 → 50 − 22 = 28.'],
+['“Tổng của”, “hiệu của”','“Tổng của 46 và 15” → làm phép cộng: 46 + 15 = 61.<br>“Hiệu của 53 và 17” → làm phép trừ (số lớn trước): 53 − 17 = 36.']],
+q:[mcFix('Trong 37 − 32 = 5, số 37 gọi là:',['Số trừ','Hiệu','Số bị trừ','Tổng'],2,'Số đứng đầu phép trừ là số bị trừ.'),mcFix('Hiệu của 45 và 28 là:',['73','17','27','13'],1,'Hiệu → trừ: 45 − 28 = 17.'),mcFix('? + 46 = 55. Số cần điền là:',['101','19','9','11'],2,'Số hạng chưa biết = 55 − 46 = 9.')]},
+lv:{t:'Toán có lời văn',c:[
+['Ba bước giải','<b>1.</b> Đọc kỹ đề, gạch chân <b>cái đã cho</b> và <b>cái phải tìm</b>.<br><b>2.</b> Chọn phép tính cộng hay trừ.<br><b>3.</b> Viết bài giải: câu lời giải, phép tính, đáp số.'],
+['Khi nào cộng, khi nào trừ?',`<span class="tag ok">CỘNG</span> thêm, tất cả, cả hai, nhiều hơn, dài hơn, nặng hơn, lúc đầu<br><span class="tag no">TRỪ</span> bớt, bán đi, cho đi, còn lại, ít hơn, ngắn hơn, nhẹ hơn<br>Hỏi “nhiều hơn / ít hơn <b>bao nhiêu</b>” → lấy số lớn trừ số bé.`],
+['Coi chừng bẫy!','“Anh 32 tuổi, anh <b>hơn</b> em 15 tuổi. Hỏi em bao nhiêu tuổi?” → em bé hơn → <b>trừ</b>: 32 − 15 = 17.<br>“Bán 37 xe thì còn 28 xe. Hỏi <b>lúc đầu</b> có bao nhiêu?” → <b>cộng</b>: 28 + 37 = 65.<br>“2 chục” phải đổi ra 20 trước khi tính.'],
+['Trình bày bài giải','<i>Bài giải</i><br>Số gà mái nhiều hơn số gà trống là:<br>36 − 18 = 18 (con)<br>Đáp số: 18 con gà.<br>Đơn vị trong phép tính để <b>trong ngoặc</b>, ở đáp số thì <b>không</b> có ngoặc.']],
+q:[mcFix('“Bao ngô nhẹ hơn bao gạo 6 kg.” Tìm bao ngô ta làm phép:',['Cộng','Trừ'],1,'Nhẹ hơn → trừ.'),mcFix('“Bán 20 quả thì còn 15 quả. Hỏi lúc đầu có bao nhiêu quả?” Ta tính:',['20 − 15','15 + 20','20 + 20'],1,'Lúc đầu = còn lại + đã bán = 15 + 20 = 35.'),mcFix('Dòng đáp số viết đúng là:',['Đáp số: 25 (học sinh)','Đáp số: 25 học sinh','Đáp số: 25'],1,'Đáp số không để đơn vị trong ngoặc.',null,{txt:1})]},
+dl:{t:'Ki-lô-gam, lít, xăng-ti-mét',c:[
+['Ki-lô-gam (kg)','Dùng để đo vật <b>nặng</b> hay <b>nhẹ</b>. Cân đĩa <b>thăng bằng</b> thì hai bên nặng bằng nhau. Bên nào nặng hơn thì đĩa bên đó thấp xuống.',balance('Bưởi',[2,1])],
+['Lít (l)','Dùng để đo <b>lượng nước, sữa, dầu</b>… trong can, chai, xô. Ví dụ: can nước mắm 5 l.'],
+['Xăng-ti-mét (cm)','Dùng để đo <b>độ dài</b>. Đặt đầu vật ở vạch <b>0</b> của thước, đọc số ở đầu kia.',ruler(0,7)],
+['Tính có đơn vị','Tính như số bình thường rồi <b>ghi đơn vị</b> vào kết quả: 38 cm + 7 cm = <b>45 cm</b>.<br>Nếu sau chỗ chấm đã có sẵn đơn vị (… kg) thì chỉ điền số.<br>4 chục l = 40 l.'],
+['Chọn đơn vị đúng','Con gà nặng 2 <b>kg</b>. Xô đựng 10 <b>l</b> nước. Bút chì dài 15 <b>cm</b>.']],
+q:[mcFix('Bao gạo nặng 10 …',['l','kg','cm'],1,'Nặng → ki-lô-gam (kg).'),mcFix('25 kg + 8 kg = ?',['33','33 kg','23 kg','105 kg'],1,'25 + 8 = 33, ghi đơn vị: 33 kg.'),mcFix('Cân thăng bằng: bên trái là quả dưa, bên phải là quả cân 2 kg và 1 kg. Quả dưa nặng:',['2 kg','1 kg','3 kg','21 kg'],2,'2 + 1 = 3 (kg).')]},
+hinh:{t:'Hình phẳng',c:[
+['Điểm, đoạn thẳng, đường thẳng','<b>Đoạn thẳng</b> AB có hai đầu là điểm A và B. <b>Đường thẳng</b> kéo dài mãi về hai phía. <b>Đường cong</b> là nét cong.',svgw(340,80,`${ln([15,30],[90,30])}${pt([15,30],'A',0,-10)}${pt([90,30],'B',0,-10)}${tx(52,70,'đoạn thẳng AB',13)}<line x1="110" y1="30" x2="222" y2="30"/><path d="M117 24l-7 6 7 6M215 24l7 6-7 6"/>${pt([140,30],'C',0,-10)}${pt([192,30],'D',0,-10)}${tx(166,70,'đường thẳng CD',13)}<path d="M245 45C265 5 295 55 330 15"/>${tx(288,70,'đường cong',13)}`)],
+['Ba điểm thẳng hàng','Ba điểm cùng nằm trên <b>một đường thẳng</b> gọi là ba điểm thẳng hàng. Dùng thước kẻ để kiểm tra.',svgw(260,90,`<line x1="20" y1="70" x2="240" y2="20"/>${pt([30,68],'A',0,22)}${pt([130,45],'B',0,-12)}${pt([230,22],'C',0,-12)}${pt([110,85],'D',14,0)}`)],
+['Đường gấp khúc','Gồm nhiều đoạn thẳng nối tiếp nhau. <b>Độ dài</b> đường gấp khúc = <b>tổng</b> độ dài các đoạn thẳng: 5 + 8 + 6 = 19 (cm).',gapk([5,8,6],['A','B','C','D'])],
+['Hình tứ giác','Có <b>4 cạnh</b> và <b>4 đỉnh</b>. Hình vuông, hình chữ nhật cũng là hình tứ giác. Hình tam giác có 3 cạnh.',svgw(260,90,`<path d="M15 80L35 15L110 25L100 85Z"/><path d="M160 80L200 12L250 80Z"/>${tx(60,105,'',1)}`)],
+['Đếm hình không sót','Đếm <b>hình nhỏ</b> trước, rồi đếm <b>hình ghép</b> từ 2, 3 hình nhỏ. Hình bên có 3 tam giác: 2 tam giác nhỏ và 1 tam giác to.',FIG.t3]],
+q:[mcFix('Ba điểm thẳng hàng là ba điểm:',['tạo thành hình tam giác','cùng nằm trên một đường thẳng','cách xa nhau'],1,'Cùng nằm trên một đường thẳng.',null,{txt:1}),mcFix('Hình tứ giác có mấy cạnh?',['3','4','5','6'],1,'Tứ giác: 4 cạnh, 4 đỉnh.'),mcFix('Đường gấp khúc gồm các đoạn 5 cm, 6 cm, 9 cm dài:',['11 cm','15 cm','20 cm','14 cm'],2,'5 + 6 + 9 = 20 (cm).')]},
+gio:{t:'Đồng hồ và lịch',c:[
+['Kim giờ, kim phút','<b>Kim ngắn</b> chỉ giờ, <b>kim dài</b> chỉ phút. Kim dài chỉ số 12: giờ đúng. Chỉ số 3: <b>15 phút</b>. Chỉ số 6: <b>30 phút</b> (còn gọi là <b>rưỡi</b>).',`<span style="display:inline-flex;gap:8px;flex-wrap:wrap">${clock(8,0,110)}${clock(8,15,110)}${clock(8,30,110)}</span>`],
+['Giờ rưỡi','Lúc <b>8 giờ 30 phút</b> (8 giờ rưỡi), kim ngắn nằm <b>giữa số 8 và số 9</b>, kim dài chỉ số 6.'],
+['Giờ buổi chiều, tối','1 ngày có <b>24 giờ</b>. 1 giờ = <b>60 phút</b>.<br>Từ 13 giờ trở đi, lấy số giờ <b>trừ 12</b>: 15 giờ = 3 giờ chiều, 20 giờ = 8 giờ tối.<br>Đồng hồ điện tử 19:00 là 7 giờ tối.'],
+['Xem lịch','1 tuần có <b>7 ngày</b>: Thứ Hai → Chủ nhật. Cùng thứ tuần sau thì <b>cộng 7</b>: Thứ Ba ngày 22 → Thứ Ba tuần sau ngày 29.<br>Tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày. Tháng 4, 6, 9, 11 có 30 ngày. Tháng 2 có 28 hoặc 29 ngày.',cal(2026,11)]],
+q:[mcFix('Kim dài chỉ số 6, kim ngắn ở giữa số 4 và 5. Đồng hồ chỉ:',['4 giờ','5 giờ 30 phút','4 giờ 30 phút','6 giờ 4 phút'],2,'Kim dài số 6 là 30 phút; kim ngắn quá số 4: 4 giờ 30 phút.'),mcFix('17 giờ là mấy giờ chiều?',['7 giờ','5 giờ','3 giờ','17 giờ'],1,'17 − 12 = 5: 5 giờ chiều.'),mcFix('Thứ Hai là ngày 7 thì Thứ Hai tuần sau là ngày:',['8','14','13','15'],1,'Cộng 7: 7 + 7 = 14.')]}
+};
 /* ---------- chấm ---------- */
 function grade(q,u){if(u==null)return 0;switch(q.k){case 'mc':return u===q.a?1:0;case 'cmp':return u===q.a?1:0;case 'num':case 'col':return u!==''&&+u===q.a?1:0;
 case 'ds':return q.a.filter((v,i)=>u[i]===v).length/q.a.length;case 'word':return ((u.o===q.oa?1:0)+(u.v!==''&&+u.v===q.a?1:0))/2}return 0}
@@ -505,7 +568,7 @@ function sendLog(mode,label,right,total,score){if(!H)return;const tp={};(G?G.qs:
  H.log({subject:'toan',mode,label,right,total,score,secs:Math.min(3600,Math.round((Date.now()-(G&&G.t0||Date.now()))/1000)),topics:tp})}
 function home(){
  $('play').hidden=true;$('home').hidden=false;stopTimer();stopGame();G=null;
- const wk=weakList().map(x=>x.id);$('stations').innerHTML=ST.map(([id,n,d])=>`<button class="st" data-st="${id}"><span class="ic">${ICON[id]}</span><b>${n}</b>${wk.includes(id)?'<span class="need">Cần luyện thêm</span>':''}${stars(S.stars[id]||0,20)}<span>${d}</span></button>`).join('');meBox();if(H)$('who').innerHTML=H.badge();
+ const wk=weakList().map(x=>x.id);$('lts').innerHTML=ST.map(([id,n])=>`<button class="de lt-b" data-lt="${id}">${n}</button>`).join('');$('stations').innerHTML=ST.map(([id,n,d])=>`<button class="st" data-st="${id}"><span class="ic">${ICON[id]}</span><b>${n}</b>${wk.includes(id)?'<span class="need">Cần luyện thêm</span>':''}${stars(S.stars[id]||0,20)}<span>${d}</span></button>`).join('');meBox();if(H)$('who').innerHTML=H.badge();
  const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);
  $('tot').innerHTML=`${star(1,20)} ${tot} / 24 sao`;
  $('games').innerHTML=GAMES.map(([id,n,d])=>`<button class="st" data-gs="${id}"><span class="ic">${GICON[id]}</span><b>${n}</b><span>${d}</span><span>${S.games[id]!=null?'Kỷ lục: '+S.games[id]+({bong:' quả',the:' lượt',dua:' lần thắng',ech:'/8',dongho:'/6'})[id]:'Chưa chơi'}</span></button>`).join('');
@@ -577,7 +640,7 @@ function finish(){stopTimer();const ex=G.mode=='exam';const qs=G.qs;let earned=0
  else{sendLog(G.mode,G.title,right,qs.length,null);const st=right>=9?3:right>=7?2:right>=5?1:0;if(G.st)S.stars[G.st]=Math.max(S.stars[G.st]||0,st);
   h+=`${stars(st,48)}<div class="sc">${right}/${qs.length}</div><p>${st==3?'Tuyệt vời! Con được 3 sao!':st==2?'Giỏi lắm! Thêm chút nữa là 3 sao.':st==1?'Được 1 sao rồi! Chơi lại để có thêm sao nhé.':'Mình luyện lại nhé, con sẽ làm được!'}</p>`}
  save();
- h+=`<div class="act"><button class="go" id="bAgain">Chơi lại</button><button class="ghost" id="bHome2">Về trang chính</button></div></div>`;
+ h+=`<div class="act"><button class="go" id="bAgain">Chơi lại</button>${!ex&&G.st?`<button class="ghost" data-lt="${G.st}">Xem Ghi nhớ</button>`:''}<button class="ghost" id="bHome2">Về trang chính</button></div></div>`;
  const bad=qs.map((q,i)=>[q,i]).filter(([q,i])=>ex||grade(q,G.u[i])<1);
  if(bad.length)h+=`<h2>${ex?'Xem lại bài làm':'Các câu con làm sai'}</h2><div class="rv">${bad.map(([q,i])=>{const g=grade(q,G.u[i]);return `<div class="q"><div class="qn">Câu ${i+1} <span class="tag ${g==1?'ok':'no'}">${g==1?'Đúng':g>0?'Đúng một phần':'Sai'}</span></div><div class="qt">${q.t}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}${q.k=='mc'&&q.o.some(o=>/<svg/.test(o))?`<div class="opts">${q.o.map((o,j)=>`<div class="opt${j===q.a?' ok':''}"><span class="l">${L4[j]}</span>${o}</div>`).join('')}</div>`:''}<p>Con trả lời: <b>${esc(userText(q,G.u[i]))}</b><br>Đáp án: <b>${ansText(q)}</b></p><div class="fb ${g==1?'ok':'no'}"><pre>${q.e}</pre></div></div>`}).join('')}</div>`;
  $('play').innerHTML=h;window.scrollTo(0,0)}
@@ -648,7 +711,19 @@ GS.dongho=()=>{const box=gShell('dongho');let r=0,score=0,h=12,m=0,cur,done=0;co
   if(done)return;if(k=='h+')h=h%12+1;if(k=='h-')h=(h+10)%12+1;if(k=='m+'){m+=15;if(m==60){m=0;h=h%12+1}}if(k=='m-'){m-=15;if(m<0){m=45;h=(h+10)%12+1}}
   if(k=='ok'){done=1;const ok=h==cur.h&&m==cur.m;if(ok)score++;tone(ok);return draw(`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Chính xác!':'Chưa đúng rồi.'}</b><pre>${cur.e?cur.e+'\n':''}${cur.s}: kim ngắn ${cur.m==0?'chỉ đúng số '+cur.h:cur.m==30?'nằm giữa số '+cur.h+' và '+(cur.h%12+1):'chỉ quá số '+cur.h+' một chút'}, kim dài chỉ số ${cur.m==0?12:cur.m/5}.</pre>${ok?'':`<div class="fig">${clock(cur.h,cur.m,130)}</div>`}</div><div class="act"><button class="go" data-g="next">Lượt tiếp ›</button></div>`)}draw()}}};
 
+/* ---------- GHI NHỚ: giao diện ---------- */
+function theory(id){stopTimer();if(typeof stopGame=='function')stopGame();G=null;const L0=GHI[id];const L={...L0,q:L0.q.map(q=>{const o=shuf(q.o.map((x,i)=>[x,i]));return{...q,o:o.map(x=>x[0]),a:o.findIndex(x=>x[1]===q.a)}})};$('home').hidden=true;$('play').hidden=false;const lq=L.q.map(()=>null);
+ const draw=()=>{let h=`<div class="top"><button class="ghost" id="bHome">‹ Trang chính</button><span class="t">Ghi nhớ: ${L.t}</span></div><div class="lt">`;
+ h+=L.c.map(([t,x,f])=>`<div class="q ltc"><h3>${t}</h3><p>${x}</p>${f?`<div class="fig">${f}</div>`:''}</div>`).join('');
+ h+=`<h2>Kiểm tra nhanh</h2>`+L.q.map((q,qi)=>{const u=lq[qi];return `<div class="q"><div class="qt">${q.t}</div><div class="opts${q.txt?' txt':''}">${q.o.map((o,i)=>`<button class="opt${u!=null&&i===q.a?' ok':''}${u===i&&i!==q.a?' no':''}" data-lq="${qi}|${i}"${u!=null?' disabled':''}><span class="l">${'ABCD'[i]}</span>${o}</button>`).join('')}</div>${u!=null?`<div class="fb ${u===q.a?'ok':'no'}"><b>${u===q.a?'Đúng rồi!':'Chưa đúng.'}</b><pre>${q.e}</pre></div>`:''}</div>`}).join('');
+ h+=`<div class="act"><button class="go" data-st="${id}">Vào luyện trạm này ›</button><button class="ghost" id="bHome2">Về trang chính</button></div></div>`;$('play').innerHTML=h};
+ draw();window.scrollTo(0,0);
+ GL={draw,lq,L}}
+let GL=null;
+
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lt)return theory(b.dataset.lt);
+ if(b.dataset.lq&&GL){const[qi,i]=b.dataset.lq.split('|').map(Number);GL.lq[qi]=i;tone(i===GL.L.q[qi].a);return GL.draw()}
  if(b.dataset.gs)return GS[b.dataset.gs]();
  if(b.dataset.g!=null&&GM)return GM.click(b);
  if(b.dataset.st){const s=ST.find(x=>x[0]==b.dataset.st);return start('practice',s[1],round(s[0]),{st:s[0]})}
