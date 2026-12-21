@@ -68,8 +68,8 @@ toan:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="6
 tv:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="60" height="60" rx="16" fill="#fff"/><path d="M18 52l12-32 12 32M22 42h16" stroke="#ff5a4e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 30h10M46 40h10M46 50h10" stroke="#1b2250" stroke-width="4" stroke-linecap="round"/></svg>'};
 const SUBS=[
 {id:'toan',name:'Toán',href:'toan/',cls:'t',d:'8 trạm luyện, thi thử 40 phút, 13 đề ôn và 5 trò chơi'},
-{id:'tv',name:'Tiếng Việt',href:'tieng-viet/',cls:'v',d:'Đọc hiểu, luyện từ và câu, chính tả',soon:true}];
-const TOPIC={toan:{so:'Số và tia số',bang:'Bảng cộng, trừ qua 10',tinh:'Cộng trừ có nhớ',tp:'Tên gọi trong phép tính',lv:'Toán có lời văn',dl:'Ki-lô-gam và lít',hinh:'Hình phẳng',gio:'Đồng hồ và lịch',khac:'Câu khác'}};
+{id:'tv',name:'Tiếng Việt',href:'tieng-viet/',cls:'v',d:'Đọc hiểu, luyện từ và câu, chính tả'}];
+const TOPIC={tv:{doc:'Đọc hiểu',sgk:'Bài đọc SGK',tu:'Từ chỉ sự vật, hoạt động, đặc điểm',cau:'Kiểu câu',von:'Vốn từ',dau:'Dấu câu',phay:'Dấu phẩy',ct:'Chính tả',dien:'Điền từ vào đoạn văn',nv:'Nghe – viết',on:'Ôn câu sai'},toan:{so:'Số và tia số',bang:'Bảng cộng, trừ qua 10',tinh:'Cộng trừ có nhớ',tp:'Tên gọi trong phép tính',lv:'Toán có lời văn',dl:'Ki-lô-gam và lít',hinh:'Hình phẳng',gio:'Đồng hồ và lịch',khac:'Câu khác'}};
 const $=i=>document.getElementById(i),E=HCC.esc;
 let ui={step:'email',email:'',msg:'',busy:false,edit:null};
 function subs(){const c=HCC.child();
@@ -98,7 +98,7 @@ async function report(){const c=HCC.child();if(!c){$('rep').hidden=true;return}
   const pct=s.total?Math.round(s.right/s.total*100):0;
   let h=`<p>Con đã luyện <b>${Math.max(1,Math.round(s.secs/60))} phút</b>, ${s.sessions} lượt, làm <b>${s.total} câu</b>, đúng <b>${s.right} câu (${pct}%)</b>.</p>`;
   const ks=Object.keys(s.topics).filter(k=>s.topics[k].n).sort((a,b)=>s.topics[a].c/s.topics[a].n-s.topics[b].c/s.topics[b].n);
-  if(ks.length)h+='<div class="rep">'+ks.map(k=>{const[sub,tp]=k.split(':'),t=s.topics[k],p=Math.round(t.c/t.n*100),col=p>=80?'#18a058':p>=60?'#e09a00':'#e0453a';return `<div class="tp"><span>${E(TOPIC[sub]?.[tp]||tp)}</span><i><b style="width:${p}%;background:${col}"></b></i><span>${p}%</span></div>`}).join('')+'</div>';
+  if(ks.length)h+='<div class="rep">'+ks.map(k=>{const[sub,tp]=k.split(':'),t=s.topics[k],p=Math.round(t.c/t.n*100),col=p>=80?'#18a058':p>=60?'#e09a00':'#e0453a';return `<div class="tp"><span>${E(TOPIC[sub]?.[tp]||tp)}<small class="note"> · ${sub=='tv'?'Tiếng Việt':'Toán'}</small></span><i><b style="width:${p}%;background:${col}"></b></i><span>${p}%</span></div>`}).join('')+'</div>';
   const weak=ks.filter(k=>s.topics[k].n>=3&&s.topics[k].c/s.topics[k].n<.7).slice(0,3);
   if(weak.length)h+=`<p class="weak">Con cần luyện thêm: <b>${weak.map(k=>E(TOPIC[k.split(':')[0]]?.[k.split(':')[1]]||k)).join(', ')}</b>. Vào môn học, bấm “Luyện phần con còn yếu” để game tự chọn bài phù hợp.</p>`;
   if(s.exams.length)h+=`<p>Thi thử: ${s.exams.slice(-5).map(e=>E(e.label)+' <b>'+String(e.score).replace('.',',')+'</b>').join(' · ')}</p>`;

@@ -21,6 +21,10 @@ const SHEETS = {
 };
 
 const TOPICS = {
+  tv: {
+    doc: 'Đọc hiểu', sgk: 'Bài đọc SGK', tu: 'Từ chỉ sự vật, hoạt động, đặc điểm', cau: 'Kiểu câu', von: 'Vốn từ',
+    dau: 'Dấu câu', phay: 'Dấu phẩy', ct: 'Chính tả', dien: 'Điền từ vào đoạn văn', nv: 'Nghe – viết', on: 'Ôn câu sai'
+  },
   toan: {
     so: 'Số và tia số', bang: 'Bảng cộng, trừ qua 10', tinh: 'Cộng trừ có nhớ trong phạm vi 100',
     tp: 'Tên gọi trong phép tính', lv: 'Toán có lời văn', dl: 'Ki-lô-gam và lít',
@@ -36,6 +40,13 @@ const TIPS = {
   dl: 'Cho con cân, đong đồ thật trong nhà; nhớ viết đơn vị kg, l sau kết quả.',
   hinh: 'Vẽ cùng con đường gấp khúc, đếm số đoạn thẳng; tìm ba điểm thẳng hàng.',
   gio: 'Hỏi giờ trên đồng hồ kim trong nhà; nhắc 15 giờ là 3 giờ chiều. Chơi Vặn kim đồng hồ.',
+  doc: 'Đọc cùng con một đoạn ngắn mỗi ngày, hỏi lại ai, làm gì, ở đâu, vì sao.',
+  tu: 'Chỉ đồ vật trong nhà, cho con nói từ chỉ sự vật, hoạt động, đặc điểm của nó.',
+  cau: 'Ôn 3 kiểu câu: Ai là gì? (giới thiệu), Ai làm gì? (hoạt động), Ai thế nào? (đặc điểm).',
+  dau: 'Nhắc con: câu kể dùng dấu chấm, câu hỏi dùng dấu chấm hỏi, câu bộc lộ cảm xúc dùng dấu chấm than.',
+  phay: 'Dấu phẩy ngăn cách các từ cùng loại đứng liền nhau, ví dụ: bút, thước, vở.',
+  ct: 'Cho con viết lại những từ hay sai chính tả, mỗi từ 3 lần.',
+  nv: 'Đọc chậm cho con nghe – viết khoảng 40 chữ trong 15–20 phút.',
   khac: 'Cho con làm lại các câu sai trong mục "Ôn lại câu sai".'
 };
 const SUBJECT_NAME = { toan: 'Toán', tv: 'Tiếng Việt' };
@@ -320,7 +331,7 @@ function childBlock(c, days) {
       const [sub, tp] = k.split(':');
       const t = s.topics[k], p = Math.round(t.c / t.n * 100);
       const col = p >= 80 ? '#18a058' : p >= 60 ? '#e09a00' : '#e0453a';
-      h += '<tr><td style="padding:6px;border-top:1px solid #eee">' + esc((TOPICS[sub] && TOPICS[sub][tp]) || tp) + (SUBJECT_NAME[sub] && sub !== 'toan' ? ' (' + SUBJECT_NAME[sub] + ')' : '') +
+      h += '<tr><td style="padding:6px;border-top:1px solid #eee">' + esc((TOPICS[sub] && TOPICS[sub][tp]) || tp) + (SUBJECT_NAME[sub] ? ' (' + SUBJECT_NAME[sub] + ')' : '') +
         '</td><td style="padding:6px;border-top:1px solid #eee;text-align:center">' + t.c + '/' + t.n + '</td><td style="padding:6px;border-top:1px solid #eee"><div style="background:#eee;border-radius:6px;height:12px"><div style="background:' + col + ';width:' + p + '%;height:12px;border-radius:6px"></div></div>' + p + '%</td></tr>';
     });
     h += '</table>';
