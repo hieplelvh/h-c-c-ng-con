@@ -6,7 +6,7 @@
  * Cài đặt: xem server/HUONG-DAN.md
  */
 
-const APP_URL = 'https://hieplelvh.github.io/h-c-c-ng-con/'; // link trang game, dùng trong mail
+const APP_URL = 'https://hieplelvh.github.io/hoc-cung-con/'; // link trang game, dùng trong mail
 const TZ = 'Asia/Ho_Chi_Minh';
 const REPORT_HOUR = 20; // giờ gửi báo cáo hằng ngày (giờ Việt Nam)
 
@@ -24,6 +24,11 @@ const TOPICS = {
   tv: {
     doc: 'Đọc hiểu', sgk: 'Bài đọc SGK', tu: 'Từ chỉ sự vật, hoạt động, đặc điểm', cau: 'Kiểu câu', von: 'Vốn từ',
     dau: 'Dấu câu', phay: 'Dấu phẩy', ct: 'Chính tả', dien: 'Điền từ vào đoạn văn', nv: 'Nghe – viết', on: 'Ôn câu sai'
+  },
+  an: {
+    loi1: 'Lời ca: Học sinh lớp Hai chăm ngoan', loi2: 'Lời ca: Chú chim nhỏ dễ thương', hieu: 'Hiểu bài hát',
+    tt: 'Tiết tấu bài đọc nhạc số 2', nghe: 'Nghe nhạc đoán bài', cao: 'Cao độ Đô – La', tay: 'Ký hiệu bàn tay',
+    thi: 'Kiểm tra thử', xep: 'Xếp câu hát', go: 'Gõ đệm'
   },
   toan: {
     so: 'Số và tia số', bang: 'Bảng cộng, trừ qua 10', tinh: 'Cộng trừ có nhớ trong phạm vi 100',
@@ -49,7 +54,7 @@ const TIPS = {
   nv: 'Đọc chậm cho con nghe – viết khoảng 40 chữ trong 15–20 phút.',
   khac: 'Cho con làm lại các câu sai trong mục "Ôn lại câu sai".'
 };
-const SUBJECT_NAME = { toan: 'Toán', tv: 'Tiếng Việt' };
+const SUBJECT_NAME = { toan: 'Toán', tv: 'Tiếng Việt', an: 'Âm nhạc' };
 
 /* ===================== HTTP ===================== */
 
@@ -290,7 +295,8 @@ function summarize(L) {
   const s = { sessions: L.length, right: 0, total: 0, secs: 0, topics: {}, exams: [], games: [] };
   L.forEach(l => {
     s.secs += l.secs;
-    if (l.mode === 'game') { s.games.push(l); return; }
+    if (Array.isArray(l.topics)) { const o = {}; l.topics.forEach(k => { o[k] = [l.right, l.total]; }); l.topics = o; }
+    if (l.mode === 'game' && !l.total) { s.games.push(l); return; }
     s.right += l.right; s.total += l.total;
     if (l.mode === 'exam') s.exams.push({ label: l.label, score: l.score, ts: l.ts });
     Object.keys(l.topics).forEach(k => {

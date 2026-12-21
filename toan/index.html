@@ -129,10 +129,10 @@ svg text{font-family:"Baloo 2",system-ui,sans-serif}
 <h2>Vừa học vừa chơi</h2>
 <div class="grid" id="games"></div>
 <h2>Đề ôn tập của cô</h2>
-<p class="note">Làm lại đúng ba đề cô phát, máy chấm điểm và có lời giải từng câu.</p>
+<p class="note">Làm lại đúng bốn đề cô phát, máy chấm điểm và có lời giải từng câu.</p>
 <div class="row" id="des"></div>
 <h2>Đề luyện tương tự đề của cô</h2>
-<p class="note">10 đề mới, cùng khung với đề của cô: 10 câu trắc nghiệm và phần tự luận gồm đặt tính, tính, bài toán có lời văn, bài nâng cao. Mỗi đề cố định, làm lại vẫn ra đúng đề đó để so điểm.</p>
+<p class="note">12 đề mới, cùng khung với đề của cô: 10 câu trắc nghiệm và phần tự luận gồm đặt tính, tính, bài toán có lời văn, bài nâng cao. Mỗi đề cố định, làm lại vẫn ra đúng đề đó để so điểm.</p>
 <div class="row" id="des2"></div>
 <h2 id="hh" hidden>Điểm thi thử gần đây</h2>
 <div class="row" id="hist"></div>
@@ -180,10 +180,11 @@ r2:svgw(220,140,`<rect x="10" y="10" width="200" height="120"/>${ln([110,10],[11
 r3:svgw(220,140,`<rect x="10" y="10" width="200" height="120"/>${ln([10,10],[210,130])}${ln([210,10],[10,130])}`),
 r4:svgw(220,140,`<rect x="10" y="10" width="200" height="120"/>${ln([77,10],[77,130])}${ln([143,10],[143,130])}`),
 t5:svgw(220,150,`<path d="M110 10L12 140H208Z"/>${ln([61,75],[159,75])}`),
+tp2:svgw(230,130,`<path d="M55 10H175L220 120H10Z"/>${ln([115,10],[115,120])}`),
 r5:svgw(220,140,`<rect x="10" y="10" width="200" height="120"/>${ln([110,10],[10,130])}${ln([110,10],[210,130])}`)
 };
 /* [hình, số tam giác, số tứ giác] */
-const FC=[['de1',5,null],['de2',4,2],['t3',3,0],['t4',6,0],['r1',2,1],['r2',0,3],['r3',8,1],['r4',0,6],['t5',2,1],['r5',3,1]];
+const FC=[['de1',5,null],['de2',4,2],['t3',3,0],['t4',6,0],['r1',2,1],['r2',0,3],['r3',8,1],['r4',0,6],['t5',2,1],['r5',3,1],['tp2',0,3]];
 function gapk(L,lb){const P=[[20,100]];const ang=[-0.9,0.6,-0.5,0.8];let x=20,y=100;L.forEach((l,i)=>{const len=Math.min(36+l*9,110);x+=len*Math.cos(ang[i]);y+=len*Math.sin(ang[i])*1.2;P.push([x,y])});
 const mx=Math.max(...P.map(p=>p[0]))+30;let b=`<polyline points="${P.map(p=>p.join(',')).join(' ')}"/>`;P.forEach((p,i)=>b+=pt(p,lb[i],0,i%2?-10:22));
 L.forEach((l,i)=>{const a=P[i],c=P[i+1];b+=`<text x="${(a[0]+c[0])/2+(i%2?14:-14)}" y="${(a[1]+c[1])/2+5}" font-size="16" font-weight="700" fill="#ff5a4e" stroke="none" text-anchor="middle">${l} cm</text>`});
@@ -223,7 +224,10 @@ const WP=[
 (a,b)=>({t:`Trên cây có ${a} quả cam. Bố hái xuống ${b} quả cam. Hỏi trên cây còn lại bao nhiêu quả cam?`,op:'-',u:'quả',d:'quả cam',lg:'Trên cây còn lại số quả cam là:',tip:'“Hái xuống”, “còn lại” → làm phép trừ.'}),
 (a,b)=>({t:`Tổ Một gấp được ${a} con hạc giấy, tổ Hai gấp được nhiều hơn tổ Một ${b} con. Hỏi tổ Hai gấp được bao nhiêu con hạc giấy?`,op:'+',u:'con',d:'con hạc giấy',lg:'Tổ Hai gấp được số con hạc giấy là:',tip:'“Nhiều hơn” → làm phép cộng.'}),
 (a,b)=>({t:`Thùng to có ${a} l nước, thùng bé có ít hơn thùng to ${b} l nước. Hỏi thùng bé có bao nhiêu lít nước?`,op:'-',u:'l',d:'l nước',lg:'Thùng bé có số lít nước là:',tip:'“Ít hơn” → làm phép trừ.'}),
-(a,b)=>({t:`Con vịt cân nặng ${a} kg. Con ngỗng nặng hơn con vịt ${b} kg. Hỏi con ngỗng cân nặng bao nhiêu ki-lô-gam?`,op:'+',u:'kg',d:'kg',lg:'Con ngỗng cân nặng là:',rg:[2,6,1,4],tip:'“Nặng hơn” → làm phép cộng.'})];
+(a,b)=>({t:`Con vịt cân nặng ${a} kg. Con ngỗng nặng hơn con vịt ${b} kg. Hỏi con ngỗng cân nặng bao nhiêu ki-lô-gam?`,op:'+',u:'kg',d:'kg',lg:'Con ngỗng cân nặng là:',rg:[2,6,1,4],tip:'“Nặng hơn” → làm phép cộng.'}),
+(a,b)=>({t:`Cửa hàng có một số xe đạp. Sau khi bán được ${b} xe đạp thì còn lại ${a} xe đạp. Hỏi lúc đầu cửa hàng có bao nhiêu chiếc xe đạp?`,op:'+',u:'xe đạp',d:'xe đạp',lg:'Lúc đầu cửa hàng có số xe đạp là:',tip:'Bẫy hay gặp! Hỏi “lúc đầu” có bao nhiêu: lấy số còn lại cộng với số đã bán. Đừng thấy chữ “bán” mà trừ nhé.'}),
+(a,b)=>({t:`Mẹ có một số quả trứng. Mẹ đã dùng ${b} quả để làm bánh, còn lại ${a} quả. Hỏi lúc đầu mẹ có bao nhiêu quả trứng?`,op:'+',u:'quả',d:'quả trứng',lg:'Lúc đầu mẹ có số quả trứng là:',tip:'Hỏi “lúc đầu”: lấy số còn lại cộng với số đã dùng.'}),
+(a,b)=>({t:`Hoa có ${a} quyển vở. Mai có nhiều hơn Hoa ${b} quyển vở. Hỏi Mai có bao nhiêu quyển vở?`,op:'+',u:'quyển vở',d:'quyển vở',lg:'Mai có số quyển vở là:',tip:'“Nhiều hơn” → làm phép cộng.'})];
 function wordData(i){const f=i==null?pick(WP):WP[i];const p=f(1,1);let a,b;
 if(p.rg){a=R(p.rg[0],p.rg[1]);b=R(p.rg[2],p.rg[3]);if(p.op=='-'&&b>=a)b=a-1;return mkWord(f(a,b),a,b)}
 if(p.op=='+'){do{a=R(12,68);b=R(5,29)}while(a+b>100||(Math.random()<.7&&(a%10)+(b%10)<10))}else{do{a=R(30,95);b=R(6,a-10)}while(Math.random()<.7&&(a%10)>=(b%10))}
@@ -240,7 +244,7 @@ T.so=[
 ()=>{let n;do{n=R(12,88)}while(n%10==0);const s=Math.random()<.5;const lo=n-n%10,hi=lo+10;return mc(`Số tròn chục liền ${s?'sau':'trước'} của <b>${n}</b> là:`,s?hi:lo,[s?n+1:n-1,s?lo:hi,s?hi+10:lo-10,n],`Các số tròn chục: 10, 20, 30, … ${n} nằm giữa ${lo} và ${hi}. Số tròn chục liền trước là ${lo}, liền sau là ${hi}.`)},
 ()=>{const st=pick([1,2,5,10]);const s0=st==10?R(0,3)*10:st==5?R(1,8)*5:R(10,80);const v=[0,1,2,3,4,5,6].map(i=>s0+i*st);const h=R(1,6);const h2=st==1?[h]:[h];return num(`Số nào thích hợp ở chỗ có dấu <b>?</b> trên tia số?`,v[h],`Các số trên tia số cách đều nhau ${st} đơn vị (${v[0]}, ${v[1]}, ${v[2]}…). Số ở dấu ? là ${v[h]}.`,nline(v,h2))},
 ()=>{const s=new Set();while(s.size<5)s.add(R(10,99));const a=[...s].sort((x,y)=>x-y);const up=Math.random()<.5;const ok=(up?a:a.slice().reverse()).join(', ');const b=a.slice();[b[2],b[3]]=[b[3],b[2]];const c=a.slice();[c[0],c[1]]=[c[1],c[0]];const ws=[b,c,a.slice().reverse()].map(x=>(up?x:x.slice().reverse()).join(', '));if(!up)ws[2]=a.join(', ');return mc(`Dãy số nào được viết theo thứ tự <b>${up?'tăng dần (bé đến lớn)':'giảm dần (lớn đến bé)'}</b>?`,ok,ws,`So sánh chữ số hàng chục trước, rồi đến hàng đơn vị. Thứ tự ${up?'tăng':'giảm'} dần: ${ok}.`,null,{txt:1})},
-()=>{const L=[['Số lớn nhất có hai chữ số',99],['Số bé nhất có hai chữ số',10],['Số tròn chục lớn nhất có hai chữ số',90],['Số lớn nhất có một chữ số',9],['Số lẻ bé nhất có hai chữ số',11],['Số chẵn lớn nhất có hai chữ số',98],['Số chẵn bé nhất có hai chữ số',10],['Số liền trước của số bé nhất có ba chữ số',99]];const x=pick(L);return num(`${x[0]} là số nào?`,x[1],`${x[0]} là ${x[1]}. Số chẵn có chữ số đơn vị là 0, 2, 4, 6, 8; số lẻ có chữ số đơn vị là 1, 3, 5, 7, 9.`)},
+()=>{const L=[['Số lớn nhất có hai chữ số',99],['Số bé nhất có hai chữ số',10],['Số tròn chục lớn nhất có hai chữ số',90],['Số lớn nhất có một chữ số',9],['Số lẻ bé nhất có hai chữ số',11],['Số chẵn lớn nhất có hai chữ số',98],['Số chẵn bé nhất có hai chữ số',10],['Số liền trước của số bé nhất có ba chữ số',99],['Số lớn nhất có hai chữ số giống nhau',99],['Số bé nhất có hai chữ số giống nhau',11],['Số nhỏ nhất có một chữ số',0],['Số tròn chục bé nhất có hai chữ số',10]];const x=pick(L);return num(`${x[0]} là số nào?`,x[1],`${x[0]} là ${x[1]}. Số chẵn có chữ số đơn vị là 0, 2, 4, 6, 8; số lẻ có chữ số đơn vị là 1, 3, 5, 7, 9.`)},
 ()=>{const a=R(10,99);let b;do{b=Math.random()<.5?(a%10)*10+(a/10|0):a+pick([-10,-1,1,10,0])}while(b<10||b>99);return cmpQ(`${a}`,a,`${b}`,b)}
 ];
 function cmpQ(ls,lv,rs,rv,x){const a=lv>rv?'>':lv<rv?'<':'=';return{k:'cmp',t:'Điền dấu &gt;, &lt; hoặc = vào ô trống:',l:ls,r:rs,a,e:`${ls}${ls==String(lv)?'':' = '+lv}; ${rs}${rs==String(rv)?'':' = '+rv}. Vì ${lv} ${a} ${rv} nên điền dấu “${a}”.`,...x}}
@@ -256,6 +260,7 @@ T.tinh=[colAdd,colSub,colAdd,colSub,
 ()=>{const big=Math.random()<.5;let L,g=0;do{L=[ex(),ex(),ex(),ex()];g++}while(new Set(L.map(x=>x.v)).size<4&&g<99);const o=L.map(x=>x.s);const v=L.map(x=>x.v);const k=v.indexOf(big?Math.max(...v):Math.min(...v));return mcFix(`Phép tính nào có kết quả <b>${big?'lớn nhất':'bé nhất'}</b>?`,o,k,`Tính từng phép: ${L.map(x=>`${x.s} = ${x.v}`).join('; ')}. Kết quả ${big?'lớn':'bé'} nhất là ${v[k]}.`)}
 ];
 T.tp=[
+()=>{const b=R(8,45),c=R(5,50);if(b+c>100)return num(`Số nào? <b><span class="box">?</span> ${M} 28 = 22</b>`,50,`Số bị trừ = hiệu + số trừ: 22 + 28 = 50.`);return Math.random()<.6?num(`Số nào? <b><span class="box">?</span> ${M} ${b} = ${c}</b>`,b+c,`Muốn tìm số bị trừ, lấy hiệu cộng với số trừ: ${c} + ${b} = ${b+c}.`):num(`Số nào? <b>${b+c} ${M} <span class="box">?</span> = ${c}</b>`,b,`Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu: ${b+c} ${M} ${c} = ${b}.`)},
 ()=>{const a=R(15,70),b=R(6,29);return mc(`<b>Tổng</b> của ${a} và ${b} là:`,a+b,[a-b,a+b-10,a+b+10,a+b+1],`Tổng là kết quả phép cộng: ${a} + ${b} = ${a+b}.`)},
 ()=>{const a=R(30,95),b=R(6,a-10);return mc(`<b>Hiệu</b> của ${a} và ${b} là:`,a-b,[a+b>100?a-b+10:a+b,a-b-10,a-b+10,a-b+2],`Hiệu là kết quả phép trừ: ${a} ${M} ${b} = ${a-b}.`)},
 ()=>{const e=exSub();const p=R(0,2);const nm=['Số bị trừ','Số trừ','Hiệu'];const val=[e.a,e.b,e.v][p];return mcFix(`Trong phép tính <b>${e.a} ${M} ${e.b} = ${e.v}</b>, số <b>${val}</b> được gọi là:`,['Số bị trừ','Số trừ','Hiệu','Tổng'],p,`Phép trừ: Số bị trừ ${M} Số trừ = Hiệu. Ở đây ${e.a} là số bị trừ, ${e.b} là số trừ, ${e.v} là hiệu.`)},
@@ -264,7 +269,7 @@ T.tp=[
 ()=>{const a=R(12,60),b=R(8,35);return num(`Số nào? <b><span class="box">?</span> + ${b} = ${a+b}</b>`,a,`Số hạng chưa biết = tổng ${M} số hạng đã biết: ${a+b} ${M} ${b} = ${a}.`)}
 ];
 T.lv=[()=>wordQ(),()=>wordQ(),()=>wordQ(),wordMC,
-()=>{const c=R(2,6),b=R(3,9),a=c*10;return wordQ(mkWord({t:`Anh có ${c} chục cái bánh. Em có ${b} cái bánh. Hỏi em ít hơn anh bao nhiêu cái bánh?`,op:'-',u:'cái bánh',d:'cái bánh',lg:'Em ít hơn anh số cái bánh là:',tip:`Đổi ${c} chục = ${a} trước. Hỏi “ít hơn bao nhiêu” → lấy số lớn trừ số bé.`},a,b))},
+()=>{const c=R(2,6),b=R(3,9),a=c*10;if(Math.random()<.5){const b2=R(11,a-5);return wordQ(mkWord({t:`Can to đựng ${c} chục l dầu, can bé đựng ${b2} l dầu. Hỏi can bé đựng ít hơn can to bao nhiêu lít dầu?`,op:'-',u:'l',d:'l dầu',lg:'Can bé đựng ít hơn can to số lít dầu là:',tip:`Đổi ${c} chục l = ${a} l trước. “Ít hơn bao nhiêu” → lấy số lớn trừ số bé.`},a,b2))}return wordQ(mkWord({t:`Anh có ${c} chục cái bánh. Em có ${b} cái bánh. Hỏi em ít hơn anh bao nhiêu cái bánh?`,op:'-',u:'cái bánh',d:'cái bánh',lg:'Em ít hơn anh số cái bánh là:',tip:`Đổi ${c} chục = ${a} trước. Hỏi “ít hơn bao nhiêu” → lấy số lớn trừ số bé.`},a,b))},
 ()=>{const a=R(25,80),b=R(6,a-12);return mcFix(`Lớp 2B có ${a} học sinh, trong đó có ${b} học sinh nam. Hỏi lớp có bao nhiêu học sinh nữ? <b>Đáp số</b> viết đúng là:`,[`${a-b} (học sinh)`,`${a-b} học sinh`,`${a+b} học sinh`,`${a-b}`],1,`Trong phép tính, đơn vị để trong ngoặc: ${a} ${M} ${b} = ${a-b} (học sinh). Ở dòng Đáp số thì không có ngoặc: Đáp số: ${a-b} học sinh.`)}];
 const UNIT=[['Con gà nặng khoảng 2','kg'],['Can nước mắm chứa 5','l'],['Quyển sách dày khoảng 2','cm'],['Bao gạo nặng 10','kg'],['Chiếc bút chì dài 15','cm'],['Xô nước đựng được 10','l'],['Quả dưa hấu nặng 3','kg'],['Chai dầu ăn chứa 1','l']];
 T.dl=[
@@ -278,7 +283,7 @@ T.dl=[
 ];
 const LT=['ABCD','MNPQ','EGHK'];
 T.hinh=[
-()=>{const f=pick(FC.filter(x=>x[1]>0||Math.random()<.4));const tg=f[2]!=null&&Math.random()<.4;if(tg)return num(`Hình bên có bao nhiêu hình <b>tứ giác</b>?`,f[2],`Đếm cả hình nhỏ lẫn hình to ghép lại. Có ${f[2]} hình tứ giác.`,FIG[f[0]]);return num(`Hình bên có bao nhiêu hình <b>tam giác</b>?`,f[1],`Đếm từng hình nhỏ trước, rồi đếm các hình ghép từ hai, ba hình nhỏ. Có tất cả ${f[1]} hình tam giác.`,FIG[f[0]])},
+()=>{const f=pick(FC.filter(x=>x[1]>0||Math.random()<.4));const tg=f[2]!=null&&(f[1]==0||Math.random()<.4);if(tg)return num(`Hình bên có bao nhiêu hình <b>tứ giác</b>?`,f[2],`Đếm cả hình nhỏ lẫn hình to ghép lại. Có ${f[2]} hình tứ giác.`,FIG[f[0]]);return num(`Hình bên có bao nhiêu hình <b>tam giác</b>?`,f[1],`Đếm từng hình nhỏ trước, rồi đếm các hình ghép từ hai, ba hình nhỏ. Có tất cả ${f[1]} hình tam giác.`,FIG[f[0]])},
 ()=>{const n=R(3,4);const L=Array.from({length:n},()=>R(2,9));const lb=pick(['ABCDE','MNPQR','GHIKL']).slice(0,n+1).split('');const s=L.reduce((a,b)=>a+b,0);return num(`Tính độ dài đường gấp khúc <b>${lb.join('')}</b>.`,s,`Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng: ${L.join(' + ')} = ${s} (cm).`,gapk(L,lb),'cm')},
 ()=>{const lb=shuf('ABCDEGHIKMN'.split('')).slice(0,4);const P=[[30,120],[120,80],[210,40]];const off=[[90,25],[170,125],[60,40]][R(0,2)];const b=P.map((p,i)=>pt(p,lb[i],0,i==0?22:-12)).join('')+pt(off,lb[3],0,-12)+`<line x1="30" y1="120" x2="210" y2="40"/>`;const ok=lb.slice(0,3).join(', ');const w=[[0,1,3],[1,2,3],[0,2,3]].map(t=>t.map(i=>lb[i]).join(', '));return mc(`Ba điểm nào <b>thẳng hàng</b>?`,ok,w,`Ba điểm thẳng hàng là ba điểm cùng nằm trên một đường thẳng. ${ok} cùng nằm trên một đường thẳng; điểm ${lb[3]} nằm ngoài.`,svgw(240,150,b))},
 ()=>mcFix(`Ba điểm thẳng hàng trong hình bên là:`,['M, K, P','N, K, O và M, O, P','N, O, P','M, N, K'],1,`Điểm K nằm trên đoạn NO nên N, K, O thẳng hàng. Điểm O nằm trên cạnh MP nên M, O, P thẳng hàng.`,FIG3()),
@@ -311,6 +316,8 @@ function exam(){const A=[pick(T.so.slice(0,2))(),pick([T.so[2],T.so[3]])(),T.tp[
 A.forEach(q=>q.p=.5);const B=[colAdd(),colAdd(),colSub(),colSub()];B.forEach(q=>{q.p=.5;q.sec='B'});const c1=T.tinh[5]();c1.p=.5;const c2=T.dl[2]();c2.p=.5;const w=wordQ();w.p=1.5;const n=adv();n.p=.5;[c1,c2,w,n].forEach(q=>q.sec='B');return[...A,...B,c1,c2,w,n]}
 function FCmc(){const f=pick(FC.filter(x=>x[2]!=null&&x[1]>0));return mc(`Hình bên có:`,`${f[1]} tam giác, ${f[2]} tứ giác`,[`${f[1]-1} tam giác, ${f[2]} tứ giác`,`${f[1]} tam giác, ${f[2]+1} tứ giác`,`${f[1]+1} tam giác, ${f[2]+1} tứ giác`],`Đếm cẩn thận cả hình nhỏ và hình ghép: có ${f[1]} hình tam giác và ${f[2]} hình tứ giác.`,FIG[f[0]],{txt:1})}
 function adv(){const L=[
+()=>num('Tính tổng của số lớn nhất có hai chữ số với số nhỏ nhất có một chữ số.',99,'Số lớn nhất có hai chữ số là 99. Số nhỏ nhất có một chữ số là 0.\nTổng là: 99 + 0 = 99.\nĐáp số: 99.'),
+()=>num('Tính hiệu của số lớn nhất có hai chữ số giống nhau và số tròn chục lớn nhất có hai chữ số.',9,'Số lớn nhất có hai chữ số giống nhau là 99. Số tròn chục lớn nhất có hai chữ số là 90.\nHiệu là: 99 – 90 = 9.'),
 ()=>num('Tính hiệu của số tròn chục lớn nhất có hai chữ số và số lớn nhất có một chữ số.',81,'Số tròn chục lớn nhất có hai chữ số là 90. Số lớn nhất có một chữ số là 9.\nHiệu là: 90 – 9 = 81.\nĐáp số: 81.'),
 ()=>num('Tính tổng của số lớn nhất có một chữ số và số bé nhất có hai chữ số.',19,'Số lớn nhất có một chữ số là 9. Số bé nhất có hai chữ số là 10.\nTổng là: 9 + 10 = 19.'),
 ()=>num('Tính hiệu của số lớn nhất có hai chữ số và số tròn chục lớn nhất có hai chữ số.',9,'Số lớn nhất có hai chữ số là 99, số tròn chục lớn nhất có hai chữ số là 90.\nHiệu là: 99 – 90 = 9.'),
@@ -348,6 +355,21 @@ S(colQ(67,5,'+'),.5,'B'),S(colQ(29,46,'+'),.5,'B'),S(colQ(33,12,'-'),.5,'B'),S(c
 S(num('Tính: <b>25 + 11 – 12 = ?</b>',24,'25 + 11 = 36; 36 – 12 = 24.'),.5,'B'),S(num('Tính: <b>30 kg + 18 kg + 7 kg = ?</b>',55,'30 + 18 = 48; 48 + 7 = 55. Kết quả: 55 kg.',null,'kg'),.5,'B'),
 S(wordQ(mkWord(WP[7](32,15),32,15)),1.5,'B'),
 S(num('Cho ba chữ số: 1, 3, 6. Tính tổng của số lớn nhất và số bé nhất có hai chữ số khác nhau lập được từ ba chữ số trên.',76,'Số lớn nhất có hai chữ số khác nhau: 63. Số bé nhất: 13.\nTổng: 63 + 13 = 76.'),.5,'B')],
+4:()=>[S(mcFix('Số lớn nhất có hai chữ số giống nhau là:',['90','98','99','100'],2,'Số có hai chữ số giống nhau: 11, 22, …, 99. Lớn nhất là 99.'),.5),
+S(mcFix('Hiệu của 45 và 28 là:',['72','73','12','17'],3,'45 – 28 = 17.'),.5),
+S(mcFix('70 là số liền trước của số nào?',['71','69','63','93'],0,'Số liền sau của 70 là 71, nên 70 là số liền trước của 71.'),.5),
+S(mcFix(`Cho phép trừ 37 ${M} 32 = 5, số bị trừ là:`,['5','32','37','69'],2,'Số bị trừ – Số trừ = Hiệu. 37 là số bị trừ.'),.5),
+S(mcFix('Hoa có 25 quyển vở. Mai có nhiều hơn Hoa 6 quyển vở. Hỏi Mai có tất cả bao nhiêu quyển vở?',['19 quyển vở','31 quyển vở','32 quyển vở','40 quyển vở'],1,'“Nhiều hơn” → cộng: 25 + 6 = 31 (quyển vở).',null,{txt:1}),.5),
+S(mcFix('Thứ Ba tuần này là ngày 22 tháng 12. Vậy thứ Ba tuần sau là ngày nào?',['16 tháng 12','15 tháng 12','28 tháng 12','29 tháng 12'],3,'Một tuần có 7 ngày: 22 + 7 = 29. Thứ Ba tuần sau là ngày 29 tháng 12.'),.5),
+S(mcFix('Hình vẽ dưới đây có bao nhiêu hình tứ giác?',['2 hình tứ giác','3 hình tứ giác','4 hình tứ giác','5 hình tứ giác'],1,'2 hình tứ giác nhỏ và 1 hình tứ giác to ghép từ 2 hình nhỏ. Tất cả: 3 hình tứ giác.',FIG.tp2,{txt:1}),.5),
+S({k:'ds',t:'Đúng ghi Đ, sai ghi S:',it:['a) 25 + 28 = 35',`b) 57 ${M} 48 = 9`],a:['S','Đ'],e:'25 + 28 = 53 chứ không phải 35 → S. (Quên nhớ 1 sang hàng chục và viết ngược số.)\n57 – 48 = 9 → Đ.'},.5),
+S(mcFix('Can to đựng 4 chục l dầu, can bé đựng 15 l dầu. Hỏi can bé đựng ít hơn can to bao nhiêu lít dầu?',['15 l dầu','19 l dầu','24 l dầu','25 l dầu'],3,'Đổi 4 chục l = 40 l. 40 – 15 = 25 (l).',null,{txt:1}),.5),
+S(mcFix('Cửa hàng có một số xe đạp. Sau khi người ta bán được 37 xe đạp thì còn lại 28 xe đạp. Hỏi lúc đầu cửa hàng có bao nhiêu chiếc xe đạp?',['9 xe đạp','19 xe đạp','65 xe đạp','55 xe đạp'],2,'Hỏi “lúc đầu”: lấy số còn lại cộng số đã bán: 28 + 37 = 65 (xe đạp). Đây là câu bẫy, đừng làm phép trừ nhé!',null,{txt:1}),.5),
+S(colQ(46,27,'-'),.5,'B'),S(colQ(90,35,'-'),.5,'B'),S(colQ(36,37,'+'),.5,'B'),S(colQ(8,57,'+'),.5,'B'),
+S(num('Số nào điền vào ô trống? <b><span class="box">?</span> + 46 = 55</b>',9,'Số hạng chưa biết = tổng – số hạng kia: 55 – 46 = 9.'),.5,'B'),
+S(num(`Số nào điền vào ô trống? <b><span class="box">?</span> ${M} 28 = 22</b>`,50,'Số bị trừ = hiệu + số trừ: 22 + 28 = 50.'),.5,'B'),
+S(wordQ(mkWord({t:'Vườn nhà Linh có 28 cây nhãn. Vườn nhà Hải có nhiều hơn vườn nhà Linh 36 cây nhãn. Hỏi vườn nhà Hải có bao nhiêu cây nhãn?',op:'+',u:'cây',d:'cây nhãn',lg:'Vườn nhà Hải có số cây nhãn là:',tip:'“Nhiều hơn” → làm phép cộng.'},28,36)),1.5,'B'),
+S(num('Tính tổng của số lớn nhất có hai chữ số với số nhỏ nhất có một chữ số.',99,'Số lớn nhất có hai chữ số là 99. Số nhỏ nhất có một chữ số là 0.\nTổng là: 99 + 0 = 99.\nĐáp số: 99.'),.5,'B')],
 3:()=>[S(mcFix('Số tròn chục liền trước của 64 là:',['63','60','70','65'],1,'64 nằm giữa 60 và 70. Số tròn chục liền trước là 60.'),.5),
 S(mcFix('Hiệu của 53 và 17 là:',['36','46','70','60'],0,'53 – 17 = 36.'),.5),
 S(mcFix('Số liền trước của số lẻ nhỏ nhất có hai chữ số là:',['9','10','11','12'],1,'Số lẻ nhỏ nhất có hai chữ số là 11. Liền trước 11 là 10.'),.5),
@@ -369,7 +391,7 @@ function dsQ(){const mk=()=>{const a=ex();const r=Math.random();let c,s;if(r<.5)
 function gapMC(){const n=3;const L=Array.from({length:n},()=>R(2,9));const lb='MNPQ'.split('');const s=L.reduce((a,b)=>a+b,0);return mc(`Tính độ dài đường gấp khúc <b>MNPQ</b>:`,`${s} cm`,[`${s-L[0]} cm`,`${s+1} cm`,`${s-1} cm`,`${s+L[2]} cm`],`Độ dài đường gấp khúc = ${L.join(' + ')} = ${s} (cm).`,gapk(L,lb))}
 function cmp2(){const a=exAdd(Math.random()<.7);let b;if(Math.random()<.4){b={s:String(a.v+pick([-9,-1,0,1,9])),v:0};b.v=+b.s}else{b=Math.random()<.5?exAdd():exSub()}return cmpQ(a.s,a.v,b.s,b.v)}
 function examCo(k){return seeded(k*97+13,()=>{
- const A=[pick([T.so[0],T.so[1]])(),pick([T.so[2],T.so[3],T.tp[0],T.tp[1]])(),pick([T.tinh[6],T.so[6]])(),pick([T.dl[0],T.dl[1],T.tp[2]])(),pick([dsQ,cmp2,T.so[5]])(),wordMC(),pick([wordMC,wordMC,()=>T.lv[5]()])(),pick([T.gio[0],T.gio[1],T.gio[2],T.gio[4]])(),pick([gapMC,T.hinh[2],()=>T.gio[5]()])(),pick([FCmc,T.hinh[0]])()];
+ const A=[pick([T.so[0],T.so[1]])(),pick([T.so[2],T.so[3],T.tp[1],T.tp[2],T.tp[0]])(),pick([T.tinh[6],T.so[6]])(),pick([T.dl[0],T.dl[1],T.tp[3],()=>T.lv[4]()])(),pick([dsQ,cmp2,T.so[5]])(),wordMC(),pick([wordMC,wordMC,()=>T.lv[5]()])(),pick([T.gio[0],T.gio[1],T.gio[2],T.gio[4],()=>T.gio[5]()])(),pick([gapMC,T.hinh[2],()=>T.gio[5]()])(),pick([FCmc,T.hinh[0]])()];
  A.forEach(q=>{q.p=.5;if(q.k=='num'&&q.sec)delete q.sec});
  const B=[colAdd(),colAdd(),colSub(),colSub()];B.forEach(q=>{q.p=.5;q.sec='B'});const c1=T.tinh[5]();c1.p=.5;const c2=T.dl[2]();c2.p=.5;const w=wordQ();w.p=1.5;const n=adv();n.p=.5;[c1,c2,w,n].forEach(q=>q.sec='B');return[...A,...B,c1,c2,w,n]})}
 /* ---------- chấm ---------- */
@@ -387,6 +409,7 @@ const S0=()=>({stars:{},wrong:[],hist:[],de:{},games:{},rec:{}});
 let S=S0();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 S.games=S.games||{};S.rec=S.rec||{};
+if(!S.mig){for(let k=4;k<=13;k++)if(S.de[k]!=null){S.de['L'+(k-3)]=S.de[k];delete S.de[k]}S.mig=1}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}H&&H.saved('toan',KEY,S)};
 window.claude?.hot?.snapshot?.(()=>({S}));
 const hd=window.claude?.hot?.data;if(hd&&hd.S&&!localStorage.getItem?.(KEY))Object.assign(S,hd.S);
@@ -439,8 +462,8 @@ function home(){
  const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);
  $('tot').innerHTML=`${star(1,20)} ${tot} / 24 sao`;
  $('games').innerHTML=GAMES.map(([id,n,d])=>`<button class="st" data-gs="${id}"><span class="ic">${GICON[id]}</span><b>${n}</b><span>${d}</span><span>${S.games[id]!=null?'Kỷ lục: '+S.games[id]+({bong:' quả',the:' lượt',dua:' lần thắng',ech:'/8',dongho:'/6'})[id]:'Chưa chơi'}</span></button>`).join('');
- $('des2').innerHTML=[4,5,6,7,8,9,10,11,12,13].map(k=>`<button class="de" data-de="${k}">Đề ${k}${S.de[k]!=null?`<em>${String(S.de[k]).replace('.',',')} điểm</em>`:''}</button>`).join('');
- $('des').innerHTML=[1,2,3].map(k=>`<button class="de" data-de="${k}">Đề ôn số ${k}${S.de[k]!=null?`<em>${S.de[k]} điểm</em>`:''}</button>`).join('');
+ $('des2').innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12].map(k=>`<button class="de" data-de="L${k}">Đề luyện ${k}${S.de['L'+k]!=null?`<em>${String(S.de['L'+k]).replace('.',',')} điểm</em>`:''}</button>`).join('');
+ $('des').innerHTML=[1,2,3,4].map(k=>`<button class="de" data-de="${k}">Đề ôn số ${k}${S.de[k]!=null?`<em>${S.de[k]} điểm</em>`:''}</button>`).join('');
  $('wn').textContent=S.wrong.length?`Có ${S.wrong.length} câu từng làm sai đang chờ con làm lại`:'Chưa có câu sai nào. Con chơi các trạm trước nhé!';
  $('hh').hidden=!S.hist.length;
  $('hist').innerHTML=S.hist.slice(-6).reverse().map(h=>`<span class="chip">${h.d}: ${h.s} điểm</span>`).join('');
@@ -514,7 +537,7 @@ function finish(){stopTimer();const ex=G.mode=='exam';const qs=G.qs;let earned=0
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function again(){const g=G;if(g.mode=='exam'&&g.de)return startDe(g.de);if(g.mode=='exam')return startExam();if(g.mode=='wrong')return startWrong();if(g.mode=='focus')return startFocus();start('practice',g.title,round(g.st),{st:g.st})}
 const startExam=()=>start('exam','Thi thử 40 phút',exam());
-const startDe=k=>start('exam',k<=3?`Đề ôn tập số ${k}`:`Đề luyện số ${k}`,k<=3?deCo(k):examCo(k),{de:k});
+const startDe=k=>{const L=String(k)[0]=='L';const n=L?+String(k).slice(1):+k;return start('exam',L?`Đề luyện số ${n}`:`Đề ôn tập số ${n}`,L?examCo(n+3):deCo(n),{de:L?'L'+n:n})};
 const startFocus=()=>start('focus','Luyện phần con còn yếu',focusRound());
 function startWrong(){if(!S.wrong.length)return;start('wrong','Ôn lại câu sai',shuf(S.wrong).slice(0,10))}
 
@@ -582,7 +605,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.gs)return GS[b.dataset.gs]();
  if(b.dataset.g!=null&&GM)return GM.click(b);
  if(b.dataset.st){const s=ST.find(x=>x[0]==b.dataset.st);return start('practice',s[1],round(s[0]),{st:s[0]})}
- if(b.dataset.de)return startDe(+b.dataset.de);
+ if(b.dataset.de)return startDe(b.dataset.de);
  const id=b.id;
  if(id=='bExam')return startExam();if(id=='bFocus')return startFocus();if(id=='bWrong')return startWrong();
  if(id=='bHome'||id=='bHome2'){if(G&&G.mode=='exam'&&!$('bAgain')&&!G._q){G._q=1;b.textContent='Bấm lần nữa để thoát (bài chưa nộp)';return}return home()}
