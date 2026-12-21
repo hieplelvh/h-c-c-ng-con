@@ -25,19 +25,42 @@ table{border-collapse:collapse;background:var(--card);border-radius:14px;overflo
 td,th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
 th{background:var(--band)}
 .note{color:var(--mut);font-size:15px}
+.acc{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 20px;margin:0 0 20px}
+.acc h2{margin:0 0 6px;font-size:24px}
+.acc p{margin:4px 0}
+.f{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.f input,.f select{font:inherit;font-size:18px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px;flex:1 1 200px}
+.f input:focus{outline:none;border-color:#2350d8}
+button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:14px;padding:0 18px;min-height:50px;cursor:pointer}
+.go{background:#2350d8;color:#fff}.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:36px;padding:0 4px;font-weight:600}
+.kids{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.kid{background:var(--bg);border:3px solid var(--line);color:var(--ink);border-radius:999px;min-height:52px;padding:0 20px;font-size:19px}
+.kid.on{background:#ffcf33;border-color:#e09a00;color:#1b2250}
+.err{color:#e0453a;font-weight:700}.ok{color:#18a058;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rep{margin-top:14px;display:grid;gap:8px}
+.tp{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 54px;gap:10px;align-items:center;font-size:16px}
+.tp i{display:block;height:14px;border-radius:7px;background:var(--line)}.tp i b{display:block;height:100%;border-radius:7px}
+.weak{background:light-dark(#fff1c2,#26336a);border-radius:14px;padding:10px 14px}
+details summary{cursor:pointer;font-weight:700;margin-top:12px}
 </style>
 </head>
 <body>
 <header><div class="w"><h1>Học cùng Con</h1><div>Ôn thi cuối học kì 1 lớp 2 · năm học 2026–2027 · sách Kết nối tri thức</div></div></header>
 <main class="w">
+<section class="acc" id="acc" hidden></section>
 <div class="grid" id="subs"></div>
+<section id="rep" hidden><h2 id="repT">Kết quả 7 ngày qua</h2><div class="acc" id="repB"></div></section>
 <h2>Lịch thi</h2>
 <table><tr><th>Ngày</th><th>Thời gian</th><th>Môn</th></tr>
 <tr><td>Thứ Ba 29/12/2026</td><td>Tiết 1, 2</td><td>Tiếng Việt (Đọc)</td></tr>
 <tr><td>Thứ Tư 30/12/2026</td><td>Tiết 1, 2</td><td>Tiếng Việt (Viết)</td></tr>
 <tr><td>Thứ Tư 30/12/2026</td><td>Tiết 5</td><td>Toán</td></tr></table>
-<p class="note">Điểm, sao và kỷ lục được lưu trên máy của từng bạn. Chơi trên cùng một máy để giữ thành tích nhé.</p>
+<p class="note" id="note">Chưa đăng nhập thì điểm, sao và kỷ lục chỉ được lưu trên máy này.</p>
 </main>
+<script src="common/config.js"></script>
+<script src="common/hcc.js"></script>
 <script>
 {
 const IC={
@@ -46,7 +69,64 @@ tv:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="60"
 const SUBS=[
 {id:'toan',name:'Toán',href:'toan/',cls:'t',d:'8 trạm luyện, thi thử 40 phút, 13 đề ôn và 5 trò chơi'},
 {id:'tv',name:'Tiếng Việt',href:'tieng-viet/',cls:'v',d:'Đọc hiểu, luyện từ và câu, chính tả',soon:true}];
-document.getElementById('subs').innerHTML=SUBS.map(s=>s.soon?`<div class="sub ${s.cls} soon">${IC[s.id]}<div><b>${s.name}</b><span>Sắp có · ${s.d}</span></div></div>`:`<a class="sub ${s.cls}" href="${s.href}">${IC[s.id]}<div><b>${s.name}</b><span>${s.d}</span></div></a>`).join('');
+const TOPIC={toan:{so:'Số và tia số',bang:'Bảng cộng, trừ qua 10',tinh:'Cộng trừ có nhớ',tp:'Tên gọi trong phép tính',lv:'Toán có lời văn',dl:'Ki-lô-gam và lít',hinh:'Hình phẳng',gio:'Đồng hồ và lịch',khac:'Câu khác'}};
+const $=i=>document.getElementById(i),E=HCC.esc;
+let ui={step:'email',email:'',msg:'',busy:false,edit:null};
+function subs(){const c=HCC.child();
+ $('subs').innerHTML=SUBS.map(s=>s.soon?`<div class="sub ${s.cls} soon">${IC[s.id]}<div><b>${s.name}</b><span>Sắp có · ${s.d}</span></div></div>`:`<a class="sub ${s.cls}" href="${s.href}">${IC[s.id]}<div><b>${s.name}</b><span>${c?'Con '+E(c.name)+' vào học · ':''}${s.d}</span></div></a>`).join('');}
+function acc(){const el=$('acc');if(!HCC.API){el.hidden=true;return}el.hidden=false;const s=HCC.session(),m=ui.msg?`<p class="${ui.ok?'ok':'err'}" role="status">${E(ui.msg)}</p>`:'';
+ if(!s){$('note').textContent='Chưa đăng nhập thì điểm, sao và kỷ lục chỉ được lưu trên máy này.';
+  el.innerHTML=ui.step=='email'?`<h2>Phụ huynh đăng nhập</h2><p>Để lưu kết quả riêng cho từng con trên mọi máy và nhận báo cáo luyện tập qua email. Không cần mật khẩu: hệ thống gửi mã 6 số vào email.</p>
+  <form class="f" id="fEmail"><input type="email" id="iEmail" required placeholder="Email của phụ huynh" autocomplete="email" value="${E(ui.email)}"><button class="go"${ui.busy?' disabled':''}>${ui.busy?'Đang gửi mã…':'Gửi mã đăng nhập'}</button></form>${m}<p class="note">Con vẫn có thể chơi ngay bên dưới mà không cần đăng nhập.</p>`
+  :`<h2>Nhập mã đăng nhập</h2><p>Mã 6 số vừa được gửi tới <b>${E(ui.email)}</b>. Phụ huynh xem cả hộp thư Quảng cáo hoặc Spam nếu chưa thấy.</p>
+  <form class="f" id="fCode"><input id="iCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="Mã 6 số"><button class="go"${ui.busy?' disabled':''}>${ui.busy?'Đang kiểm tra…':'Đăng nhập'}</button></form>${m}<p><button class="lnk" id="bBack">Đổi email khác</button> <button class="lnk" id="bResend">Gửi lại mã</button></p>`;
+  return}
+ $('note').textContent='Kết quả của con được lưu theo tài khoản, mở trên máy nào cũng thấy.';
+ const kids=s.children||[],c=HCC.child();
+ let h=`<div class="top"><h2>${c?'Đang học: '+E(c.name):'Hồ sơ của con'}</h2><span class="note">${E(s.email)} · <button class="lnk" id="bOut">Đăng xuất</button></span></div>`;
+ if(kids.length)h+=`<div class="kids">${kids.map(k=>`<button class="kid${c&&c.id==k.id?' on':''}" data-kid="${k.id}">${E(k.name)}${k.cls?' · '+E(k.cls):''}</button>`).join('')}${kids.length<6?'<button class="kid" data-kid="new">+ Thêm con</button>':''}</div>`;
+ if(!kids.length||ui.edit){const e=ui.edit&&ui.edit!='new'?kids.find(k=>k.id==ui.edit):null;
+  h+=`<p>${kids.length?(e?'Sửa hồ sơ':'Thêm hồ sơ cho con'):'Phụ huynh tạo hồ sơ cho con để bắt đầu. Có nhiều con thì tạo mỗi con một hồ sơ, kết quả được tính riêng.'}</p>
+  <form class="f" id="fKid"><input id="iName" required maxlength="40" placeholder="Tên của con" value="${e?E(e.name):''}"><input id="iCls" maxlength="12" placeholder="Lớp, ví dụ 2A7" value="${e?E(e.cls):''}" style="flex:0 1 160px"><button class="go"${ui.busy?' disabled':''}>${e?'Lưu':'Tạo hồ sơ'}</button>${kids.length?'<button type="button" class="ghost" id="bCancel">Thôi</button>':''}</form>${e?`<p><button class="lnk" id="bDel" data-id="${e.id}">${ui.delAsk?'Bấm lần nữa để xoá hẳn hồ sơ và kết quả của '+E(e.name):'Xoá hồ sơ này'}</button></p>`:''}`}
+ else if(c)h+=`<p class="note">Bấm tên để đổi người học. <button class="lnk" data-edit="${c.id}">Sửa tên, lớp</button></p>`;
+ h+=`<details${ui.openSet?' open':''}><summary>Báo cáo qua email</summary><div class="f"><select id="sRep"><option value="daily"${s.report=='daily'?' selected':''}>Gửi mỗi tối (khoảng 20 giờ) nếu con có luyện</option><option value="weekly"${s.report=='weekly'?' selected':''}>Gửi tổng kết tuần vào tối Chủ nhật</option><option value="off"${s.report=='off'?' selected':''}>Không gửi</option></select><button class="ghost" id="bSend"${ui.busy?' disabled':''}>Gửi báo cáo ngay</button></div></details>${m}`;
+ el.innerHTML=h}
+async function report(){const c=HCC.child();if(!c){$('rep').hidden=true;return}
+ $('rep').hidden=false;$('repT').textContent=`Kết quả 7 ngày qua của ${c.name}`;$('repB').innerHTML='<p class="note">Đang tải…</p>';
+ try{const {stats:s}=await HCC.api('stats',{childId:c.id,days:7});if(HCC.child()?.id!==c.id)return;
+  if(!s.sessions){$('repB').innerHTML='<p>Con chưa luyện bài nào trong 7 ngày qua. Bấm vào một môn ở trên để bắt đầu nhé!</p>';return}
+  const pct=s.total?Math.round(s.right/s.total*100):0;
+  let h=`<p>Con đã luyện <b>${Math.max(1,Math.round(s.secs/60))} phút</b>, ${s.sessions} lượt, làm <b>${s.total} câu</b>, đúng <b>${s.right} câu (${pct}%)</b>.</p>`;
+  const ks=Object.keys(s.topics).filter(k=>s.topics[k].n).sort((a,b)=>s.topics[a].c/s.topics[a].n-s.topics[b].c/s.topics[b].n);
+  if(ks.length)h+='<div class="rep">'+ks.map(k=>{const[sub,tp]=k.split(':'),t=s.topics[k],p=Math.round(t.c/t.n*100),col=p>=80?'#18a058':p>=60?'#e09a00':'#e0453a';return `<div class="tp"><span>${E(TOPIC[sub]?.[tp]||tp)}</span><i><b style="width:${p}%;background:${col}"></b></i><span>${p}%</span></div>`}).join('')+'</div>';
+  const weak=ks.filter(k=>s.topics[k].n>=3&&s.topics[k].c/s.topics[k].n<.7).slice(0,3);
+  if(weak.length)h+=`<p class="weak">Con cần luyện thêm: <b>${weak.map(k=>E(TOPIC[k.split(':')[0]]?.[k.split(':')[1]]||k)).join(', ')}</b>. Vào môn học, bấm “Luyện phần con còn yếu” để game tự chọn bài phù hợp.</p>`;
+  if(s.exams.length)h+=`<p>Thi thử: ${s.exams.slice(-5).map(e=>E(e.label)+' <b>'+String(e.score).replace('.',',')+'</b>').join(' · ')}</p>`;
+  $('repB').innerHTML=h}catch(e){$('repB').innerHTML=`<p class="note">Chưa tải được kết quả (${E(e.message)}).</p>`}}
+function render(){acc();subs()}
+async function pick(id){HCC.LS.set('hcc-child',id);ui.edit=null;render();report();try{await HCC.pullAll(id)}catch(e){}}
+async function call(fn){ui.busy=true;ui.msg='';render();try{await fn()}catch(e){ui.msg=e.message;ui.ok=false;if(e.auth)ui.step='email'}ui.busy=false;render()}
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
+ if(f=='fEmail'){ui.email=$('iEmail').value.trim();call(async()=>{await HCC.api('requestCode',{email:ui.email});ui.step='code'})}
+ if(f=='fCode'){const code=$('iCode').value.trim();call(async()=>{const r=await HCC.api('verifyCode',{email:ui.email,code});HCC.LS.set('hcc-session',{token:r.token,email:r.email,report:r.report,children:r.children});ui.step='email';if(r.children.length)await pick((r.children.find(c=>c.id==HCC.LS.get('hcc-child'))||r.children[0]).id)})}
+ if(f=='fKid'){const id=ui.edit&&ui.edit!='new'?ui.edit:null,name=$('iName').value,cls=$('iCls').value;call(async()=>{const s=HCC.session(),before=(s.children||[]).map(c=>c.id);const r=await HCC.api('saveChild',{id,name,cls});s.children=r.children;HCC.LS.set('hcc-session',s);ui.edit=null;
+  const nw=r.children.find(c=>!before.includes(c.id));if(nw){if(!before.length)Object.values(HCC.SUBJECT_KEYS).forEach(k=>{const g=localStorage.getItem(k);if(g&&!localStorage.getItem(k+':'+nw.id)){localStorage.setItem(k+':'+nw.id,g);HCC.LS.set('hcc-dirty:'+k+':'+nw.id,{childId:nw.id})}});await pick(nw.id)}})}
+});
+document.addEventListener('change',e=>{if(e.target.id=='sRep'){const v=e.target.value;ui.openSet=1;call(async()=>{const r=await HCC.api('setReport',{report:v});const s=HCC.session();s.report=r.report;HCC.LS.set('hcc-session',s);ui.msg='Đã lưu cách gửi báo cáo';ui.ok=true})}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.kid){if(b.dataset.kid=='new'){ui.edit='new';ui.msg='';return render()}return pick(b.dataset.kid)}
+ if(b.dataset.edit){ui.edit=b.dataset.edit;ui.delAsk=0;return render()}
+ const id=b.id;
+ if(id=='bCancel'){ui.edit=null;return render()}
+ if(id=='bBack'){ui.step='email';ui.msg='';return render()}
+ if(id=='bResend')return call(async()=>{await HCC.api('requestCode',{email:ui.email});ui.msg='Đã gửi lại mã';ui.ok=true});
+ if(id=='bOut'){HCC.api('logout').catch(()=>{});HCC.LS.del('hcc-session');HCC.LS.del('hcc-child');ui={step:'email',email:'',msg:''};$('rep').hidden=true;return render()}
+ if(id=='bSend'){ui.openSet=1;return call(async()=>{const r=await HCC.api('report',{days:7});ui.msg=r.sent?'Đã gửi báo cáo 7 ngày qua vào email':'Chưa có hồ sơ nào để báo cáo';ui.ok=r.sent})}
+ if(id=='bDel'){if(!ui.delAsk){ui.delAsk=1;return render()}const cid=b.dataset.id;return call(async()=>{const r=await HCC.api('deleteChild',{id:cid});const s=HCC.session();s.children=r.children;HCC.LS.set('hcc-session',s);ui.edit=null;ui.delAsk=0;if(HCC.LS.get('hcc-child')==cid){HCC.LS.del('hcc-child');if(r.children[0])await pick(r.children[0].id);else $('rep').hidden=true}})}
+});
+render();
+if(HCC.API&&HCC.session()){const s=HCC.session();if(!HCC.child()&&s.children?.length)pick(s.children[0].id);else if(HCC.child()){report();HCC.pullAll(HCC.child().id).catch(()=>{})}
+ HCC.api('me').then(r=>{const s=HCC.session();if(!s)return;s.children=r.children;s.report=r.report;HCC.LS.set('hcc-session',s);render()}).catch(e=>{if(e.auth){ui.msg=e.message;render()}})}
 }
 </script>
 </body>
