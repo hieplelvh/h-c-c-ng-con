@@ -125,6 +125,7 @@ details{margin-top:12px}summary{font-weight:700;cursor:pointer;min-height:40px;d
 .pq li{margin-bottom:10px;font-size:18px}.po{display:flex;flex-wrap:wrap;gap:4px 22px}.key{border-top:2px dashed var(--line);margin-top:18px;padding-top:6px}
 @media print{header,.top,.noprint{display:none!important}body{background:#fff;color:#000;font-size:14px}main{padding:0}.card{border:0;padding:0}.key{break-before:page}.pq li{font-size:15px;break-inside:avoid}}
 .mau{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.mau b{font-size:18px;line-height:1.2;display:block}.mau audio{width:100%;margin-top:6px}
+.vid{margin-top:10px}.vid b{font-size:16px!important}.vf iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin:6px 0}a.lk{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;border-radius:14px;color:inherit;font-weight:600}
 </style>
 </head>
 <body>
@@ -171,6 +172,10 @@ const SIGN={
 'Pha':{d:'Nắm tay, ngón cái chỉ xuống dưới.',c:'#18a058'},
 'Son':{d:'Bàn tay duỗi thẳng, lòng bàn tay hướng vào người.',c:'#2350d8'},
 'La':{d:'Bàn tay thả lỏng, các ngón chúc xuống.',c:'#7b4ddb'}};
+const VIDEOS={s1:[['encY3xeZBow','Hát mẫu – kênh khoamusic'],['eBUJGz7mJKw','Hát mẫu – kênh Khóa Son']],s2:[['l1bBeDKuPKM','Bài hát mẫu – kênh khoamusic']]};
+const EMBED=/github\.io$|^localhost$|^$/.test(location.hostname);
+function videoBox(k){return (VIDEOS[k]||[]).map(v=>`<div class="vid"><b>${esc(v[1])}</b><div class="vf" id="vf_${v[0]}"></div><div class="row">${EMBED?`<button class="go" data-vid="${v[0]}">▶ Xem video ở đây</button>`:''}<a class="ghost lk" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener">Mở trên YouTube ↗</a></div></div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(!b)return;stopAll();const id=b.dataset.vid;const f=$('vf_'+id);f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Video hát mẫu" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.remove()});
 const NAMES=['Đô','Rê','Mi','Pha','Son','La'];
 const NP={'Đô':'C4','Rê':'D4','Mi':'E4','Pha':'F4','Son':'G4','La':'A4'};
 
@@ -301,7 +306,9 @@ function home(){stopAll();$('view').hidden=true;$('home').hidden=false;totStars(
 <button class="big c2" data-go="s2">${IC.song('#18a058')}<span>Hát theo: Chú chim nhỏ dễ thương<small>${S2.by} · nhịp 4/4</small>${stars(S.stars.s2||0)}</span></button>
 <button class="big c3" data-go="d2">${IC.song('#7b4ddb')}<span>Bài đọc nhạc số 2<small>Đọc tên nốt, gõ đệm, ký hiệu bàn tay</small>${stars(S.stars.d2||0)}</span></button>
 </div>
-<h2>Bài mẫu để nghe</h2>
+<h2>Video hát mẫu</h2>
+<div class="mau"><div class="card"><b style="font-size:20px">Học sinh lớp Hai chăm ngoan</b>${videoBox('s1')}</div><div class="card"><b style="font-size:20px">Chú chim nhỏ dễ thương</b>${videoBox('s2')}</div></div>
+<h2>Tiếng đàn mẫu và nhạc đệm</h2>
 <div class="mau">${[['1-hoc-sinh-lop-hai-mau','Học sinh lớp Hai chăm ngoan – mẫu','Giai điệu, đàn đệm, gõ theo phách · hát 2 lần'],['1-hoc-sinh-lop-hai-nhac-dem','Học sinh lớp Hai chăm ngoan – nhạc đệm','Không có giai điệu, con tự hát · 2 lần'],['2-chu-chim-nho-de-thuong-mau','Chú chim nhỏ dễ thương – mẫu','Giai điệu, đàn đệm, gõ theo phách · hát 2 lần'],['2-chu-chim-nho-de-thuong-nhac-dem','Chú chim nhỏ dễ thương – nhạc đệm','Không có giai điệu, con tự hát · 2 lần'],['3-doc-nhac-so-2-mau','Bài đọc nhạc số 2 – mẫu','Tiếng đàn từng nốt, gõ theo tiết tấu · đọc 2 lần']].map(m=>`<div class="card"><b>${m[1]}</b><div class="note">${m[2]}</div><audio controls preload="none" src="mau/${m[0]}.mp3"></audio></div>`).join('')}</div>
 <p class="note">Mỗi bài có 2 tiếng gõ đếm trước khi vào bài. Bật bài mẫu trên điện thoại hoặc loa để con hát và gõ đệm theo.</p>
 <h2>Bài tập</h2>
@@ -329,6 +336,7 @@ function studio(song){const v=$('view');const fm=flowerMap(song);let spd=1,acc='
 <div class="ly" id="ly"></div>
 <div class="hint" id="hint"></div>
 <div class="leg"><span><i style="background:var(--red)"></i>phách mạnh</span><span><i style="background:var(--yel)"></i>phách nhẹ</span><span>Gõ theo phách: gõ đều vào mọi bông hoa. Gõ theo nhịp: chỉ gõ vào hoa đỏ.</span></div>
+<details${VIDEOS[song.id]?' open':''}><summary>Video hát mẫu</summary>${videoBox(song.id)}</details>
 <details><summary>Lời bài hát đầy đủ</summary><div class="lyr">${song.lines.map(l=>l.filter(n=>n[0]!='r'&&n[2]!='_'&&n[2]!='♪').map(n=>n[2]).join(' ').replace(/ ,/g,',')).join('\n')}${song.id=='s2'?'\n(Hát lại từ đầu đến chữ "Hết": Lại đây hỡi chú chim nhỏ xinh dễ thương.)':''}</div></details>
 <details><summary>Gợi ý vận động theo từng câu</summary><ol>${song.moves.map(m=>`<li>${esc(m)}</li>`).join('')}</ol></details>
 <details><summary>Câu hỏi trong sách</summary><ol>${song.qs.map(m=>`<li>${esc(m)}</li>`).join('')}</ol></details>
