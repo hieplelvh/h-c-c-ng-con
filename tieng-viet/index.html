@@ -166,6 +166,34 @@ details.box2{background:var(--card);border:2px solid var(--line);border-radius:1
 @media(max-width:520px){.mt button{font-size:15px;min-height:48px}.tw{font-size:19px}}
 .ds.tf>div{display:flex;flex-direction:column;align-items:stretch;gap:8px}.ds.tf .sg{justify-content:flex-end}.ds.tf .ctw{font-size:18px;line-height:1.5}
 .pool .chipb{background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:17px}.pool .chipb.sel{background:var(--blue);color:#fff;border-color:var(--blue);outline:none}
+.k-sv{background:light-dark(#dbe6ff,#22336b);color:light-dark(#1a3bb0,#bcd0ff);border-radius:6px;padding:0 4px;font-weight:700}
+.k-hd{background:light-dark(#ffe0dc,#5a2a24);color:light-dark(#c2331f,#ffc3b9);border-radius:6px;padding:0 4px;font-weight:700}
+.k-dd{background:light-dark(#d8f5e3,#1d4a39);color:light-dark(#0f7a40,#a9efc8);border-radius:6px;padding:0 4px;font-weight:700}
+.gnp{font-size:18px;line-height:1.6}.gnp p{margin:6px 0}.gnt{display:flex;align-items:center;gap:10px;font-size:24px;margin:0 0 10px}.gne{font-size:32px}
+.gn3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
+.gk{background:var(--soft);border-radius:16px;padding:12px;border:2px solid var(--line)}.gk>b{font-size:19px;display:block}
+.gk.sv{border-color:#2350d8}.gk.hd{border-color:#ff5a4e}.gk.dd{border-color:#18a058}
+.gk .eg,.eg{font-style:italic;color:var(--mut)}.gk .ask{font-size:16px}.bigd{font-size:40px!important;line-height:1;color:var(--blue)}
+.ex{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;line-height:1.9}
+.tip{background:light-dark(#fff6d6,#3d3518);border-radius:14px;padding:10px 14px;margin:10px 0}
+.gt{width:100%;border-collapse:collapse;margin:8px 0;font-size:17px}.gt th,.gt td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.gt th{background:var(--soft)}
+.gl{padding-left:22px;margin:6px 0}.gl li{margin:4px 0}.cmk{color:var(--coral);font-size:24px}
+.gnmini{margin-bottom:10px}.gnmini .gnp{font-size:16px}
+.gnc .gne{font-size:30px;display:grid;place-items:center;width:48px;height:48px}
+@media(max-width:520px){.gnp{font-size:16px}.gt{font-size:14px}.gt th,.gt td{padding:5px}}
+/* Ghi nhớ v2 */
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;margin:8px 0}
+.abc span{display:flex;flex-direction:column;align-items:center;background:#fff;border:2px solid #e3e8f2;border-radius:12px;padding:6px 2px;line-height:1.2}
+.abc b{font-size:24px;color:#2b6cb0}.abc small{font-size:13px;color:#888}.abc i{font-size:13px;font-style:normal;color:#555}
+.sgkr{font-size:14px;color:#777;margin:-4px 0 10px}
+.gnp h4{margin:16px 0 6px;font-size:18px;color:#2b6cb0}
+.chh b{font-size:22px;color:#c0392b}
+.gbai{background:#fff;border:2px solid #e3e8f2;border-radius:14px;padding:10px 12px;margin:8px 0}
+.gbh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.gbai ul{margin:6px 0 0;padding-left:20px}.gbai li{margin:3px 0}
+.gnb summary{font-weight:700;cursor:pointer}
+@media(max-width:600px){.abc{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}.abc b{font-size:20px}}
+.gbh b{flex:1 1 100%}.gbh small{color:#888}.gbh .mini{margin-left:auto}
 </style>
 </head>
 <body>
@@ -179,6 +207,9 @@ details.box2{background:var(--card);border:2px solid var(--line);border-radius:1
 <button class="big b1" id="bExam"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="5" width="40" height="48" rx="6" fill="#fff"/><path d="M16 18h24M16 27h24M16 36h14" stroke="#ff5a4e" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="41" r="11" fill="#ffcf33"/><path d="M41 35v6l4 3" stroke="#1b2250" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>Thi thử phần Đọc hiểu<small>Chọn ngẫu nhiên một đề, làm trong 35 phút, chấm điểm 10 và xem lời giải</small></span></button>
 <button class="big b2" id="bWrong"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="#fff"/><path d="M18 29l7 7 14-16" stroke="#2350d8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ôn lại câu sai<small id="wn"></small></span></button>
 </div>
+<h2>Ghi nhớ trước khi luyện</h2>
+<p class="note">Lý thuyết ngắn gọn của từng phần, có ví dụ tô màu và mẹo nhớ. Con đọc xong làm “Kiểm tra nhanh 3 câu” rồi vào luyện.</p>
+<div class="grid gng" id="gnList"></div>
 <h2>Đề ôn tập của cô</h2>
 <p class="note">Ba đề “Ôn tập cuối học kì I” phần Đọc cô phát, làm ngay trên máy. Câu viết câu trả lời thì bố mẹ chấm giúp con.</p>
 <div class="row" id="desCo"></div>
@@ -842,11 +873,11 @@ const HOA=['^hôm nay, ^lan và ^mai cùng đi học.','^bố đưa em về quê
 const NV2=[['Niềm vui của Bi và Bống','hai anh em Bi và Bống'],['Em có xinh không?','voi em'],['Một giờ học','bạn Quang'],['Cầu thủ dự bị','gấu con'],['Tớ nhớ cậu','sóc và kiến'],['Gọi bạn','bê vàng và dê trắng'],['Nhím nâu kết bạn','nhím nâu và nhím trắng'],['Sự tích hoa tỉ muội','chị em Nết và Na'],['Trò chơi của bố','bé Hường và bố'],['Thương ông','bé Việt và ông'],['Chữ A và những người bạn','chữ A'],['Cây xấu hổ','cây xấu hổ và chim xanh']];
 /* Đúng hay sai – nội dung bài đọc SGK */
 const DS=[['Bài “Tôi là học sinh lớp 2”: bạn nhỏ là người đến lớp sớm nhất.',0],['Bài “Tôi là học sinh lớp 2”: các em lớp 1 rụt rè níu chặt tay bố mẹ.',1],['Bài “Niềm vui của Bi và Bống”: hai anh em tìm được bảy hũ vàng.',0],['Bài “Niềm vui của Bi và Bống”: hai anh em vẽ tặng nhau những thứ mình thích.',1],['Bài “Em có xinh không?”: voi em gắn sừng và râu giả thì xinh hơn.',0],['Bài “Một giờ học”: lúc đầu Quang lúng túng khi nói trước lớp.',1],['Bài “Cầu thủ dự bị”: gấu con chăm chỉ luyện tập nên đá bóng ngày càng giỏi.',1],['Bài “Cầu thủ dự bị”: gấu con giận các bạn và bỏ về nhà.',0],['Bài “Tớ nhớ cậu”: sóc viết thư cho kiến: “Tớ nhớ cậu.”',1],['Bài “Gọi bạn”: bê vàng đi tìm cỏ rồi lạc đường về.',1],['Bài “Nhím nâu kết bạn”: nhím nâu rất mạnh dạn ngay từ lần đầu gặp nhím trắng.',0],['Bài “Sự tích hoa tỉ muội”: Nết cõng em chạy lũ đến nơi an toàn.',1],['Bài “Trò chơi của bố”: bố dạy Hường đưa và nhận đồ bằng hai tay.',1],['Bài “Cánh cửa nhớ bà”: khi cháu lớn, bà cài được then trên.',0],['Bài “Thương ông”: Việt để ông vịn vai rồi đỡ ông lên thềm.',1],['Bài “Rồng rắn lên mây”: bạn làm khúc đuôi bị bắt thì đổi vai làm thầy thuốc.',1],['Bài “Làm việc thật là vui”: cành đào nở hoa cho sắc xuân thêm rực rỡ.',1],['Bài “Thả diều”: cánh diều được so sánh với trăng vàng, chiếc thuyền, hạt cau, lưỡi liềm.',1],['Bài “Tớ là lê-gô”: lê-gô chỉ có một màu.',0],['Bài “Mẹ”: mẹ quạt cho con ngủ trong đêm hè oi bức.',1]];
-const KK=['sv','hd','dd'],GN=['Từ chỉ sự vật','Từ chỉ hoạt động','Từ chỉ đặc điểm'];
+const KK=['sv','hd','dd'],GNAMES=['Từ chỉ sự vật','Từ chỉ hoạt động','Từ chỉ đặc điểm'];
 const G_={
 tapWord(){const k=pick(KK);const s=tagParse(pick(TAGS.filter(x=>x.includes(':'+k))));const a=s.map((z,i)=>z.k==k?i:-1).filter(i=>i>=0);return TP2(`Chạm vào tất cả các <b>${WN[k]}</b> trong câu:`,s.map(z=>z.w),a,`${cap(WN[k])}: ${a.map(i=>s[i].w.replace(/[.,!?]$/,'')).join(', ')}.`)},
-sortWord(){const it=KK.flatMap((k,g)=>shuf(WORDS[k]).slice(0,2).map(w=>[w,g]));return SO('Xếp mỗi từ vào đúng nhóm:',GN,it,'Sự vật: người, con vật, đồ vật, cây cối… Hoạt động: việc làm. Đặc điểm: hình dáng, màu sắc, tính nết…')},
-sortTag(){const s=tagParse(pick(TAGS));const it=s.filter(z=>z.k!='x').map(z=>[z.w.replace(/[.,!?]$/,''),KK.indexOf(z.k)]);return SO(`Xếp các từ trong câu <i>“${s.map(z=>z.w).join(' ')}”</i> vào đúng nhóm:`,GN,it,'')},
+sortWord(){const it=KK.flatMap((k,g)=>shuf(WORDS[k]).slice(0,2).map(w=>[w,g]));return SO('Xếp mỗi từ vào đúng nhóm:',GNAMES,it,'Sự vật: người, con vật, đồ vật, cây cối… Hoạt động: việc làm. Đặc điểm: hình dáng, màu sắc, tính nết…')},
+sortTag(){const s=tagParse(pick(TAGS));const it=s.filter(z=>z.k!='x').map(z=>[z.w.replace(/[.,!?]$/,''),KK.indexOf(z.k)]);return SO(`Xếp các từ trong câu <i>“${s.map(z=>z.w).join(' ')}”</i> vào đúng nhóm:`,GNAMES,it,'')},
 sortCau(){const it=shuf(['gt','hd','dd']).flatMap(k=>shuf(CB[k]).slice(0,R(1,2)).map(c=>[sen(c),['gt','hd','dd'].indexOf(k)]));return SO('Xếp mỗi câu vào đúng kiểu câu:',KIEU,it,'Câu giới thiệu: Ai là gì? · Câu nêu hoạt động: Ai làm gì? · Câu nêu đặc điểm: Ai thế nào?')},
 matchCau(){const ks=['gt','hd','dd'];const cs=ks.map(k=>pick(CB[k]));return MT('Nối mỗi câu với kiểu câu của nó:',cs.map(sen),ks.map(k=>KN[k]),'Câu giới thiệu trả lời Là gì? · Câu nêu hoạt động trả lời Làm gì? · Câu nêu đặc điểm trả lời Thế nào?')},
 matchTrai(){const ps=[];for(const t of shuf(TRAI)){if(ps.length>=4)break;if(!ps.some(p=>p.includes(t[0])||p.includes(t[1])))ps.push(t)}return MT('Nối mỗi từ với từ <b>trái nghĩa</b> của nó:',ps.map(p=>p[0]),ps.map(p=>p[1]),ps.map(p=>`${p[0]} – ${p[1]}`).join(' · '))},
@@ -867,6 +898,208 @@ T.ct.push(G_.sortCT,G_.tapLoi,G_.tapLoi);
 T.hoa=[G_.tapHoa,G_.tapHoa,G_.tapLoi,G_.tapLoi,()=>{const x=pick(LOI);const ok=x[0];const bad=x[0].replace(x[1],x[2]);const y=pick(HOA);const yb=y.replace(/\^/g,'');const yo=y.split(' ').map(z=>z[0]=='^'?cap(z.slice(1)):z).join(' ');return Math.random()<.5?Q('Câu nào viết <b>đúng chính tả</b>?',ok,[bad,ok.replace(/^./,c=>c.toLowerCase())],`Câu đúng: ${ok}`):Q('Câu nào viết hoa <b>đúng</b>?',yo,[yb,cap(yb)],`Câu đúng: ${yo}`)}];
 T.mix=Object.values(G_);
 ST.push(['hoa','Viết hoa và sửa lỗi sai','Viết hoa tên riêng, tìm chữ viết sai chính tả'],['mix','Thử thách nhiều dạng','Nối cột, xếp nhóm, chạm chọn từ, đúng hay sai']);
+
+/* ===== GHI NHỚ (LÝ THUYẾT) – bám theo SGK Tiếng Việt 2, tập một (Kết nối tri thức) ===== */
+const kSv=s=>`<span class="k-sv">${s}</span>`,kHd=s=>`<span class="k-hd">${s}</span>`,kDd=s=>`<span class="k-dd">${s}</span>`;
+const sgkRef=s=>`<p class="sgkr">📗 Trong sách: ${s}</p>`;
+const GN={
+chu:{ten:'Bảng chữ cái tiếng Việt',em:'🔡',html:`
+<p>Bảng chữ cái tiếng Việt có <b>29 chữ cái</b>. Con học thuộc <b>thứ tự</b> và <b>tên</b> của từng chữ.</p>
+<div class="abc">${[['a','a'],['ă','á'],['â','ớ'],['b','bê'],['c','xê'],['d','dê'],['đ','đê'],['e','e'],['ê','ê'],['g','giê'],['h','hát'],['i','i'],['k','ca'],['l','e-lờ'],['m','em-mờ'],['n','en-nờ'],['o','o'],['ô','ô'],['ơ','ơ'],['p','pê'],['q','quy'],['r','e-rờ'],['s','ét-sì'],['t','tê'],['u','u'],['ư','ư'],['v','vê'],['x','ích-xì'],['y','i dài']].map(([c,n],i)=>`<span><small>${i+1}</small><b>${c}</b><i>${n}</i></span>`).join('')}</div>
+<div class="tip">💡 <b>Sắp xếp tên theo bảng chữ cái:</b> nhìn <b>chữ cái đầu tiên</b> của tên, chữ nào đứng trước trong bảng thì xếp trước. Ví dụ: <i>Quân → Tuấn → Vân</i> (vì q đứng trước t, t đứng trước v).</div>
+<div class="ex">Danh sách học sinh thường xếp theo <b>tên</b> (tiếng cuối của họ và tên): Trần Trường <b>A</b>n, Nguyễn Hà <b>A</b>nh, Nguyễn Ngọc <b>B</b>ảo, Đỗ Duy <b>B</b>ắc, Vũ Tiến <b>B</b>ình, Lê Thị <b>C</b>úc… (Bài 12)</div>
+${sgkRef('Bài 2, 4, 6 (tìm chữ cái còn thiếu, học thuộc tên chữ); Bài 4, 6, 8 (sắp xếp tên sách, tên bạn theo bảng chữ cái); Bài 12 (Danh sách học sinh).')}`},
+tu:{ten:'Từ chỉ sự vật, hoạt động, đặc điểm',em:'🧸',st:'tu',html:`
+<div class="gn3">
+<div class="gk sv"><b>Từ chỉ sự vật</b><p>Gọi tên <b>người</b> (học sinh, mẹ, cô giáo), <b>vật</b> (cặp sách, cánh đồng, hũ vàng), <b>con vật</b> (voi, gấu, nhím), <b>cây cối</b> (cây bàng, hoa hồng).</p><p class="ask">Trả lời câu hỏi: <b>Ai? Cái gì? Con gì?</b></p></div>
+<div class="gk hd"><b>Từ chỉ hoạt động</b><p>Chỉ <b>việc làm, cử động</b>: đi học, quét nhà, tưới cây, nhặt cành cây, nhổ cỏ, đá bóng, giúp đỡ, chia sẻ, nhường bạn.</p><p class="ask">Trả lời câu hỏi: <b>Làm gì?</b></p></div>
+<div class="gk dd"><b>Từ chỉ đặc điểm</b><p>Chỉ <b>màu sắc, hình dáng, tính nết</b>: đen láy, bầu bĩnh, xanh biếc, lóng lánh, nhọn hoắt, thẳng tắp, hiền lành, chăm chỉ, tươi vui.</p><p class="ask">Trả lời câu hỏi: <b>Thế nào?</b></p></div>
+</div>
+<h4>Các nhóm từ khác trong sách</h4>
+<table class="gt">
+<tr><td><b>Đặc điểm ngoại hình</b> (Bài 6)</td><td>đôi mắt <i>đen láy</i>, mái tóc <i>đen nhánh</i>, khuôn mặt <i>bầu bĩnh</i>, vầng trán <i>sáng cao</i></td></tr>
+<tr><td><b>Đặc điểm đồ dùng học tập</b> (Bài 16)</td><td>thước kẻ <i>thẳng tắp</i>, trang giấy <i>trắng tinh</i>, bút chì <i>nhọn hoắt</i>, mực <i>tím ngắt</i></td></tr>
+<tr><td><b>Từ chỉ cảm xúc</b> (Bài 19, 24)</td><td>vui sướng, ngạc nhiên, mừng rỡ, thích chí, hớn hở</td></tr>
+<tr><td><b>Từ chỉ âm thanh</b> (Bài 21)</td><td>tiếng sáo diều <i>trong ngần, chơi vơi, reo vang</i></td></tr>
+<tr><td><b>Từ chỉ dáng vẻ</b> (Bài 30)</td><td>lon ton, nhanh nhảu (dáng vẻ của Việt); nhăn nhó, khập khiễng (của ông)</td></tr>
+<tr><td><b>Từ nói về vật như nói về người</b> (Bài 11)</td><td>trống <i>ngẫm nghĩ, buồn, mừng vui</i></td></tr></table>
+<div class="ex"><b>Ví dụ trong câu:</b><br>${kSv('Chú mèo')} ${kHd('nằm')} ${kHd('sưởi nắng')} bên ${kSv('hiên nhà')}.<br>${kSv('Bạn Hà')} rất ${kDd('thông minh')} và ${kDd('vui tính')}.<br>${kSv('Mẹ')} ${kHd('may')} ${kSv('chiếc áo')} ${kDd('mới')}, lại ${kHd('thêu')} thêm một ${kSv('bông hoa')}. (Bài 30)</div>
+<div class="tip">💡 <b>Mẹo:</b> Ghép thử với “rất”: <i>rất đẹp, rất chăm chỉ</i> nghe được → thường là từ chỉ đặc điểm. Đặt sau “đang”: <i>đang đọc, đang chạy</i> → từ chỉ hoạt động. Đặt sau “cái, con, quyển, bạn”: <i>cái bàn, con mèo</i> → từ chỉ sự vật.</div>
+${sgkRef('Bài 2, 3, 4, 5, 6, 7, 10, 12, 14, 16, 20, 22, 25, 27, 29, 30.')}`},
+cau:{ten:'Ba kiểu câu và cách đặt câu',em:'💬',st:'cau',html:`
+<table class="gt"><tr><th>Kiểu câu</th><th>Mẫu</th><th>Ví dụ trong sách</th></tr>
+<tr><td><b>Câu giới thiệu</b><br><small>Bài 2, 10</small></td><td>Ai (cái gì, con gì) <b>là gì?</b></td><td>${kSv('Bạn Hà')} <u>là học sinh lớp 2A</u>.<br>${kSv('Bố em')} <u>là bác sĩ</u>.<br>${kSv('Tiếng Việt')} <u>là môn học tôi yêu thích nhất</u>.</td></tr>
+<tr><td><b>Câu nêu hoạt động</b><br><small>Bài 4, 8, 10, 20</small></td><td>Ai (con gì, cái gì) <b>làm gì?</b></td><td>${kSv('Con gà trống')} <u>gáy vang báo trời sắp sáng</u>.<br>${kSv('Em')} <u>quét nhà</u>.<br>${kSv('Hai bạn')} <u>chơi bóng bàn</u>.</td></tr>
+<tr><td><b>Câu nêu đặc điểm</b><br><small>Bài 6, 12, 13, 16, 22, 26</small></td><td>Ai (cái gì, con gì) <b>thế nào?</b></td><td>${kSv('Đôi mắt')} <u>đen láy</u>.<br>${kSv('Thân trống')} <u>nâu bóng</u>.<br>${kSv('Cục tẩy')} <u>nhỏ xíu như một viên kẹo</u>.<br>${kSv('Giọng nói của bố')} <u>trầm ấm</u>.</td></tr></table>
+<div class="tip">💡 <b>Cách nhận ra:</b> Tìm bộ phận đứng sau “Ai/cái gì/con gì”. Có chữ <b>“là”</b> nối với tên gọi → câu giới thiệu. Là <b>việc làm</b> → câu nêu hoạt động. Tả <b>trông thế nào</b> → câu nêu đặc điểm.</div>
+<h4>Các kiểu câu khác có trong sách</h4>
+<ul class="gl"><li><b>Câu nêu công dụng</b> (Bài 14): <i>Bút màu <u>dùng để</u> vẽ tranh.</i></li>
+<li><b>Câu thể hiện sự ngạc nhiên</b> (Bài 3, 9): <i>Cầu vồng kìa! Đẹp quá!</i></li>
+<li><b>Câu thể hiện tình cảm</b> (Bài 9, 27): <i>Em rất yêu quý cô giáo của em. Con cảm ơn mẹ.</i></li>
+<li><b>Câu “Nếu… thì…”</b> (Bài 23): <i>Nếu thầy nói “không” thì rồng rắn đi tiếp.</i></li>
+<li><b>Sắp xếp từ thành câu</b> (Bài 22): <i>chú gấu bông, rất, mềm mại</i> → <i>Chú gấu bông rất mềm mại.</i></li></ul>
+<div class="ex"><b>Đặt câu hỏi cho bộ phận in đậm:</b><br><b>Con gà trống</b> gáy vang. → <i>Con gì gáy vang?</i><br>Con gà trống <b>gáy vang</b>. → <i>Con gà trống làm gì?</i><br>Bầu trời <b>xanh ngắt</b>. → <i>Bầu trời thế nào?</i></div>`},
+dau:{ten:'Dấu chấm, chấm hỏi, chấm than',em:'❓',st:'dau',html:`
+<table class="gt"><tr><th>Câu dùng để…</th><th>Dấu cuối câu</th><th>Ví dụ trong sách (Bài 18)</th></tr>
+<tr><td><b>Kể lại sự việc</b>, giới thiệu, tả</td><td class="bigd">.</td><td>Hằng ngày, hai bạn thường rủ nhau đi học.</td></tr>
+<tr><td><b>Hỏi điều chưa biết</b></td><td class="bigd">?</td><td>Vì sao lúc chia tay sóc, kiến rất buồn?</td></tr>
+<tr><td><b>Bộc lộ cảm xúc</b> (vui, ngạc nhiên, khen), <b>gọi, yêu cầu</b></td><td class="bigd">!</td><td>Sóc ơi, tớ cũng nhớ cậu!</td></tr></table>
+<div class="tip">💡 Câu hỏi thường có các từ: <b>ai, gì, nào, đâu, sao, bao giờ, mấy, không, chưa, được không</b>. Câu cảm thường có: <b>ôi, chà, quá, lắm, thật, ơi</b>.</div>
+<div class="ex"><b>Bài 14 – Bút chì và Tẩy:</b><br>– Tẩy ơi, cậu giúp tớ một chút được không<b class="cmk">?</b><br>– Cậu muốn tớ giúp gì nào<b class="cmk">?</b><br>– Tớ muốn xoá hình vẽ này<b class="cmk">.</b><br>– Tớ sẽ giúp cậu<b class="cmk">.</b><br>– Cảm ơn cậu<b class="cmk">!</b></div>
+<div class="ex"><b>Bài 28 – Đặt câu:</b><br>Bố: – Nam ơi<b class="cmk">!</b> Con hãy đặt một câu có từ “đường” nhé<b class="cmk">!</b><br>Con: – Bố em đang uống cà phê<b class="cmk">.</b><br>Bố: – Thế từ “đường” đâu<b class="cmk">?</b></div>
+<div class="tip">💡 Sau dấu chấm, chấm hỏi, chấm than thì chữ đầu câu tiếp theo phải <b>viết hoa</b>.</div>
+${sgkRef('Bài 14, 16 (dấu chấm, dấu chấm hỏi); Bài 18, 28 (thêm dấu chấm than).')}`},
+phay:{ten:'Dấu phẩy',em:'✏️',st:'phay',html:`
+<p>Dấu phẩy dùng để <b>ngăn cách các từ cùng loại</b> được kể ra liên tiếp trong câu: các đồ vật, con vật, việc làm hoặc đặc điểm.</p>
+<div class="ex"><b>Mẫu trong sách (Bài 24):</b> Chú thỏ bông rất mềm mại<b class="cmk">,</b> dễ thương.<br>Em thích đồ chơi ô tô<b class="cmk">,</b> máy bay.<br>Bố dạy em làm đèn ông sao<b class="cmk">,</b> diều giấy.<br>Các bạn đá bóng<b class="cmk">,</b> đá cầu<b class="cmk">,</b> nhảy dây trên sân trường.<br>Chi nhận được bao nhiêu là quà: búp bê<b class="cmk">,</b> hộp đựng bút<b class="cmk">,</b> đồng hồ báo thức và chiếc nơ hồng.</div>
+<div class="tip">💡 <b>Ghi nhớ:</b> Hai thứ cuối được nối bằng chữ <b>“và”</b> thì <b>không</b> đặt dấu phẩy trước chữ “và”.</div>
+<div class="tip">💡 <b>Cách làm:</b> đọc to câu, tìm những từ <b>cùng loại đứng liền nhau</b> (cùng là đồ chơi, cùng là việc làm…). Giữa hai từ đó, chỗ nào phải ngắt hơi thì đặt dấu phẩy.</div>
+${sgkRef('Bài 24 – Luyện tập: “Cần đặt dấu phẩy vào vị trí nào trong mỗi câu sau?”.')}`},
+ct:{ten:'Chính tả theo từng bài',em:'🔤',st:'ct',html:`
+<h4>1. Quy tắc c/k, g/gh, ng/ngh (Bài 10, 12, 14, 18, 20, 22)</h4>
+<table class="gt"><tr><th>Đứng trước <b>e, ê, i</b></th><th>Đứng trước các chữ còn lại</th></tr>
+<tr><td><b>k</b>: kể chuyện, thước kẻ, con kiến</td><td><b>c</b>: cá vàng, cái cặp, cây bàng</td></tr>
+<tr><td><b>gh</b>: ghế, ghi nhớ, ghé thăm</td><td><b>g</b>: con gà, gọn gàng, suối gặp bạn</td></tr>
+<tr><td><b>ngh</b>: nghỉ hè, nghe nhạc, suy nghĩ</td><td><b>ng</b>: con ngan, ngôi nhà, ngủ ngon</td></tr></table>
+<div class="tip">💡 Câu thần chú: <b>“K, gh, ngh đi với e, ê, i.”</b> Trong sách: <i>Trăm nghe không bằng một thấy. Có công mài sắt, có ngày nên kim.</i></div>
+<h4>2. Các âm đầu dễ nhầm</h4>
+<table class="gt">
+<tr><td><b>ch / tr</b> (Bài 10, 22, 30)</td><td>mặt trời, chân, trăng; Trung thu, chung sức, trong xanh</td></tr>
+<tr><td><b>s / x</b> (Bài 12)</td><td>sân trường, quyển sách – màu xanh, xếp hàng</td></tr>
+<tr><td><b>r / d / gi</b> (Bài 14, 26)</td><td>chậm như rùa, nắng tốt dưa; mẹ dắt em, sáo diều réo rắt; em bé reo lên, gieo hạt</td></tr>
+<tr><td><b>l / n</b> (Bài 16, 28)</td><td>Dao có mài mới sắc, người có học mới nên. Hay học thì sang, hay làm thì có.</td></tr>
+<tr><td><b>v / d</b> (Bài 10)</td><td>chim vành khuyên, dáng trông, gọi dạ bảo vâng</td></tr>
+<tr><td><b>da / gia</b> (Bài 24)</td><td>cặp da, gia đình, da dẻ, gia vị</td></tr></table>
+<h4>3. Các vần dễ nhầm</h4>
+<table class="gt">
+<tr><td>an / ang (Bài 14)</td><td>cái bàn, cây bàng</td></tr>
+<tr><td>ăn / ăng, ân / âng (Bài 16)</td><td>nắn nót, ánh nắng; vân gỗ, vâng lời</td></tr>
+<tr><td>iêu / ươu, en / eng (Bài 18)</td><td>nhiều hoa, hươu cao cổ, chim khướu; dế mèn, cái xẻng</td></tr>
+<tr><td>iu / ưu, iên / iêng (Bài 20)</td><td>líu lo, lưu luyến; hiền lành, siêng năng</td></tr>
+<tr><td>uôn / uông (Bài 22)</td><td>chuồn chuồn, chuông gió, cuộn chỉ</td></tr>
+<tr><td>ươn / ương (Bài 24)</td><td>con đường uốn lượn quanh sườn núi; hoa hướng dương</td></tr>
+<tr><td>iên / yên / uyên, ai / ay (Bài 26)</td><td>ngoài hiên, đứng lặng yên, chim vành khuyên</td></tr>
+<tr><td>ao / au (Bài 28)</td><td>hàng cau cao vút, cây bưởi sau nhà</td></tr>
+<tr><td>ac / at (Bài 30)</td><td>múa hát, con hạc, bát canh</td></tr></table>
+<div class="tip">💡 Dấu <b>hỏi / ngã</b> (Bài 12): <i>nút của ngôi nhà, những ô cửa, khép mở, hàng mi, mỗi khi</i>. Đọc chậm, nghe kĩ giọng để đặt dấu cho đúng.</div>`},
+hoa:{ten:'Viết hoa và chữ hoa trong sách',em:'🅰️',st:'hoa',html:`
+<p>Phải <b>viết hoa</b>:</p>
+<ul class="gl"><li><b>Chữ cái đầu câu</b> (sau dấu chấm, chấm hỏi, chấm than) và <b>đầu mỗi dòng thơ</b>.</li>
+<li><b>Họ và tên người</b>: viết hoa chữ cái đầu của <b>mỗi tiếng</b>: <i>Nguyễn Ngọc Anh, Phạm Hồng Đào, Lê Gia Huy</i> (Bài 8).</li>
+<li><b>Tên nơi chốn</b>: <i>Hà Nội, Trường Tiểu học Lê Quý Đôn, sông Hồng</i>.</li>
+<li><b>Tên riêng của con vật, nhân vật</b>: <i>Bi, Bống, chú mèo Mướp</i>.</li></ul>
+<h4>Chữ hoa và câu ứng dụng trong sách</h4>
+<table class="gt"><tr><th>Bài</th><th>Chữ hoa</th><th>Câu ứng dụng</th></tr>
+${[[1,'A','Ánh nắng tròn ngập sân trường.'],[3,'Ă, Â','Ăn quả nhớ người trồng cây.'],[5,'B','Bạn bè chia ngọt sẻ bùi.'],[7,'C','Có công mài sắt, có ngày nên kim.'],[9,'D','Dung dăng dung dẻ / Dắt trẻ đi chơi.'],[11,'Đ','Đi một ngày đàng, học một sàng khôn.'],[13,'E, Ê','Em yêu mái trường / Có hàng cây mát.'],[15,'G','Gần mực thì đen, gần đèn thì sáng.'],[17,'H','Học thầy không tày học bạn.'],[19,'I, K','Kiến tha lâu cũng đầy tổ.'],[21,'L','Làng quê xanh mát bóng tre.'],[23,'M','Một con ngựa đau cả tàu bỏ cỏ.'],[25,'N','Nói lời hay, làm việc tốt.'],[27,'O','Ong chăm chỉ tìm hoa làm mật.'],[29,'Ô, Ơ','Ông bà sum vầy cùng con cháu.']].map(r=>`<tr><td>${r[0]}</td><td><b class="chh">${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</table>
+<div class="tip">💡 Khi viết câu ứng dụng: chữ đầu viết hoa, các chữ cách nhau khoảng một chữ o, cuối câu có dấu chấm.</div>`},
+von:{ten:'Vốn từ theo chủ điểm',em:'📚',st:'von',html:`
+<table class="gt">
+<tr><td><b>Đồ dùng học tập</b> (Bài 14, 16)</td><td>bút chì, bút màu, thước kẻ, cục tẩy, cặp sách, hộp bút, bảng con, vở, sách giáo khoa, gọt bút chì</td></tr>
+<tr><td><b>Dụng cụ, môn thể thao</b> (Bài 8)</td><td>quả bóng, vợt cầu lông, bóng bàn, đá bóng, bơi lội, cầu lông, cờ vua</td></tr>
+<tr><td><b>Trò chơi dân gian</b> (Bài 8, 23)</td><td>nu na nu nống, dung dăng dung dẻ, kéo co, nhảy dây, rồng rắn lên mây, ô ăn quan, thả diều</td></tr>
+<tr><td><b>Đồ chơi</b> (Bài 22, 24)</td><td>diều, chong chóng, đèn ông sao (truyền thống); lê-gô, ô tô điều khiển, búp bê, gấu bông (hiện đại)</td></tr>
+<tr><td><b>Tình cảm bạn bè</b> (Bài 18, 20)</td><td>quý mến, thân thiết, yêu quý, đoàn kết, giúp đỡ, chia sẻ, nhường bạn</td></tr>
+<tr><td><b>Tình cảm gia đình</b> (Bài 28)</td><td>yêu thương, chăm sóc, quan tâm, kính trọng, hiếu thảo</td></tr>
+<tr><td><b>Họ hàng</b> (Bài 26)</td><td>em trai của mẹ: <b>cậu</b>; em gái của mẹ: <b>dì</b>; em trai của bố: <b>chú</b>; em gái của bố: <b>cô</b></td></tr>
+<tr><td><b>Tính cách</b> (Bài 28)</td><td>kiên nhẫn, vui tính, nghiêm khắc, dễ tha thứ</td></tr>
+<tr><td><b>Sách</b> (Bài 15)</td><td>tên sách, tác giả (người viết), nhà xuất bản (nơi sách ra đời), mục lục, bìa sách</td></tr></table>
+<div class="ex"><b>Từ cùng nghĩa</b> (nghĩa giống nhau): chăm chỉ – siêng năng · to – lớn · nhanh – mau<br><b>Từ trái nghĩa</b> (nghĩa ngược nhau): cao – thấp · vui – buồn · chăm chỉ – lười biếng · đầy – vơi</div>`},
+noi:{ten:'Nói và đáp lời',em:'🗣️',html:`
+<table class="gt"><tr><th>Lời</th><th>Ví dụ câu nói (tình huống trong sách)</th></tr>
+<tr><td><b>Chào, tạm biệt</b></td><td>Con chào mẹ, con đi học ạ! · Em chào cô ạ! (Bài 1) · Tạm biệt trống trường nhé! (Bài 11) · Tạm biệt cậu, tớ về trước nhé! (Bài 18)</td></tr>
+<tr><td><b>Khen và đáp lời khen</b></td><td>Cậu giỏi quá! – Cảm ơn cậu! (Bài 6, 8)</td></tr>
+<tr><td><b>Ngạc nhiên</b></td><td>Ôi, bạn hát hay quá! (Bài 9)</td></tr>
+<tr><td><b>Cảm ơn</b></td><td>Cảm ơn các bạn. Nhờ có các bạn, chúng ta đã làm ra cuốn sách hay. (Bài 19)</td></tr>
+<tr><td><b>An ủi</b></td><td>Dê trắng ơi, đừng buồn nhé! Bê vàng sẽ sớm tìm được đường về. (Bài 17)</td></tr>
+<tr><td><b>Xin lỗi và đáp lời xin lỗi</b></td><td>Xin lỗi bạn, tớ vô ý quá! – Không sao đâu. (Bài 20)</td></tr>
+<tr><td><b>Yêu cầu, đề nghị</b></td><td>Bác cho tôi xin bát miến ạ. – Vâng ạ! Bác chờ một chút. (Bài 28)</td></tr>
+<tr><td><b>Biết ơn</b></td><td>Con cảm ơn mẹ, ngày nào mẹ cũng hướng dẫn con học bài. (Bài 27)</td></tr></table>
+<div class="tip">💡 Nói với người lớn nhớ thêm <b>“ạ”</b>, <b>“dạ”</b>, <b>“vâng”</b>; nhìn vào người nghe, giọng vui vẻ, lễ phép.</div>`},
+doc:{ten:'Cách làm bài đọc hiểu',em:'📖',st:'doc',html:`
+<ol class="gl"><li><b>Đọc bài 2 lần</b>: lần 1 đọc cho biết bài kể về ai, việc gì; lần 2 đọc chậm, chú ý các từ được giải nghĩa trong khung “Từ ngữ”.</li>
+<li><b>Đọc kĩ câu hỏi</b>, gạch chân chữ quan trọng (ai, làm gì, vì sao, khi nào, ở đâu).</li>
+<li><b>Tìm câu trong bài</b> có ý trả lời rồi so với từng đáp án A, B, C. Đáp án đúng thường dùng lại <b>từ ngữ trong bài</b>.</li>
+<li>Câu <b>“Vì sao…?”</b> trả lời bắt đầu bằng <b>“Vì…”</b>. Câu <b>“Em học được gì…?”</b> nói điều tốt con muốn làm theo. Câu <b>“Em thấy … là người thế nào?”</b> dùng từ chỉ đặc điểm: chăm chỉ, tốt bụng, dũng cảm, thông minh.</li>
+<li>Câu tự viết: trả lời <b>thành câu đủ ý</b>, viết hoa chữ đầu, có dấu chấm cuối câu.</li></ol>
+<div class="ex">Hỏi: <i>Vì sao cuối cùng cả hai đội đều muốn gấu con về đội của mình?</i> (Bài 8)<br>Trả lời: <b>Vì gấu con chăm chỉ luyện tập nên đá bóng ngày càng giỏi.</b></div>
+<div class="ex">Hỏi: <i>Em học được điều gì từ câu chuyện của voi em?</i> (Bài 5)<br>Trả lời: <b>Em học được rằng mình đẹp nhất khi là chính mình.</b></div>
+<h4>Các dạng câu hỏi hay gặp</h4>
+<ul class="gl"><li>Tìm chi tiết: <i>Bạn nhỏ muốn điều gì?</i></li><li>Giải thích: <i>Vì sao…?</i></li><li>Sắp xếp sự việc, bức tranh theo thứ tự trong bài (Bài 16, 29).</li><li>Chọn nội dung phù hợp với mỗi đoạn (Bài 22).</li><li>Tìm tiếng cùng vần ở cuối dòng thơ (Bài 14, 16).</li><li>Nêu cảm nghĩ: <i>Em thấy tình cảm của bạn nhỏ thế nào?</i></li></ul>`},
+nv:{ten:'Nghe – viết cho đúng, đẹp',em:'🎧',html:`
+<ol class="gl"><li>Nghe đọc cả đoạn một lần, để ý <b>tên riêng</b> và chữ khó.</li>
+<li>Ngồi thẳng lưng, cầm bút đúng, mắt cách vở khoảng 25–30 cm.</li>
+<li>Bài văn: đầu đoạn <b>lùi vào một ô</b>, viết hoa chữ đầu đoạn và đầu câu.</li>
+<li>Bài thơ: viết hoa chữ đầu mỗi dòng; giữa các khổ thơ để cách một dòng; tên bài viết giữa dòng.</li>
+<li>Viết xong, <b>soát lỗi</b>: đọc lại từng chữ, gạch chân chữ sai và viết lại cho đúng.</li></ol>
+<h4>Các bài nghe – viết trong sách</h4>
+<p class="eg">Ngày hôm qua đâu rồi? · Làm việc thật là vui · Một giờ học · Cầu thủ dự bị · Thời khoá biểu · Cái trống trường em · Em học vẽ · Khi trang sách mở ra · Tớ nhớ cậu · Nhím nâu kết bạn · Đồ chơi yêu thích · Nặn đồ chơi · Em mang về yêu thương · Trò chơi của bố · Thương ông · Cô giáo lớp em</p>
+<div class="tip">💡 Bài thi nghe – viết dưới 50 chữ trong khoảng 20 phút. Viết chậm, chắc, đúng chính tả quan trọng hơn viết nhanh.</div>`},
+vd:{ten:'Viết đoạn văn theo sách',em:'📝',html:`
+<div class="gn3">
+<div class="gk"><b>① Câu mở đầu</b><p>Giới thiệu đồ vật, người hoặc việc định kể.</p><p class="eg">Đồ dùng học tập em thích nhất là chiếc hộp bút.</p></div>
+<div class="gk"><b>② 2–3 câu giữa</b><p>Tả hình dáng, màu sắc, công dụng; hoặc kể việc làm theo thứ tự.</p><p class="eg">Hộp bút hình chữ nhật, màu xanh. Trong hộp có bút chì, thước và tẩy.</p></div>
+<div class="gk"><b>③ Câu kết</b><p>Nói tình cảm, suy nghĩ của em.</p><p class="eg">Em rất yêu quý và giữ gìn hộp bút cẩn thận.</p></div>
+</div>
+<h4>Các đề viết đoạn trong sách và câu hỏi gợi ý</h4>
+<table class="gt">
+<tr><td>Bài 2</td><td><b>Tự giới thiệu</b> (2–3 câu): Em tên là gì? Học lớp nào? Em thích gì?</td></tr>
+<tr><td>Bài 4</td><td><b>Kể một việc em đã làm ở nhà</b>: Em đã làm việc gì? Làm thế nào? Em cảm thấy thế nào?</td></tr>
+<tr><td>Bài 6</td><td><b>Kể việc thường làm trước khi đi học</b> (3–4 câu)</td></tr>
+<tr><td>Bài 8</td><td><b>Kể một hoạt động thể thao hoặc trò chơi</b> em đã tham gia</td></tr>
+<tr><td>Bài 10</td><td><b>Viết thời gian biểu</b> từ 5 giờ chiều đến lúc đi ngủ</td></tr>
+<tr><td>Bài 12</td><td><b>Lập danh sách</b> tổ em đăng kí câu lạc bộ</td></tr>
+<tr><td>Bài 14</td><td><b>Giới thiệu một đồ vật dùng để vẽ</b>: tên, hình dạng, màu sắc, công dụng</td></tr>
+<tr><td>Bài 16</td><td><b>Tả một đồ dùng học tập</b>: Em tả đồ dùng nào? Hình dạng, màu sắc? Công dụng? Em giữ gìn thế nào?</td></tr>
+<tr><td>Bài 18</td><td><b>Kể một hoạt động em tham gia cùng các bạn</b></td></tr>
+<tr><td>Bài 20</td><td><b>Kể về một giờ ra chơi</b> ở trường em</td></tr>
+<tr><td>Bài 22</td><td><b>Giới thiệu một đồ chơi</b> trẻ em yêu thích: tên, đặc điểm nổi bật, nhận xét</td></tr>
+<tr><td>Bài 24</td><td><b>Tả một đồ chơi của em</b>: đồ chơi gì? đặc điểm? chơi lúc nào? tình cảm của em</td></tr>
+<tr><td>Bài 26</td><td><b>Kể một việc người thân đã làm cho em</b>: người đó là ai? đã làm gì? suy nghĩ của em</td></tr>
+<tr><td>Bài 28</td><td><b>Thể hiện tình cảm với người thân</b></td></tr>
+<tr><td>Bài 30</td><td><b>Kể một công việc em đã làm cùng người thân</b> (3–5 câu)</td></tr></table>
+<div class="tip">💡 Kiểm tra lại: đủ số câu đề bài yêu cầu, chữ đầu câu viết hoa, cuối câu có dấu chấm, không lặp một từ quá nhiều lần.</div>`}};
+/* ===== GHI NHỚ THEO TỪNG BÀI ===== [bài, viết, chính tả, luyện từ và câu, nói và nghe / viết đoạn] */
+const BAI=[
+[1,'Chữ hoa A: “Ánh nắng tròn ngập sân trường.”','','Từ chỉ các em lớp 1: rụt rè. Nói lời chào tạm biệt mẹ, chào thầy cô, chào bạn.','Nói về những ngày hè của em.'],
+[2,'Nghe – viết: Ngày hôm qua đâu rồi? (2 khổ cuối)','Bảng chữ cái: a, ă, â, b, c, d, đ, e, ê.','Từ chỉ người, chỉ vật (mẹ, cánh đồng), từ chỉ hoạt động. Câu giới thiệu: Bạn Hà là học sinh lớp 2A.','Viết 2–3 câu tự giới thiệu.'],
+[3,'Chữ hoa Ă, Â: “Ăn quả nhớ người trồng cây.”','','Xếp từ chỉ người (Bi, Bống, anh, em) và chỉ vật (hũ vàng, búp bê, ô tô, quần áo). Câu thể hiện sự ngạc nhiên.','Kể lại câu chuyện Niềm vui của Bi và Bống.'],
+[4,'Nghe – viết: Làm việc thật là vui','Bảng chữ cái: g, h, i, k, l, m, n, o, ô, ơ. Xếp tên sách theo bảng chữ cái.','Từ chỉ hoạt động gắn với đồ vật (chổi – quét nhà). Câu nêu hoạt động: Con gà trống gáy vang báo trời sắp sáng.','Viết 2–3 câu kể một việc em đã làm ở nhà.'],
+[5,'Chữ hoa B: “Bạn bè chia ngọt sẻ bùi.”','','Từ chỉ hành động của voi em: nhặt cành cây, nhổ khóm cỏ dại, ngắm mình trong gương.','Kể lại câu chuyện Em có xinh không?'],
+[6,'Nghe – viết: Một giờ học','Bảng chữ cái: p, q, r, s, t, u, ư, v, x, y. Xếp tên các bạn theo bảng chữ cái.','Từ chỉ đặc điểm ngoại hình (đen láy, bầu bĩnh, đen nhánh). Câu nêu đặc điểm: Đôi mắt đen láy. Tìm câu hỏi trong bài.','Viết 3–4 câu kể việc thường làm trước khi đi học.'],
+[7,'Chữ hoa C: “Có công mài sắt, có ngày nên kim.”','','Từ chỉ đặc điểm: đẹp, lóng lánh, xanh biếc. Nói tiếp lời: Mình rất tiếc…','Nghe và kể lại câu chuyện theo tranh.'],
+[8,'Nghe – viết: Cầu thủ dự bị','Viết hoa họ và tên người. Xếp tên theo bảng chữ cái.','Dụng cụ thể thao, trò chơi dân gian. Đặt câu về hoạt động: Hai bạn chơi bóng bàn. Lời khen.','Viết 3–4 câu kể một hoạt động thể thao hoặc trò chơi.'],
+[9,'Chữ hoa D: “Dung dăng dung dẻ / Dắt trẻ đi chơi.”','','Câu thể hiện sự ngạc nhiên; câu thể hiện tình cảm với thầy cô.','Kể chuyện về cậu bé Vũ Duệ ham học.'],
+[10,'Nghe – viết: Thời khoá biểu','c/k; ch/tr; v/d.','Từ chỉ sự vật, hoạt động. Câu nêu hoạt động. Câu giới thiệu môn học: Tiếng Việt là môn học tôi yêu thích nhất.','Viết thời gian biểu từ 5 giờ chiều đến lúc đi ngủ.'],
+[11,'Chữ hoa Đ: “Đi một ngày đàng, học một sàng khôn.”','','Từ nói về trống như nói về người: ngẫm nghĩ, buồn, mừng vui. Nói và đáp lời tạm biệt.','Nói về ngôi trường của em.'],
+[12,'Nghe – viết: Cái trống trường em','g/gh; s/x; dấu hỏi/dấu ngã. Học thuộc bảng chữ cái.','Giải câu đố tìm sự vật, tìm từ chỉ đặc điểm (chậm, nhanh, dài). Câu nêu đặc điểm: Thân trống nâu bóng.','Lập danh sách tổ em đăng kí câu lạc bộ.'],
+[13,'Chữ hoa E, Ê: “Em yêu mái trường / Có hàng cây mát.”','','Từ thể hiện tình cảm với trường lớp. Câu nêu đặc điểm: Sân trường nhộn nhịp. Lời cô ngọt ngào.','Nghe và kể lại câu chuyện theo tranh.'],
+[14,'Nghe – viết: Em học vẽ (2 khổ đầu)','ng/ngh; r/d/gi; an/ang.','Đồ dùng ở góc học tập. Câu nêu công dụng: Bút màu dùng để vẽ tranh. Dấu chấm, dấu chấm hỏi.','Viết 3–4 câu giới thiệu một đồ vật dùng để vẽ.'],
+[15,'Chữ hoa G: “Gần mực thì đen, gần đèn thì sáng.”','','Tên sách, tác giả, nhà xuất bản, mục lục.','Nghe và kể lại câu chuyện theo tranh.'],
+[16,'Nghe – viết: Khi trang sách mở ra (2 khổ cuối)','l/n; ăn/ăng; ân/âng. Viết tên tác giả.','Từ chỉ đặc điểm đồ dùng học tập: thẳng tắp, trắng tinh, nhọn hoắt, tím ngắt. Câu nêu đặc điểm. Dấu chấm, dấu chấm hỏi.','Viết 3–4 câu tả một đồ dùng học tập.'],
+[17,'Chữ hoa H: “Học thầy không tày học bạn.”','','Từ ngữ thể hiện tâm trạng của dê trắng. Nói lời an ủi.','Kể lại câu chuyện Gọi bạn, kể tiếp đoạn kết.'],
+[18,'Nghe – viết: Tớ nhớ cậu','c/k; iêu/ươu; en/eng.','Từ chỉ tình cảm bạn bè: quý mến, thân thiết. Câu kể, câu hỏi, câu cảm và dấu cuối câu.','Viết 3–4 câu kể một hoạt động em tham gia cùng các bạn.'],
+[19,'Chữ hoa I, K: “Kiến tha lâu cũng đầy tổ.”','','Từ chỉ cảm xúc: vui sướng, ngạc nhiên. Nói lời cảm ơn.','Nói về niềm vui của em.'],
+[20,'Nghe – viết: Nhím nâu kết bạn','g/gh; iu/ưu; iên/iêng.','Xếp từ chỉ hoạt động (nhường bạn, giúp đỡ, chia sẻ) và đặc điểm (hiền lành, chăm chỉ, tươi vui). Nói và đáp lời xin lỗi.','Viết 3–4 câu kể về một giờ ra chơi.'],
+[21,'Chữ hoa L: “Làng quê xanh mát bóng tre.”','','Từ chỉ âm thanh của sáo diều: trong ngần, chơi vơi, reo vang. Nói câu tả cánh diều.','Nghe và kể lại câu chuyện theo tranh.'],
+[22,'Nghe – viết: Đồ chơi yêu thích','ng/ngh; ch/tr; uôn/uông.','Tên đồ chơi. Sắp xếp từ thành câu: Chú gấu bông rất mềm mại.','Viết 3–4 câu giới thiệu một đồ chơi trẻ em yêu thích.'],
+[23,'Chữ hoa M: “Một con ngựa đau cả tàu bỏ cỏ.”','','Nói tiếp câu “Nếu… thì…”. Đặt câu về trò chơi em thích.','Nghe và kể lại câu chuyện theo tranh.'],
+[24,'Nghe – viết: Nặn đồ chơi (3 khổ đầu)','da/gia; s/x; ươn/ương.','Giới thiệu đồ chơi và đặc điểm. Dấu phẩy ngăn cách các từ cùng loại.','Viết 3–4 câu tả một đồ chơi của em.'],
+[25,'Chữ hoa N: “Nói lời hay, làm việc tốt.”','','Xếp từ chỉ hoạt động (chạy theo, đi qua) và đặc điểm (đỏ thắm, bé nhỏ, đẹp). Đặt câu về việc chị Nết làm cho em.','Nghe và kể lại câu chuyện theo tranh.'],
+[26,'Nghe – viết: Em mang về yêu thương (2 khổ đầu)','iên/yên/uyên; r/d/gi; ai/ay.','Từ chỉ họ hàng: cậu, chú, dì, cô. Từ chỉ đặc điểm. Câu nêu đặc điểm: Giọng nói của bố trầm ấm.','Viết 3–4 câu kể một việc người thân đã làm cho em.'],
+[27,'Chữ hoa O: “Ong chăm chỉ tìm hoa làm mật.”','','Từ chỉ hoạt động trong bài thơ. Nói câu thể hiện lòng biết ơn cha mẹ.','Nghe và kể lại câu chuyện theo tranh.'],
+[28,'Nghe – viết: Trò chơi của bố','l/n; ao/au. Viết địa chỉ nhà em.','Từ chỉ tình cảm gia đình; từ chỉ tính cách (kiên nhẫn, vui tính). Dấu chấm, chấm hỏi, chấm than. Lời yêu cầu, đề nghị lịch sự.','Viết 3–4 câu thể hiện tình cảm với người thân.'],
+[29,'Chữ hoa Ô, Ơ: “Ông bà sum vầy cùng con cháu.”','','Từ chỉ hoạt động; từ chỉ hoạt động đi với từ “cửa” (mở cửa, đóng cửa, đẩy cửa).','Nghe và kể lại câu chuyện theo tranh.'],
+[30,'Nghe – viết: Thương ông (2 khổ đầu)','ch/tr; ac/at.','Từ chỉ dáng vẻ: lon ton, nhanh nhảu. Tìm từ chỉ hoạt động trong thơ (may, thêu, khen). Trả lời: Ông đang làm gì?','Viết 3–5 câu kể một công việc em đã làm cùng người thân.']];
+GN.bai={ten:'Ghi nhớ theo từng bài trong sách',em:'📗',html:`<p>Mỗi bài trong sách có phần <b>Đọc</b>, <b>Viết</b> (chữ hoa hoặc nghe – viết, chính tả), <b>Luyện từ và câu</b>, <b>Nói và nghe</b> hoặc <b>Luyện viết đoạn</b>. Bảng dưới đây tóm tắt điều con cần nhớ ở từng bài.</p>
+${CHUDIEM.map(c=>`<details class="read gnb"${c[0]=='s1'?' open':''}><summary><b>${esc(c[1])}</b> <span class="note">${esc(c[2])}</span></summary>${BAI.filter(b=>b[0]>=c[3]&&b[0]<=c[4]).map(b=>{const s=SGK.find(x=>x[0]==b[0]);return `<div class="gbai"><div class="gbh"><b>Bài ${b[0]}. ${esc(s[1])}</b><small>trang ${s[2]}</small><button class="mini" data-st="b${b[0]}">Đọc & trả lời</button></div><ul><li><b>Viết:</b> ${esc(b[1])}${b[2]?(/[.?!:]$/.test(b[1])?' ':'. ')+esc(b[2]):''}</li><li><b>Luyện từ và câu:</b> ${esc(b[3])}</li><li><b>${b[0]%2?'Nói và nghe':'Luyện viết đoạn'}:</b> ${esc(b[4])}</li></ul></div>`}).join('')}</details>`).join('')}`};
+const GN_ORDER=['bai','chu','tu','cau','dau','phay','ct','hoa','von','noi','doc','nv','vd'];
+function openGN(id){const g=GN[id];stopTimer();stopGame();G=null;$('home').hidden=true;$('play').hidden=false;
+ const next=GN_ORDER[(GN_ORDER.indexOf(id)+1)%GN_ORDER.length];
+ const go=g.st?`<button class="go" data-gnq="${id}">Kiểm tra nhanh 3 câu</button><button class="ghost" data-st="${g.st}">Vào luyện trạm này ›</button>`:(id=='nv'||id=='vd')?`<button class="go" data-gngo="${id}">Đến phần ${id=='nv'?'Nghe – viết':'Viết đoạn văn'} ›</button>`:'';
+ $('play').innerHTML=`<div class="top"><button class="ghost" id="bHome">‹ Trang chính</button><span class="t">Ghi nhớ</span></div><div class="q gnp"><h3 class="gnt"><span class="gne">${g.em}</span>${esc(g.ten)}</h3>${g.html}
+ <div class="act">${go}<button class="ghost" data-gn="${next}">Ghi nhớ tiếp: ${esc(GN[next].ten)}</button></div></div>`;window.scrollTo(0,0)}
+function quickGN(id){const st=GN[id].st;start('prac','Kiểm tra nhanh: '+GN[id].ten,round(st,3).slice(0,3).map(q=>({...q,tp:st})),{gn:id})}
+function gnBox(st){const g=GN[st];return g?`<details class="read gnmini"><summary><b>📖 Xem lại ghi nhớ: ${esc(g.ten)}</b></summary><div class="gnp">${g.html}</div></details>`:''}
 
 /* ===== TRẠNG THÁI ===== */
 const H=window.HCC;
@@ -899,6 +1132,7 @@ const stopTimer=()=>{clearInterval(tm);tm=null};
 function stopGame(){if(GM){GM.stop&&GM.stop();GM=null}if(canSpeak)speechSynthesis.cancel()}
 const sc=v=>String(v).replace('.',',');
 function home(){$('play').hidden=true;$('home').hidden=false;stopTimer();stopGame();G=null;
+ $('gnList').innerHTML=GN_ORDER.map(id=>`<button class="st gnc" data-gn="${id}"><span class="ic gne">${GN[id].em}</span><b>${esc(GN[id].ten)}</b><span>Ghi nhớ</span></button>`).join('');
  $('stations').innerHTML=ST.map(([id,n,d])=>`<button class="st" data-st="${id}"><span class="ic">${ICON[id]}</span><b>${n}</b>${stars(S.stars[id]||0)}<span>${d}</span></button>`).join('');
  $('sgk').innerHTML=CHUDIEM.map(([id,n,d])=>`<button class="st" data-st="${id}"><span class="ic">${ICON[id]}</span><b>${n}</b>${stars(S.stars[id]||0)}<span>${d}</span></button>`).join('');
  const tot=[...ST,...CHUDIEM].reduce((a,x)=>a+(S.stars[x[0]]||0),0);$('tot').innerHTML=`${star(1,20)} ${tot} / ${(ST.length+CHUDIEM.length)*3} sao`;
@@ -929,6 +1163,7 @@ const L3='ABCD';
 function readBox(p,open){return `<details class="read"${open?' open':''}><summary><b>${esc(p.ten)}</b>${p.tg?` <span class="note">(${esc(p.tg)})</span>`:''} <span class="note">· bấm để ${open?'thu gọn':'mở bài đọc'}</span></summary><div class="rtext">${esc(p.text).replace(/\n/g,'<br>')}</div>${canSpeak?`<button class="ghost mini" data-say-read="1">Nghe đọc bài</button>`:''}</details>`}
 function render(){const q=G.qs[G.i],u=G.u[G.i],dn=G.done[G.i],ex=G.mode=='exam';const n=G.qs.length;
  let h=`<div class="top"><button class="ghost" id="bHome">‹ Trang chính</button><span class="t">${esc(G.title)}</span>${ex?`<span class="timer" id="tmr">${fmt(G.end-Date.now())}</span>`:''}</div><div class="bar"><i style="width:${(G.i+(dn?1:0))/n*100}%"></i></div>`;
+ if(!ex&&G.i==0&&G.st&&GN[G.st])h+=gnBox(G.st);
  if(q.read){const first=G.i==0||G.qs[G.i-1].read!==q.read;h+=readBox(q.read,true)}
  h+=`<div class="q pop"><div class="qn">Câu ${G.i+1} / ${n}${canSpeak?' <button class="ghost mini" id="bSay">Đọc đề</button>':''}</div><div class="qt">${q.t}</div>`;
  h+=body(q,u,dn&&!ex);
@@ -1036,6 +1271,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  const id=b.id;
  if(id=='bHome'||id=='bHome2'){home();return}
  if(b.dataset.st){startSt(b.dataset.st);return}
+ if(b.dataset.gn){openGN(b.dataset.gn);return}
+ if(b.dataset.gnq){quickGN(b.dataset.gnq);return}
+ if(b.dataset.gngo){home();const el=$(b.dataset.gngo=='nv'?'nvList':'vdList');el&&el.scrollIntoView({block:'start'});return}
  if(b.dataset.de!=null){startDe(+b.dataset.de);return}
  if(b.dataset.nv!=null){openNV(+b.dataset.nv);return}
  if(b.dataset.vd!=null){openVD(+b.dataset.vd);return}
