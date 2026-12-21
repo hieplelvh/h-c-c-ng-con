@@ -263,7 +263,7 @@ const DCN=[
 ['Sách ơi thức dậy','Sách ơi thức dậy<br>Vở ơi học bài<br>Ô kìa thước kẻ<br>Sao cứ nằm dài{0}<br>Lại còn anh bút<br>Trốn tít nơi đâu<br>Nhanh dậy đi mau<br>Cùng em đến lớp{1}',['?',['!','.']]]];
 /* dấu phẩy: [các từ, vị trí đặt dấu phẩy (đứng sau từ thứ mấy, đếm từ 0)] */
 const PHAY=[
-['Nhà bác hàng xóm nuôi chó mèo gà và vịt.',[4,5]],
+['Nhà bác hàng xóm nuôi chó mèo gà và vịt.',[5,6]],
 ['Hồng có ba người bạn thân là Lan Minh Mai.',[7,8]],
 ['Hoa đào hoa mai hoa cúc đua nhau khoe sắc mỗi độ xuân về.',[1,3]],
 ['Em thích đồ chơi ô tô máy bay.',[5]],
@@ -273,7 +273,7 @@ const PHAY=[
 ['Chị tớ luôn quan tâm chăm sóc tớ.',[4]],
 ['Vườn nhà bà trồng cam bưởi và nhãn.',[4]],
 ['Lớp em có các tổ Một tổ Hai và tổ Ba.',[5]],
-['Bà nội em hiền hậu vui tính và rất thương con cháu.',[3]],
+['Bà nội em hiền hậu vui tính và rất thương con cháu.',[4]],
 ['Sân trường em rộng sạch sẽ và có nhiều cây xanh.',[3]]];
 /* chính tả: nhóm phụ âm đầu (một từ: chữ có _ , đáp án) */
 const CT={
@@ -415,7 +415,7 @@ F('Câu “Cô bé đổi vịt lấy chó.” thuộc kiểu câu nào đã h�
 F('Tìm từ ngữ chỉ đặc điểm trong câu: “Gà mái của bà hàng xóm có lớp lông tơ dày, ấm áp.”',['gà mái, lông tơ','lông tơ, ấm áp','dày, ấm áp'],2,'“dày”, “ấm áp” tả lớp lông tơ trông thế nào → từ chỉ đặc điểm. “gà mái”, “lông tơ” là từ chỉ sự vật.'),
 O('Em hãy viết một câu giới thiệu về cô bé trong bài.','Cô bé là cô chủ của con gà trống.','Câu giới thiệu theo mẫu: Ai là gì? Ví dụ: Cô bé là …'),
 F('Đâu là các từ chỉ sự vật?',['gà trống, cô chủ, chú chó','gà trống, ấm áp, chú chó','cô chủ, chú chó, ngắm'],0,'“ấm áp” là từ chỉ đặc điểm, “ngắm” là từ chỉ hoạt động. Chỉ dòng A toàn từ chỉ sự vật.'),
-CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Nhà bác hàng xóm nuôi chó mèo gà và vịt.',[4,5],'Dấu phẩy ngăn cách các con vật được kể ra: chó, mèo, gà và vịt. Trước chữ “và” không cần dấu phẩy.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Nhà bác hàng xóm nuôi chó mèo gà và vịt.',[5,6],'Dấu phẩy ngăn cách các con vật được kể ra: chó, mèo, gà và vịt. Trước chữ “và” không cần dấu phẩy.'),
 O('Viết câu thể hiện tình cảm với người bạn của em.','Em rất yêu quý bạn Minh, người bạn thân nhất của em.','Dùng các từ: yêu quý, quý mến, thân thiết… Nhớ viết hoa đầu câu và có dấu chấm cuối câu.')]},
 {n:'Đề ôn số 2',co:1,ten:'Người bạn mới',tg:'Theo Xu-khôm-lin-xki',text:`Cả lớp đang làm bài tập toán, bỗng một phụ nữ bước vào, khẽ nói với thầy giáo:
 – Thưa thầy, tôi đưa con gái tôi đến lớp. Nhà trường đã nhận cháu vào học.
@@ -510,7 +510,7 @@ F('Nhờ có Sóc, Thỏ thế nào?',['Đi học lại vẫn theo kịp các b�
 F('Câu chuyện khuyên em điều gì?',['Phải ăn hạt dẻ','Bạn bè phải biết quan tâm, giúp đỡ nhau','Không được ốm'],1,'Sóc quan tâm, giúp đỡ bạn khi bạn ốm: đó là tình bạn đẹp.'),
 F('Câu “Thỏ Trắng và Sóc Nâu là đôi bạn thân.” là kiểu câu nào?',KIEU,0,'Mẫu Ai là gì? → câu giới thiệu.'),
 F('Từ nào chỉ tình cảm bạn bè?',['thân thiết','hạt dẻ','chạy'],0,'“thân thiết” chỉ tình cảm gắn bó giữa bạn bè.'),
-CM('Đặt dấu phẩy vào chỗ thích hợp:','Sóc mang cho Thỏ hạt dẻ quả thông và cuốn vở.',[4]),
+CM('Đặt dấu phẩy vào chỗ thích hợp:','Sóc mang cho Thỏ hạt dẻ quả thông và cuốn vở.',[5]),
 O('Nếu bạn em bị ốm, em sẽ làm gì? Viết 1 câu.','Em sẽ đến thăm bạn và giảng lại bài cho bạn.','Nhớ viết hoa đầu câu, cuối câu có dấu chấm.')]},
 {ten:'Bà nội của em',text:`Bà nội em năm nay đã gần tám mươi tuổi. Tóc bà bạc trắng như cước. Đôi mắt bà hiền từ, lúc nào cũng như đang cười. Sáng nào bà cũng dậy sớm quét sân và cho đàn gà ăn. Buổi tối, bà thường kể chuyện cổ tích cho hai anh em em nghe. Giọng bà ấm áp, nhẹ nhàng. Em rất yêu bà. Em mong bà luôn mạnh khỏe để sống mãi với con cháu.`,
 qs:()=>[
@@ -723,6 +723,67 @@ const VD=[
 ['tinhcam','Thể hiện tình cảm của em đối với người thân','Bài 28',['Em muốn kể về ai trong gia đình?','Em có tình cảm thế nào với người đó? Vì sao?'],['Trong gia đình, người em yêu quý nhất là …','Em rất … vì …'],[['SGK','Trong nhà, mẹ là người luôn ở bên tôi. Mỗi khi tôi ốm hay mệt, mẹ thức thâu đêm chăm sóc tôi. Mỗi khi gặp bài học khó, mẹ là người động viên, giúp đỡ tôi. Được ai khen, tôi nghĩ ngay đến mẹ. Tôi biết mẹ sẽ rất vui khi tôi làm được việc tốt. Tôi rất yêu mẹ tôi.'],['Bài mẫu','Trong gia đình, người em yêu quý nhất là bố. Bố rất vui tính và hay chơi cùng em. Tối nào bố cũng kèm em học bài. Em yêu bố vì bố luôn quan tâm, chăm sóc em.']]],
 ['cungnguoithan','Kể về một công việc em đã làm cùng người thân','Bài 30',['Em đã cùng người thân làm việc gì? Khi nào?','Em đã cùng người thân làm việc đó như thế nào?','Em cảm thấy thế nào khi làm việc cùng người thân?'],['Chủ nhật vừa rồi, em cùng … ','Em … còn …','Em cảm thấy …'],[['Bài mẫu','Chủ nhật vừa rồi, em cùng mẹ dọn dẹp nhà cửa. Mẹ lau cửa kính, còn em lau bàn ghế và xếp lại giá sách. Hai mẹ con vừa làm vừa trò chuyện rất vui. Nhà cửa sạch sẽ, gọn gàng. Em cảm thấy rất vui khi được làm việc cùng mẹ.']]],
 ['viectot','Kể về một việc làm tốt của em ở nhà hoặc ở trường','Đề cuối kì',['Việc tốt em đã làm là việc gì?','Em làm việc đó ở đâu, khi nào?','Em có suy nghĩ, cảm xúc gì sau khi làm việc đó?'],['Em đã …','Việc đó diễn ra vào … ở …','Em cảm thấy …'],[['Bài mẫu','Hôm thứ Ba, em nhặt được một chiếc bút ở sân trường. Em mang chiếc bút đến nộp cho cô giáo chủ nhiệm. Cô đã tìm và trả lại bút cho bạn Hùng lớp 2B. Bạn Hùng cảm ơn em. Em cảm thấy rất vui vì đã làm được một việc tốt.']]]];
+const MY4=[
+{ten:'Chim cánh cụt ở Nam Cực',text:`Nam Cực là vùng đất lạnh nhất thế giới, quanh năm phủ đầy băng tuyết. Ở đó có chim cánh cụt, hải cẩu và cá voi. Chim cánh cụt hoàng đế là loài chim cánh cụt to nhất. Nó cao hơn 1 mét, lưng đen bóng, bụng trắng muốt.
+Chim cánh cụt có cánh nhưng không biết bay. Trên băng, nó đi lạch bà lạch bạch, nhiều khi nằm sấp, trượt đi như đứa trẻ chơi cầu trượt. Nhưng xuống nước, nó bơi rất giỏi, lặn sâu để bắt cá và mực.
+Mùa đông, chim mẹ đẻ một quả trứng rồi ra biển kiếm ăn. Chim bố đặt quả trứng lên đôi bàn chân, phủ lớp lông bụng ấm áp lên trên. Suốt hai tháng giữa gió tuyết, chim bố đứng sát vào đàn để giữ ấm, không ăn gì cả. Khi chim con nở, chim mẹ trở về, mang theo thức ăn cho con. Chim bố gầy rộc đi nhưng vẫn vui vẻ nhường con cho mẹ chăm rồi mới lạch bạch ra biển tìm cá.`,
+qs:()=>[
+F('Bài đọc nhắc đến những con vật nào ở Nam Cực?',['Chim cánh cụt, hải cẩu, cá voi','Gấu trắng, cú trắng, thỏ trắng','Chim ưng, lạc đà, cá heo'],0,'“Ở đó có chim cánh cụt, hải cẩu và cá voi.”'),
+F('Chi tiết nào cho thấy chim cánh cụt hoàng đế rất to?',['Lưng đen bóng, bụng trắng muốt','Cao hơn 1 mét','Lặn sâu để bắt cá'],1,'“Chim cánh cụt hoàng đế là loài chim cánh cụt to nhất. Nó cao hơn 1 mét…”'),
+F('Trên băng, chim cánh cụt di chuyển thế nào?',['Bay rất cao và rất xa','Chạy nhanh như gió','Đi lạch bà lạch bạch, có khi nằm sấp trượt đi'],2,'“Trên băng, nó đi lạch bà lạch bạch, nhiều khi nằm sấp, trượt đi…”'),
+F('Chim bố giữ ấm cho quả trứng bằng cách nào?',['Đặt trứng lên bàn chân, phủ lớp lông bụng lên trên','Vùi trứng xuống tuyết','Mang trứng ra biển'],0,'“Chim bố đặt quả trứng lên đôi bàn chân, phủ lớp lông bụng ấm áp lên trên.”'),
+F('Khi chim bố ấp trứng, chim mẹ đi đâu?',['Đi ngủ trong hang','Ra biển kiếm ăn','Bay về nơi ấm áp'],1,'“Mùa đông, chim mẹ đẻ một quả trứng rồi ra biển kiếm ăn.”'),
+F('Suốt hai tháng ấp trứng, chim bố thế nào?',['Ăn thật nhiều cá','Không ăn gì cả, đứng sát vào đàn để giữ ấm','Đi chơi khắp nơi'],1,'“…chim bố đứng sát vào đàn để giữ ấm, không ăn gì cả.”'),
+O('Em thấy chim bố cánh cụt là người bố như thế nào?','Chim bố cánh cụt rất thương con và chịu khó. Bố nhịn đói suốt hai tháng để ủ ấm cho quả trứng.','Nghĩ xem chim bố đã chịu vất vả gì vì con. Trả lời: Chim bố là…'),
+P('Chọn các từ chỉ sự vật có trong câu: “Chim mẹ mang theo thức ăn cho con.”',['chim mẹ','mang','thức ăn','con','theo'],[0,2,3],'Từ chỉ sự vật: chim mẹ, thức ăn, con. “mang” là từ chỉ hoạt động.'),
+F('Câu: “Chim cánh cụt bơi rất giỏi.” được viết theo mẫu câu nào?',KIEU,2,'“rất giỏi” cho biết chim cánh cụt bơi thế nào → câu nêu đặc điểm.'),
+F('Dòng nào dưới đây gồm các từ chỉ đặc điểm?',['đen bóng, trắng muốt, ấm áp','chim bố, bơi, lạnh','băng tuyết, trượt, to'],0,'“chim bố”, “băng tuyết” là sự vật; “bơi”, “trượt” là hoạt động. Dòng A toàn từ chỉ đặc điểm.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Ở Nam Cực có chim cánh cụt hải cẩu và cá voi.',[6],'Ngăn cách các con vật được kể ra: chim cánh cụt, hải cẩu và cá voi.')]},
+{ten:'Lạc đà – con tàu của sa mạc',text:`Sa mạc là nơi rất nóng và khô, chỉ có cát vàng trải dài mênh mông. Ở đó, lạc đà là con vật chở người và hàng hóa giỏi nhất, nên người ta gọi nó là “con tàu của sa mạc”.
+Lạc đà cao lớn, chân dài, trên lưng có cái bướu to. Bướu chứa mỡ giúp lạc đà nhịn ăn, nhịn uống nhiều ngày. Mắt lạc đà có hàng lông mi dài và dày để che cát bay.
+Có lần, một đoàn người cưỡi lạc đà băng qua sa mạc thì gặp bão cát. Gió rít lên, cát bay mù mịt. Những con lạc đà liền quỳ xuống, nhắm mắt, nằm thành một vòng. Mọi người vội nấp sau lưng chúng. Khi bão tan, lạc đà đứng dậy, rũ cát rồi lại thong thả bước đi. Nhờ lạc đà đánh hơi giỏi, cả đoàn tìm được ốc đảo có nước mát. Ai cũng vui mừng, vuốt ve những người bạn hiền lành, chăm chỉ của mình.`,
+qs:()=>[
+F('Vì sao lạc đà được gọi là “con tàu của sa mạc”?',['Vì nó chạy nhanh như tàu hỏa','Vì nó chở người và hàng hóa qua sa mạc giỏi nhất','Vì nó to như con tàu'],1,'“…lạc đà là con vật chở người và hàng hóa giỏi nhất, nên người ta gọi nó là con tàu của sa mạc.”'),
+F('Cái bướu trên lưng giúp lạc đà điều gì?',['Nhịn ăn, nhịn uống nhiều ngày','Chạy nhanh hơn','Che cát bay'],0,'“Bướu chứa mỡ giúp lạc đà nhịn ăn, nhịn uống nhiều ngày.”'),
+F('Hàng lông mi dài và dày giúp lạc đà làm gì?',['Nhìn được rất xa','Ngủ ngon hơn','Che cát bay'],2,'“Mắt lạc đà có hàng lông mi dài và dày để che cát bay.”'),
+F('Khi gặp bão cát, những con lạc đà làm gì?',['Chạy thật nhanh ra khỏi sa mạc','Quỳ xuống, nhắm mắt, nằm thành một vòng','Kêu thật to gọi người'],1,'“Những con lạc đà liền quỳ xuống, nhắm mắt, nằm thành một vòng.”'),
+F('Mọi người tránh bão cát bằng cách nào?',['Nấp sau lưng những con lạc đà','Trốn vào hang đá','Chạy về nhà'],0,'“Mọi người vội nấp sau lưng chúng.”'),
+F('Nhờ đâu cả đoàn tìm được ốc đảo có nước mát?',['Nhờ có bản đồ','Nhờ lạc đà đánh hơi giỏi','Nhờ trời mưa'],1,'“Nhờ lạc đà đánh hơi giỏi, cả đoàn tìm được ốc đảo có nước mát.”'),
+O('Em hãy viết một câu nói về tình cảm của mọi người với những con lạc đà.','Mọi người rất yêu quý và biết ơn những con lạc đà.','Gợi ý: Mọi người rất … những con lạc đà.'),
+P('Chọn các từ chỉ sự vật có trong câu: “Lạc đà chở người và hàng hóa qua sa mạc.”',['lạc đà','chở','người','hàng hóa','sa mạc','qua'],[0,2,3,4],'Từ chỉ sự vật: lạc đà, người, hàng hóa, sa mạc. “chở”, “qua” không phải từ chỉ sự vật.'),
+F('Câu: “Lạc đà là con tàu của sa mạc.” được viết theo mẫu câu nào?',KIEU,0,'Mẫu Ai (con gì) là gì? → câu giới thiệu.'),
+F('Dòng nào dưới đây gồm các từ chỉ đặc điểm?',['lạc đà, quỳ, nóng','cao lớn, hiền lành, chăm chỉ','cát, bước đi, khô'],1,'“lạc đà”, “cát” là sự vật; “quỳ”, “bước đi” là hoạt động. Dòng B toàn từ chỉ đặc điểm.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Lạc đà cao lớn chân dài và rất chăm chỉ.',[3],'Lạc đà cao lớn, chân dài và rất chăm chỉ. Dấu phẩy ngăn cách các đặc điểm được kể ra.')]},
+{ten:'Cá heo – người bạn của biển cả',text:`Cá heo sống ở biển. Thân nó dài, trơn bóng, màu xám bạc. Cá heo rất thông minh và thích chơi đùa. Nó hay bơi theo các con tàu, có khi nhảy vọt lên khỏi mặt nước như đang múa.
+Một buổi chiều, bé Hải theo bố ra khơi đánh cá. Đang ngắm biển, Hải trượt chân ngã xuống nước. Bé sợ hãi, vùng vẫy kêu cứu. Bỗng một đàn cá heo bơi tới. Một chú cá heo lớn lặn xuống, dùng lưng đẩy Hải nổi lên. Các chú khác bơi vòng quanh, kêu “éc éc” như gọi người tới giúp. Bố Hải vội quăng phao, kéo con lên thuyền.
+Hải ôm chặt lấy bố, vừa run vừa mừng. Đàn cá heo còn bơi theo thuyền một quãng rồi mới lặn xuống biển xanh. Từ hôm đó, mỗi lần ra biển, Hải lại đứng ở mũi thuyền, vẫy tay chào những người bạn tốt bụng của mình.`,
+qs:()=>[
+F('Cá heo có đặc điểm gì?',['Thân dài, trơn bóng, màu xám bạc','Thân tròn, có vảy vàng','Có bộ lông trắng muốt'],0,'“Thân nó dài, trơn bóng, màu xám bạc.”'),
+F('Cá heo thích làm gì?',['Ngủ dưới đáy biển','Chơi đùa, bơi theo các con tàu','Ăn rong biển'],1,'“Cá heo rất thông minh và thích chơi đùa. Nó hay bơi theo các con tàu…”'),
+F('Chuyện gì xảy ra với bé Hải?',['Bé bị lạc đường','Bé trượt chân ngã xuống nước','Bé đánh rơi lưới cá'],1,'“Đang ngắm biển, Hải trượt chân ngã xuống nước.”'),
+F('Chú cá heo lớn đã làm gì để cứu Hải?',['Kêu thật to rồi bơi đi','Cắn áo kéo Hải vào bờ','Lặn xuống, dùng lưng đẩy Hải nổi lên'],2,'“Một chú cá heo lớn lặn xuống, dùng lưng đẩy Hải nổi lên.”'),
+F('Các chú cá heo khác làm gì?',['Bơi vòng quanh, kêu “éc éc” như gọi người tới giúp','Bơi ra xa','Nhảy múa trên mặt nước'],0,'“Các chú khác bơi vòng quanh, kêu éc éc như gọi người tới giúp.”'),
+F('Khi được kéo lên thuyền, Hải cảm thấy thế nào?',['Vừa buồn vừa giận','Vừa run vừa mừng','Vừa đói vừa mệt'],1,'“Hải ôm chặt lấy bố, vừa run vừa mừng.”'),
+O('Nếu được gặp lại đàn cá heo, em sẽ nói gì với chúng?','Cảm ơn các bạn cá heo đã cứu bạn Hải. Các bạn thật tốt bụng!','Nói lời cảm ơn, nhớ có dấu chấm hoặc dấu chấm than cuối câu.'),
+P('Chọn các từ chỉ sự vật có trong câu: “Bố Hải vội quăng phao, kéo con lên thuyền.”',['bố Hải','quăng','phao','kéo','con','thuyền'],[0,2,4,5],'Từ chỉ sự vật: bố Hải, phao, con, thuyền. “quăng”, “kéo” là từ chỉ hoạt động.'),
+F('Câu: “Đàn cá heo bơi theo thuyền.” được viết theo mẫu câu nào?',KIEU,1,'“bơi theo thuyền” cho biết đàn cá heo làm gì → câu nêu hoạt động.'),
+F('Dòng nào dưới đây gồm các từ chỉ đặc điểm?',['cá heo, xanh, bơi','thông minh, tốt bụng, trơn bóng','nhảy, thuyền, xám bạc'],1,'Dòng B toàn từ chỉ đặc điểm. “cá heo”, “thuyền” là sự vật; “bơi”, “nhảy” là hoạt động.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Thân cá heo dài trơn bóng và có màu xám bạc.',[3],'Thân cá heo dài, trơn bóng và có màu xám bạc.')]}];
+DE.push({n:'Đề ôn số 4',co:1,ten:'Gấu trắng là chúa tò mò',tg:'Theo Lê Quang Long, Nguyễn Thị Thanh Huyền',text:`Ở Bắc Cực, hầu hết các con vật đều có bộ lông trắng: chim ưng trắng, cú trắng, thỏ trắng, đến gấu cũng trắng nốt. Gấu trắng là con vật to khỏe nhất. Nó cao gần 3 mét và nặng tới 800 ki-lô-gam.
+Đặc biệt, gấu trắng rất tò mò. Có lần, một thủy thủ rời tàu đi dạo. Trên đường trở về, thấy một con gấu trắng đang xông tới, anh khiếp đảm bỏ chạy. Gấu đuổi theo. Sực nhớ là con vật này có tính tò mò, anh ném lại cái mũ. Thấy mũ, gấu dừng lại, đánh hơi, lấy chân lật qua lật lại chiếc mũ. Xong, nó lại đuổi. Anh thủy thủ vứt tiếp găng tay, khăn, áo choàng... Mỗi lần như vậy, gấu đều dừng lại, tò mò xem xét. Nhưng vì nó chạy rất nhanh nên suýt nữa thì tóm được anh. May mà anh đã kịp nhảy lên tàu, vừa sợ vừa rét run cầm cập.`,
+qs:()=>[
+F('Bài đọc nhắc đến những con vật nào ở Bắc Cực?',['Chim ưng trắng, cú trắng, thỏ trắng, gấu trắng','Chim cánh cụt, hải cẩu, thỏ trắng, gấu trắng','Cú trắng, cáo tuyết, tuần lộc, gấu trắng'],0,'“…chim ưng trắng, cú trắng, thỏ trắng, đến gấu cũng trắng nốt.”'),
+F('Chi tiết nào cho thấy gấu trắng rất to khỏe?',['Có bộ lông trắng muốt và chạy rất nhanh','Cao gần 3 mét và nặng tới 800 ki-lô-gam','Đánh hơi rất giỏi và biết lật đồ vật'],1,'“Gấu trắng là con vật to khỏe nhất. Nó cao gần 3 mét và nặng tới 800 ki-lô-gam.”'),
+F('Khi thấy một con gấu trắng đang xông tới, anh thủy thủ đã làm gì?',['Anh trèo ngay lên một tảng băng cao.','Anh đứng yên không nhúc nhích.','Anh khiếp đảm bỏ chạy.'],2,'“…thấy một con gấu trắng đang xông tới, anh khiếp đảm bỏ chạy.”'),
+F('Nhờ đâu anh thủy thủ thoát khỏi con gấu trắng hung dữ?',['Nhờ anh chạy nhanh hơn gấu trắng.','Nhờ các thủy thủ trên tàu chạy xuống cứu giúp.','Nhờ anh nhớ ra tính tò mò của gấu và ném đồ vật lại để đánh lạc hướng nó.'],2,'“Sực nhớ là con vật này có tính tò mò, anh ném lại cái mũ…” Gấu dừng lại xem nên anh kịp chạy về tàu.'),
+F('Mỗi lần thấy đồ vật của anh thủy thủ rơi lại, gấu trắng làm gì?',['Dừng lại, đánh hơi và tò mò xem xét','Gầm lên giận dữ rồi đuổi theo nhanh hơn','Tha đồ vật mang về hang của mình'],0,'“Mỗi lần như vậy, gấu đều dừng lại, tò mò xem xét.”'),
+F('Khi nhảy được lên tàu, anh thủy thủ cảm thấy thế nào?',['Vừa mừng rỡ vừa tự hào','Vừa sợ vừa rét run cầm cập','Vừa mệt mỏi vừa buồn ngủ'],1,'“May mà anh đã kịp nhảy lên tàu, vừa sợ vừa rét run cầm cập.”'),
+O('Qua câu chuyện, em thấy anh thủy thủ là người như thế nào?','Anh thủy thủ là người bình tĩnh và thông minh. Dù rất sợ, anh vẫn nhớ ra tính tò mò của gấu để thoát thân.','Nghĩ xem anh đã nghĩ ra cách gì để thoát khỏi gấu. Trả lời thành câu: Anh thủy thủ là người…'),
+P('Chọn các từ chỉ sự vật có trong câu: “Anh thủy thủ vứt tiếp găng tay, khăn, áo choàng.”',['anh thủy thủ','vứt','tiếp','găng tay','khăn','áo choàng'],[0,3,4,5],'Từ chỉ sự vật (người, đồ vật): anh thủy thủ, găng tay, khăn, áo choàng. “vứt” là từ chỉ hoạt động.'),
+F('Câu: “Gấu trắng là con vật to khỏe nhất.” được viết theo mẫu câu nào?',KIEU,0,'Câu theo mẫu Ai (cái gì, con gì) là gì? → câu giới thiệu. Từ “là” nối “Gấu trắng” với “con vật to khỏe nhất”.'),
+F('Dòng nào dưới đây gồm các từ chỉ đặc điểm?',['to khỏe, tò mò, nhanh','gấu trắng, bỏ chạy, trắng','thủy thủ, đánh hơi, to khỏe'],0,'“gấu trắng”, “thủy thủ” là sự vật; “bỏ chạy”, “đánh hơi” là hoạt động. Dòng A toàn từ chỉ đặc điểm.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Ở Bắc Cực có chim ưng trắng cú trắng thỏ trắng và gấu trắng.',[6,8],'Dấu phẩy ngăn cách các con vật được kể ra: chim ưng trắng, cú trắng, thỏ trắng và gấu trắng. Trước chữ “và” không cần dấu phẩy.')]});
+MY4.forEach((p,i)=>DE.push({n:`Luyện giống đề số 4 (${i+1})`,...p}));
 
 /* ===== TRẠNG THÁI ===== */
 const H=window.HCC;
