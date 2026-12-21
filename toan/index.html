@@ -103,7 +103,7 @@ table.cal{border-collapse:collapse;font-size:16px;margin:auto;background:var(--c
 .nl{position:relative;padding-top:56px;margin:8px 0}.frog{position:absolute;top:0;transform:translateX(-50%);transition:left .6s}
 .nlt{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;border-top:4px solid var(--blue);padding-top:6px}.nlt button{background:var(--soft);font-weight:800;font-size:17px;padding:0;min-height:48px}.nlt button.sel{background:var(--good);color:#fff}
 .timer:empty{display:none}
-.ltc h3{margin:0 0 4px;font-size:22px;color:var(--blue)}.ltc p{margin:0;font-size:18px;line-height:1.55}.lt{display:grid;gap:12px}.lt h2{margin:10px 0 0}.lt-b{background:var(--soft)}
+.ltc h3{margin:0 0 4px;font-size:22px;color:var(--blue)}.ltc p{margin:0;font-size:18px;line-height:1.55}.lt{display:grid;gap:12px}.lt h2{margin:10px 0 0}.bai{display:grid;gap:10px}.bh{font-size:20px;line-height:1.3}.lt-b{background:var(--soft)}
 [hidden]{display:none!important}
 svg text{font-family:"Baloo 2",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -126,7 +126,7 @@ svg text{font-family:"Baloo 2",system-ui,sans-serif}
 </div>
 <div id="me" hidden></div>
 <h2>Ghi nhớ trước khi luyện</h2>
-<p class="note">Lý thuyết ngắn gọn của từng phần, có hình minh họa, ví dụ và 3 câu hỏi nhanh để con tự kiểm tra.</p>
+<p class="note">Lý thuyết bám theo từng bài trong SGK Toán 2 tập 1 (Kết nối tri thức), có hình minh họa, ví dụ và 5 câu hỏi nhanh để con tự kiểm tra.</p>
 <div class="row" id="lts"></div>
 <h2>8 trạm luyện tập</h2>
 <div class="grid" id="stations"></div>
@@ -207,9 +207,9 @@ const ex=()=>Math.random()<.5?exAdd(Math.random()<.75):exSub(Math.random()<.75);
 /* ---------- đặt tính ---------- */
 function colQ(a,b,op){const r=op=='+'?a+b:a-b;const au=a%10,at=a/10|0,bu=b%10,bt=b/10|0;let e=[];
 if(op=='+'){const u=au+bu,c=u>=10?1:0;e.push(u>=10?`${au} cộng ${bu} bằng ${u}, viết ${u%10}, nhớ 1.`:`${au} cộng ${bu} bằng ${u}, viết ${u}.`);const t=at+bt+c;
- e.push(bt?(c?`${at} cộng ${bt} bằng ${at+bt}, thêm 1 bằng ${t}, viết ${t}.`:`${at} cộng ${bt} bằng ${t}, viết ${t}.`):(c?`Hạ ${at}, thêm 1 bằng ${t}, viết ${t}.`:`Hạ ${at}, viết ${at}.`))}
+ e.push(bt?(c?`${at} thêm 1 bằng ${at+1}, ${at+1} cộng ${bt} bằng ${t}, viết ${t}.`:`${at} cộng ${bt} bằng ${t}, viết ${t}.`):(c?`Hạ ${at}, thêm 1 bằng ${t}, viết ${t}.`:`Hạ ${at}, viết ${at}.`))}
 else{const br=au<bu;e.push(br?`${au} không trừ được ${bu}, lấy ${au+10} trừ ${bu} bằng ${au+10-bu}, viết ${au+10-bu}, nhớ 1.`:`${au} trừ ${bu} bằng ${au-bu}, viết ${au-bu}.`);const t=at-bt-(br?1:0);
- e.push(bt?(br?`${bt} thêm 1 bằng ${bt+1}; ${at} trừ ${bt+1} bằng ${t}, viết ${t}.`:`${at} trừ ${bt} bằng ${t}, viết ${t}.`):(br?`${at} bớt 1 (vì đã nhớ) còn ${t}, viết ${t}.`:`Hạ ${at}, viết ${at}.`))}
+ e.push(bt?(br?`${at} trừ 1 bằng ${at-1}, ${at-1} trừ ${bt} bằng ${t}, viết ${t}.`:`${at} trừ ${bt} bằng ${t}, viết ${t}.`):(br?`${at} trừ 1 bằng ${t}, viết ${t}.`:`Hạ ${at}, viết ${at}.`))}
 return{k:'col',t:`Đặt tính rồi tính: <b>${a} ${op=='+'?'+':M} ${b}</b>`,x:a,y:b,op,a:r,e:`Viết thẳng cột: đơn vị dưới đơn vị, chục dưới chục. Tính từ phải sang trái:\n• ${e.join('\n• ')}\nVậy ${a} ${op=='+'?'+':M} ${b} = ${r}.`}}
 function colAdd(){let a,b;do{if(Math.random()<.3){a=R(12,92);b=R(3,9)}else{a=R(11,79);b=R(11,59)}}while(a+b>100||(a%10)+(b%10)<10);return colQ(a,b,'+')}
 function colSub(){let a,b;do{a=R(30,99);b=Math.random()<.3?R(3,9):R(11,a-10)}while((a%10)>=(b%10)||a-b<10);return colQ(a,b,'-')}
@@ -300,7 +300,7 @@ T.gio=[
 ()=>{const h=R(1,12),m=pick([0,0,15,30,30]);const ok=tGio(h,m);const h2=h%12+1;const w=[tGio(h2,m),m==30?`${h} giờ 6 phút`:tGio(h,m==0?30:0),m==15?`3 giờ ${h*5==60?0:h*5} phút`:tGio(h==12?6:12-h||12,m)];return mc(`Đồng hồ chỉ mấy giờ?`,ok,w.concat([tGio(h==1?12:h-1,m)]),`Kim ngắn (màu đỏ) chỉ giờ, kim dài chỉ phút. Kim dài chỉ số ${m==0?12:m/5} là ${m} phút. Đồng hồ chỉ ${ok}${m==30?' (hay '+h+' giờ rưỡi)':''}.`,clock(h,m),{txt:1})},
 ()=>{const h=R(1,11),m=pick([0,30,15]);const C=[[h,m],[h%12+1,m],[h,m==0?30:0],[(m/5)||12,h*5%60]];const u=[];C.forEach(c=>{if(!u.some(x=>x[0]==c[0]&&x[1]==c[1]))u.push(c)});while(u.length<4){const c=[R(1,12),pick([0,30])];if(!u.some(x=>x[0]==c[0]&&x[1]==c[1]))u.push(c)}const o=shuf(u.slice(0,4).map(c=>c.join(':')));const lab=m==30&&Math.random()<.5?`${h} giờ rưỡi`:tGio(h,m);return mcFix(`Đồng hồ nào chỉ <b>${lab}</b>?`,o.map(s=>clock(+s.split(':')[0],+s.split(':')[1],110)),o.indexOf(`${h}:${m}`),`${lab}: kim dài chỉ số ${m==0?12:m/5}, kim ngắn ${m==0?'chỉ đúng số '+h:m==30?'nằm giữa số '+h+' và số '+(h%12+1):'chỉ quá số '+h+' một chút'}.`)},
 ()=>{const h=R(1,11);return mc(`Khi đồng hồ chỉ <b>${h} giờ 30 phút</b> thì kim ngắn chỉ vào:`,`giữa số ${h} và số ${h+1}`,[`số ${h}`,`số ${h+1}`,`giữa số ${h-1||12} và số ${h}`],`Lúc ${h} giờ 30 phút (${h} giờ rưỡi), kim ngắn đã đi được nửa đường từ số ${h} sang số ${h+1}, kim dài chỉ số 6.`,clock(h,30,130))},
-()=>{const ty=R(0,3);if(ty==0){const h=R(13,23);const b=h<=18?'chiều':'tối';return num(`<b>${h} giờ</b> hay còn gọi là mấy giờ ${b}?`,h-12,`Từ 13 giờ trở đi, lấy số giờ trừ 12: ${h} ${M} 12 = ${h-12}. Vậy ${h} giờ là ${h-12} giờ ${b}.`)}if(ty==1){const h=R(1,11);const b=h<=6?'chiều':'tối';return num(`<b>${h} giờ ${b}</b> hay còn gọi là bao nhiêu giờ?`,h+12,`Buổi chiều, tối thì cộng thêm 12: ${h} + 12 = ${h+12}. Vậy ${h} giờ ${b} là ${h+12} giờ.`)}if(ty==2)return num(`Một ngày có bao nhiêu giờ?`,24,`Một ngày có 24 giờ, tính từ 12 giờ đêm hôm trước đến 12 giờ đêm hôm sau.`,null,'giờ');return num(`1 giờ = ? phút`,60,`1 giờ có 60 phút.`,null,'phút')},
+()=>{const ty=R(0,3);if(ty==0){const h=R(13,23);const b=h<=18?'chiều':h<=21?'tối':'đêm';return num(`<b>${h} giờ</b> hay còn gọi là mấy giờ ${b}?`,h-12,`Từ 13 giờ trở đi, lấy số giờ trừ 12: ${h} ${M} 12 = ${h-12}. Vậy ${h} giờ là ${h-12} giờ ${b}.`)}if(ty==1){const h=R(1,11);const b=h<=6?'chiều':h<=9?'tối':'đêm';return num(`<b>${h} giờ ${b}</b> hay còn gọi là bao nhiêu giờ?`,h+12,`Buổi chiều, tối thì cộng thêm 12: ${h} + 12 = ${h+12}. Vậy ${h} giờ ${b} là ${h+12} giờ.`)}if(ty==2)return num(`Một ngày có bao nhiêu giờ?`,24,`Một ngày có 24 giờ, tính từ 12 giờ đêm hôm trước đến 12 giờ đêm hôm sau.`,null,'giờ');return num(`1 giờ = ? phút`,60,`1 giờ có 60 phút.`,null,'phút')},
 ()=>{const ms=[[2026,10],[2026,11],[2027,0]];const [y,m]=pick(ms);const dn=new Date(y,m+1,0).getDate();const d=R(1,dn);const wd=new Date(y,m,d).getDay();return mc(`Xem tờ lịch. Ngày <b>${d} tháng ${m+1}</b> là thứ mấy?`,W[wd],[W[(wd+1)%7],W[(wd+6)%7],W[(wd+2)%7]],`Tìm số ${d} trên tờ lịch rồi dóng lên hàng tên thứ ở trên cùng: ngày ${d} tháng ${m+1} là ${W[wd]}.`,cal(y,m))},
 ()=>{const ty=R(0,2);if(ty==0){const w1=R(1,4),k=R(1,7-w1-1||1),d=R(3,24);const w2=w1+k;return num(`Nếu <b>${W[w1]}</b> là ngày ${d} tháng 12 thì <b>${W[w2]}</b> tuần đó là ngày bao nhiêu?`,d+k,`Từ ${W[w1]} đến ${W[w2]} cách nhau ${k} ngày: ${d} + ${k} = ${d+k}. Vậy ${W[w2]} là ngày ${d+k} tháng 12.`,null,'tháng 12')}if(ty==1){const d=R(1,20),w=R(1,6);return num(`${W[w]} tuần này là ngày ${d}. Hỏi ${W[w]} tuần sau là ngày bao nhiêu?`,d+7,`Một tuần lễ có 7 ngày. ${d} + 7 = ${d+7}.`)}const m=pick([[1,31],[3,31],[4,30],[6,30],[10,31],[11,30],[12,31]]);return num(`Tháng ${m[0]} có bao nhiêu ngày?`,m[1],`Tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày. Tháng 4, 6, 9, 11 có 30 ngày. Tháng 2 có 28 hoặc 29 ngày. Mẹo: đếm trên các khớp nắm tay.`,null,'ngày')},
 ()=>{const y=2026,m=11;const wd=pick([0,1,6,3]);let c=0;for(let d=1;d<=31;d++)if(new Date(y,m,d).getDay()==wd)c++;return num(`Xem tờ lịch. Tháng 12 có mấy ngày <b>${W[wd]}</b>?`,c,`Đếm các ngày trong cột ${W[wd]} trên tờ lịch: có ${c} ngày.`,cal(y,m))}
@@ -445,65 +445,126 @@ T.gio.push(
 ()=>{const h=R(13,22),m=pick([0,30,15]);const H=h-12;const C=[[H,m],[H%12+1,m],[(H+6)%12||12,m],[H,m==0?30:0]];const o=shuf(C.map(c=>c.join(':')));return mcFix(`Đồng hồ nào chỉ cùng giờ với đồng hồ điện tử <b>${h}:${String(m).padStart(2,'0')}</b>?`,o.map(s=>clock(+s.split(':')[0],+s.split(':')[1],110)),o.indexOf(`${H}:${m}`),`${h} giờ là ${H} giờ chiều hoặc tối (${h} ${M} 12 = ${H}). ${tGio(H,m)}: kim ngắn ${m?'ở gần':'chỉ'} số ${H}, kim dài chỉ số ${m==0?12:m/5}.`)},
 ()=>{const w=R(0,6);const ty=R(0,2);const k=ty==0?1:ty==1?-1:R(2,4);const r=(w+k+7)%7;const q=ty==0?'Ngày mai':ty==1?'Hôm qua':`${k} ngày nữa`;return mc(`Hôm nay là <b>${W[w]}</b>. ${q} là thứ mấy?`,W[r],[W[(r+1)%7],W[(r+6)%7],W[(r+2)%7]],`Thứ tự trong tuần: Thứ Hai, Thứ Ba, Thứ Tư, Thứ Năm, Thứ Sáu, Thứ Bảy, Chủ nhật. ${q} là ${W[r]}.`)});
 /* mcFix với đáp án xáo trộn: sửa chỉ số */
-/* ---------- GHI NHỚ: lý thuyết từng trạm ---------- */
+/* ---------- GHI NHỚ: lý thuyết theo từng bài SGK Toán 2 tập 1 (Kết nối tri thức) ---------- */
 function colFig(a,b,op,r,note){const d=s=>String(s).padStart(3,' ').split('');const X=[60,90,120];let t='';const row=(arr,y,c)=>arr.forEach((ch,i)=>{if(ch.trim())t+=`<text x="${X[i]}" y="${y}" font-size="30" font-weight="800" text-anchor="middle" fill="${c||'currentColor'}" stroke="none">${ch}</text>`});
 row(d(a),40);row(d(b),78);t+=`<text x="28" y="62" font-size="30" font-weight="800" fill="#ff5a4e" stroke="none">${op=='+'?'+':'−'}</text><line x1="40" y1="90" x2="138" y2="90"/>`;row(d(r),126,'#2350d8');if(note)t+=`<text x="150" y="40" font-size="15" font-weight="700" fill="#ff5a4e" stroke="none">${note}</text>`;return svgw(240,138,t)}
-const box2=(a,b,c)=>`<span class="tag ok">${a}</span> ${b} <span class="tag no">${c}</span>`;
-const GHI={
-so:{t:'Số và tia số',c:[
-['Chục và đơn vị','Số có hai chữ số gồm <b>chục</b> (chữ số bên trái) và <b>đơn vị</b> (chữ số bên phải).<br>Ví dụ: <b>45</b> gồm 4 chục và 5 đơn vị, viết là 45 = 40 + 5.',svgw(260,80,`${[0,1,2,3].map(i=>`<rect x="${10+i*22}" y="10" width="16" height="60" rx="3" fill="#2350d8" stroke="none"/>`).join('')}${[0,1,2,3,4].map(i=>`<circle cx="${130+i*24}" cy="40" r="9" fill="#ff5a4e" stroke="none"/>`).join('')}${tx(50,80,'4 chục',14)}${tx(178,80,'5 đơn vị',14)}`)],
-['Đọc số cho đúng','21, 31, … đọc là “<b>mốt</b>”: 21 → hai mươi mốt.<br>Hàng đơn vị là 5 đọc là “<b>lăm</b>”: 15 → mười lăm, 35 → ba mươi lăm.<br>Hàng đơn vị là 4 có thể đọc “<b>tư</b>”: 54 → năm mươi tư.<br>Chữ số 7 viết là “<b>bảy</b>”, không viết “bẩy”.'],
-['Liền trước, liền sau','Số <b>liền sau</b> = thêm 1. Số <b>liền trước</b> = bớt 1.<br>Ví dụ: 39 → liền sau là 40, liền trước là 38.<br>Số tròn chục: 10, 20, 30, … 90 (hàng đơn vị là 0).',nline([37,38,39,40,41,42,43],[])],
-['Tia số','Các số trên tia số cách đều nhau và lớn dần từ trái sang phải. Tìm khoảng cách giữa hai số cạnh nhau để điền số còn thiếu.',nline([10,20,30,40,50,60,70],[3])],
-['So sánh, sắp xếp','So sánh <b>hàng chục</b> trước. Nếu hàng chục bằng nhau thì so <b>hàng đơn vị</b>.<br>Ví dụ: 58 &lt; 61 (vì 5 &lt; 6); 47 &gt; 43 (vì 7 &gt; 3).<br>Tăng dần: bé → lớn. Giảm dần: lớn → bé.'],
-['Số chẵn, số lẻ','Số <b>chẵn</b> có hàng đơn vị là 0, 2, 4, 6, 8. Số <b>lẻ</b> có hàng đơn vị là 1, 3, 5, 7, 9.<br>Số lớn nhất có hai chữ số: 99. Số bé nhất có hai chữ số: 10. Số tròn chục lớn nhất có hai chữ số: 90.']],
-q:[mcFix('Số gồm 6 chục và 3 đơn vị là:',['36','63','603','9'],1,'6 chục là 60, 3 đơn vị là 3: 63.'),mcFix('Số 25 đọc là:',['Hai mươi năm','Hai năm','Hai mươi lăm','Hai lăm'],2,'Hàng đơn vị là 5 đọc là “lăm”.',null,{txt:1}),mcFix('Số liền trước của 70 là:',['71','69','60','80'],1,'Liền trước = bớt 1: 70 – 1 = 69.')]},
-bang:{t:'Bảng cộng, trừ qua 10',c:[
-['Cộng qua 10: “làm tròn 10”','Tách số thứ hai để cộng cho đủ 10 trước.<br><b>8 + 5</b> = 8 + 2 + 3 = 10 + 3 = <b>13</b>.',svgw(300,70,`${[...Array(8)].map((_,i)=>`<circle cx="${18+i*24}" cy="22" r="9" fill="#2350d8" stroke="none"/>`).join('')}${[0,1].map(i=>`<circle cx="${18+(8+i)*24}" cy="22" r="9" fill="#ff5a4e" stroke="none"/>`).join('')}${[0,1,2].map(i=>`<circle cx="${18+i*24}" cy="52" r="9" fill="#ff5a4e" stroke="none"/>`).join('')}${tx(150,58,'10 + 3 = 13',16)}`)],
-['Trừ qua 10: “về 10”','Tách số trừ để trừ về 10 trước.<br><b>13 − 5</b> = 13 − 3 − 2 = 10 − 2 = <b>8</b>.'],
-['Cộng và trừ là “anh em”','Biết <b>8 + 5 = 13</b> thì biết luôn <b>13 − 5 = 8</b> và <b>13 − 8 = 5</b>.<br>Khi trừ khó, hãy nghĩ: “số nào cộng với 5 được 13?”'],
-['Đổi chỗ các số hạng','<b>6 + 9 = 9 + 6 = 15</b>. Đổi chỗ hai số hạng thì tổng không đổi, nên cộng số lớn với số bé sẽ nhẩm nhanh hơn.']],
-q:[mcFix('7 + 6 = ?',['12','13','14','11'],1,'7 + 3 = 10, 10 + 3 = 13.'),mcFix('14 − 6 = ?',['7','9','8','10'],2,'14 − 4 = 10, 10 − 2 = 8.'),mcFix('Biết 9 + 4 = 13. Vậy 13 − 9 = ?',['4','9','13','5'],0,'Cộng, trừ là “anh em”: 13 − 9 = 4.')]},
-tinh:{t:'Cộng, trừ có nhớ trong phạm vi 100',c:[
-['Đặt tính','Viết các số <b>thẳng cột</b>: đơn vị dưới đơn vị, chục dưới chục. Kẻ gạch ngang rồi tính <b>từ phải sang trái</b> (hàng đơn vị trước).'],
-['Cộng có nhớ','<b>27 + 46</b>: 7 + 6 = 13, viết 3 nhớ 1. 2 + 4 = 6, thêm 1 bằng 7, viết 7. Kết quả <b>73</b>.',colFig(27,46,'+',73,'nhớ 1')],
-['Trừ có nhớ','<b>52 − 17</b>: 2 không trừ được 7, lấy 12 − 7 = 5, viết 5 nhớ 1. 1 thêm 1 bằng 2; 5 − 2 = 3, viết 3. Kết quả <b>35</b>.',colFig(52,17,'-',35,'nhớ 1')],
-['Tính lần lượt','Có nhiều phép tính thì tính <b>từ trái sang phải</b>: 35 − 6 + 21 = 29 + 21 = 50.'],
-['Tự kiểm tra','Thử lại phép trừ bằng phép cộng: 52 − 17 = 35 vì <b>35 + 17 = 52</b>.<br>Lỗi hay gặp: <b>quên nhớ 1</b> (27 + 46 ra 63 là sai).']],
-q:[mcFix('38 + 25 = ?',['53','63','513','73'],1,'8 + 5 = 13, viết 3 nhớ 1; 3 + 2 + 1 = 6. Được 63.'),mcFix('61 − 16 = ?',['55','45','47','35'],1,'11 − 6 = 5, nhớ 1; 6 − 2 = 4. Được 45.'),mcFix('Khi đặt tính, ta tính từ đâu?',['Từ trái sang phải','Từ phải sang trái (hàng đơn vị trước)','Hàng nào trước cũng được'],1,'Luôn tính hàng đơn vị trước, từ phải sang trái.',null,{txt:1})]},
-tp:{t:'Tên gọi trong phép tính',c:[
-['Phép cộng','<b>Số hạng + Số hạng = Tổng</b><br>Ví dụ: 25 + 18 = 43. 25 và 18 là số hạng, 43 là tổng. “25 + 18” cũng gọi là tổng.',svgw(280,70,`${tx(45,30,'25',26)}${tx(85,30,'+',26)}${tx(125,30,'18',26)}${tx(165,30,'=',26)}${tx(210,30,'43',26)}${tx(45,60,'số hạng',13)}${tx(125,60,'số hạng',13)}${tx(210,60,'tổng',13)}`)],
-['Phép trừ','<b>Số bị trừ − Số trừ = Hiệu</b><br>Ví dụ: 42 − 9 = 33. 42 là số bị trừ, 9 là số trừ, 33 là hiệu.',svgw(280,70,`${tx(45,30,'42',26)}${tx(85,30,'−',26)}${tx(125,30,'9',26)}${tx(165,30,'=',26)}${tx(210,30,'33',26)}${tx(45,60,'số bị trừ',13)}${tx(125,60,'số trừ',13)}${tx(210,60,'hiệu',13)}`)],
-['Tìm số chưa biết','<b>Số hạng</b> chưa biết = Tổng − Số hạng kia: ? + 18 = 43 → 43 − 18 = 25.<br><b>Số bị trừ</b> = Hiệu + Số trừ: ? − 28 = 22 → 22 + 28 = 50.<br><b>Số trừ</b> = Số bị trừ − Hiệu: 50 − ? = 22 → 50 − 22 = 28.'],
-['“Tổng của”, “hiệu của”','“Tổng của 46 và 15” → làm phép cộng: 46 + 15 = 61.<br>“Hiệu của 53 và 17” → làm phép trừ (số lớn trước): 53 − 17 = 36.']],
-q:[mcFix('Trong 37 − 32 = 5, số 37 gọi là:',['Số trừ','Hiệu','Số bị trừ','Tổng'],2,'Số đứng đầu phép trừ là số bị trừ.'),mcFix('Hiệu của 45 và 28 là:',['73','17','27','13'],1,'Hiệu → trừ: 45 − 28 = 17.'),mcFix('? + 46 = 55. Số cần điền là:',['101','19','9','11'],2,'Số hạng chưa biết = 55 − 46 = 9.')]},
-lv:{t:'Toán có lời văn',c:[
-['Ba bước giải','<b>1.</b> Đọc kỹ đề, gạch chân <b>cái đã cho</b> và <b>cái phải tìm</b>.<br><b>2.</b> Chọn phép tính cộng hay trừ.<br><b>3.</b> Viết bài giải: câu lời giải, phép tính, đáp số.'],
-['Khi nào cộng, khi nào trừ?',`<span class="tag ok">CỘNG</span> thêm, tất cả, cả hai, nhiều hơn, dài hơn, nặng hơn, lúc đầu<br><span class="tag no">TRỪ</span> bớt, bán đi, cho đi, còn lại, ít hơn, ngắn hơn, nhẹ hơn<br>Hỏi “nhiều hơn / ít hơn <b>bao nhiêu</b>” → lấy số lớn trừ số bé.`],
-['Coi chừng bẫy!','“Anh 32 tuổi, anh <b>hơn</b> em 15 tuổi. Hỏi em bao nhiêu tuổi?” → em bé hơn → <b>trừ</b>: 32 − 15 = 17.<br>“Bán 37 xe thì còn 28 xe. Hỏi <b>lúc đầu</b> có bao nhiêu?” → <b>cộng</b>: 28 + 37 = 65.<br>“2 chục” phải đổi ra 20 trước khi tính.'],
-['Trình bày bài giải','<i>Bài giải</i><br>Số gà mái nhiều hơn số gà trống là:<br>36 − 18 = 18 (con)<br>Đáp số: 18 con gà.<br>Đơn vị trong phép tính để <b>trong ngoặc</b>, ở đáp số thì <b>không</b> có ngoặc.']],
-q:[mcFix('“Bao ngô nhẹ hơn bao gạo 6 kg.” Tìm bao ngô ta làm phép:',['Cộng','Trừ'],1,'Nhẹ hơn → trừ.'),mcFix('“Bán 20 quả thì còn 15 quả. Hỏi lúc đầu có bao nhiêu quả?” Ta tính:',['20 − 15','15 + 20','20 + 20'],1,'Lúc đầu = còn lại + đã bán = 15 + 20 = 35.'),mcFix('Dòng đáp số viết đúng là:',['Đáp số: 25 (học sinh)','Đáp số: 25 học sinh','Đáp số: 25'],1,'Đáp số không để đơn vị trong ngoặc.',null,{txt:1})]},
-dl:{t:'Ki-lô-gam, lít, xăng-ti-mét',c:[
-['Ki-lô-gam (kg)','Dùng để đo vật <b>nặng</b> hay <b>nhẹ</b>. Cân đĩa <b>thăng bằng</b> thì hai bên nặng bằng nhau. Bên nào nặng hơn thì đĩa bên đó thấp xuống.',balance('Bưởi',[2,1])],
-['Lít (l)','Dùng để đo <b>lượng nước, sữa, dầu</b>… trong can, chai, xô. Ví dụ: can nước mắm 5 l.'],
-['Xăng-ti-mét (cm)','Dùng để đo <b>độ dài</b>. Đặt đầu vật ở vạch <b>0</b> của thước, đọc số ở đầu kia.',ruler(0,7)],
-['Tính có đơn vị','Tính như số bình thường rồi <b>ghi đơn vị</b> vào kết quả: 38 cm + 7 cm = <b>45 cm</b>.<br>Nếu sau chỗ chấm đã có sẵn đơn vị (… kg) thì chỉ điền số.<br>4 chục l = 40 l.'],
-['Chọn đơn vị đúng','Con gà nặng 2 <b>kg</b>. Xô đựng 10 <b>l</b> nước. Bút chì dài 15 <b>cm</b>.']],
-q:[mcFix('Bao gạo nặng 10 …',['l','kg','cm'],1,'Nặng → ki-lô-gam (kg).'),mcFix('25 kg + 8 kg = ?',['33','33 kg','23 kg','105 kg'],1,'25 + 8 = 33, ghi đơn vị: 33 kg.'),mcFix('Cân thăng bằng: bên trái là quả dưa, bên phải là quả cân 2 kg và 1 kg. Quả dưa nặng:',['2 kg','1 kg','3 kg','21 kg'],2,'2 + 1 = 3 (kg).')]},
-hinh:{t:'Hình phẳng',c:[
-['Điểm, đoạn thẳng, đường thẳng','<b>Đoạn thẳng</b> AB có hai đầu là điểm A và B. <b>Đường thẳng</b> kéo dài mãi về hai phía. <b>Đường cong</b> là nét cong.',svgw(340,80,`${ln([15,30],[90,30])}${pt([15,30],'A',0,-10)}${pt([90,30],'B',0,-10)}${tx(52,70,'đoạn thẳng AB',13)}<line x1="110" y1="30" x2="222" y2="30"/><path d="M117 24l-7 6 7 6M215 24l7 6-7 6"/>${pt([140,30],'C',0,-10)}${pt([192,30],'D',0,-10)}${tx(166,70,'đường thẳng CD',13)}<path d="M245 45C265 5 295 55 330 15"/>${tx(288,70,'đường cong',13)}`)],
-['Ba điểm thẳng hàng','Ba điểm cùng nằm trên <b>một đường thẳng</b> gọi là ba điểm thẳng hàng. Dùng thước kẻ để kiểm tra.',svgw(260,90,`<line x1="20" y1="70" x2="240" y2="20"/>${pt([30,68],'A',0,22)}${pt([130,45],'B',0,-12)}${pt([230,22],'C',0,-12)}${pt([110,85],'D',14,0)}`)],
-['Đường gấp khúc','Gồm nhiều đoạn thẳng nối tiếp nhau. <b>Độ dài</b> đường gấp khúc = <b>tổng</b> độ dài các đoạn thẳng: 5 + 8 + 6 = 19 (cm).',gapk([5,8,6],['A','B','C','D'])],
-['Hình tứ giác','Có <b>4 cạnh</b> và <b>4 đỉnh</b>. Hình vuông, hình chữ nhật cũng là hình tứ giác. Hình tam giác có 3 cạnh.',svgw(260,90,`<path d="M15 80L35 15L110 25L100 85Z"/><path d="M160 80L200 12L250 80Z"/>${tx(60,105,'',1)}`)],
-['Đếm hình không sót','Đếm <b>hình nhỏ</b> trước, rồi đếm <b>hình ghép</b> từ 2, 3 hình nhỏ. Hình bên có 3 tam giác: 2 tam giác nhỏ và 1 tam giác to.',FIG.t3]],
-q:[mcFix('Ba điểm thẳng hàng là ba điểm:',['tạo thành hình tam giác','cùng nằm trên một đường thẳng','cách xa nhau'],1,'Cùng nằm trên một đường thẳng.',null,{txt:1}),mcFix('Hình tứ giác có mấy cạnh?',['3','4','5','6'],1,'Tứ giác: 4 cạnh, 4 đỉnh.'),mcFix('Đường gấp khúc gồm các đoạn 5 cm, 6 cm, 9 cm dài:',['11 cm','15 cm','20 cm','14 cm'],2,'5 + 6 + 9 = 20 (cm).')]},
-gio:{t:'Đồng hồ và lịch',c:[
-['Kim giờ, kim phút','<b>Kim ngắn</b> chỉ giờ, <b>kim dài</b> chỉ phút. Kim dài chỉ số 12: giờ đúng. Chỉ số 3: <b>15 phút</b>. Chỉ số 6: <b>30 phút</b> (còn gọi là <b>rưỡi</b>).',`<span style="display:inline-flex;gap:8px;flex-wrap:wrap">${clock(8,0,110)}${clock(8,15,110)}${clock(8,30,110)}</span>`],
-['Giờ rưỡi','Lúc <b>8 giờ 30 phút</b> (8 giờ rưỡi), kim ngắn nằm <b>giữa số 8 và số 9</b>, kim dài chỉ số 6.'],
-['Giờ buổi chiều, tối','1 ngày có <b>24 giờ</b>. 1 giờ = <b>60 phút</b>.<br>Từ 13 giờ trở đi, lấy số giờ <b>trừ 12</b>: 15 giờ = 3 giờ chiều, 20 giờ = 8 giờ tối.<br>Đồng hồ điện tử 19:00 là 7 giờ tối.'],
-['Xem lịch','1 tuần có <b>7 ngày</b>: Thứ Hai → Chủ nhật. Cùng thứ tuần sau thì <b>cộng 7</b>: Thứ Ba ngày 22 → Thứ Ba tuần sau ngày 29.<br>Tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày. Tháng 4, 6, 9, 11 có 30 ngày. Tháng 2 có 28 hoặc 29 ngày.',cal(2026,11)]],
-q:[mcFix('Kim dài chỉ số 6, kim ngắn ở giữa số 4 và 5. Đồng hồ chỉ:',['4 giờ','5 giờ 30 phút','4 giờ 30 phút','6 giờ 4 phút'],2,'Kim dài số 6 là 30 phút; kim ngắn quá số 4: 4 giờ 30 phút.'),mcFix('17 giờ là mấy giờ chiều?',['7 giờ','5 giờ','3 giờ','17 giờ'],1,'17 − 12 = 5: 5 giờ chiều.'),mcFix('Thứ Hai là ngày 7 thì Thứ Hai tuần sau là ngày:',['8','14','13','15'],1,'Cộng 7: 7 + 7 = 14.')]}
-};
+function sticks(c,u,lab=true){let s='';for(let i=0;i<c;i++){const x=10+i*20;s+=`<rect x="${x}" y="8" width="14" height="60" rx="3" fill="#18a058" stroke="none"/><line x1="${x}" y1="38" x2="${x+14}" y2="38" stroke="#ffcf33" stroke-width="3"/>`}const x0=20+c*20;for(let i=0;i<u;i++)s+=`<rect x="${x0+i*12}" y="8" width="5" height="60" rx="2" fill="#18a058" stroke="none"/>`;const W=x0+u*12+20;if(lab)s+=tx((10+c*20)/2,88,`${c} chục`,14)+(u?tx(x0+u*6,88,`${u} đơn vị`,14):'');return svgw(Math.max(W,150),96,s)}
+function dots(a,b,ca='#2350d8',cb='#ff5a4e'){let s='';for(let i=0;i<a+b;i++){const r=i<10?0:1,c=i%10;s+=`<circle cx="${16+c*26}" cy="${18+r*30}" r="10" fill="${i<a?ca:cb}" stroke="none"/>`}return svgw(276,a+b>10?66:36,s)}
+function bars(L){/* [[nhãn,độ dài,màu]] */let s='';const mx=Math.max(...L.map(x=>x[1]));L.forEach(([n,v,c],i)=>{s+=`<rect x="70" y="${8+i*34}" width="${v/mx*190}" height="24" rx="5" fill="${c}" stroke="none"/>${tx(36,26+i*34,n,14)}<text x="${76+v/mx*190}" y="${26+i*34}" font-size="14" font-weight="700" fill="currentColor" stroke="none">${v}</text>`});return svgw(300,L.length*34+8,s)}
+const BAI=[
+/* ===== Chủ đề 1 ===== */
+{ch:1,b:1,st:'so',p:6,t:'Ôn tập các số đến 100',c:[
+['Chục và đơn vị','Mỗi bó que tính là <b>1 chục</b> (10 que). Que lẻ là <b>đơn vị</b>.<br>3 chục và 4 đơn vị viết là <b>34</b>, đọc là <b>ba mươi tư</b>.',sticks(3,4)],
+['Viết số thành tổng','Số có hai chữ số = số chục + số đơn vị.<br>35 = 30 + 5 &nbsp;·&nbsp; 67 = 60 + 7 &nbsp;·&nbsp; 59 = 50 + 9.'],
+['Đọc số','51 đọc là “năm mươi <b>mốt</b>” · 75 đọc là “bảy mươi <b>lăm</b>” · 34 đọc là “ba mươi <b>tư</b>” · 57 đọc là “năm mươi <b>bảy</b>”.<br>Số 10 chục là <b>100</b>, đọc là “một trăm”.'],
+['So sánh, sắp xếp','So <b>hàng chục</b> trước, hàng chục bằng nhau thì so <b>hàng đơn vị</b>: 58 &gt; 51, 49 &lt; 50.<br>Sắp xếp <b>từ bé đến lớn</b> (tăng dần) hoặc <b>từ lớn đến bé</b> (giảm dần): 14, 15, 19, 22.']]},
+{ch:1,b:2,st:'so',p:10,t:'Tia số. Số liền trước, số liền sau',c:[
+['Tia số','Trên tia số:<br>• Số 0 ở vạch đầu tiên, là số bé nhất.<br>• Mỗi số <b>lớn hơn</b> các số ở bên trái nó và <b>bé hơn</b> các số ở bên phải nó.',nline([0,1,2,3,4,5,6],[])],
+['Số liền trước, số liền sau','Số <b>liền trước</b> của 4 là 3 (bớt 1). Số <b>liền sau</b> của 4 là 5 (thêm 1).<br>Số liền trước của 1 là 0. Số liền sau của 18 là 19.',nline([1,2,3,4,5,6,7],[])],
+['Tia số đếm cách','Tia số có thể đếm thêm 2, thêm 5, thêm 10… Tìm khoảng cách giữa hai vạch cạnh nhau để điền số còn thiếu.',nline([10,20,30,40,50,60,70],[3])],
+['Lập số từ các thẻ','Với 3 thẻ 4, 5, 0: ghép được 45, 54, 40, 50 (số 0 không đứng đầu). Có tất cả <b>4</b> số có hai chữ số.']]},
+{ch:1,b:3,st:'tp',p:13,t:'Các thành phần của phép cộng, phép trừ',c:[
+['Số hạng, tổng','6 + 3 = 9. <b>6</b> và <b>3</b> là <b>số hạng</b>, <b>9</b> là <b>tổng</b>. “6 + 3” cũng gọi là tổng.',svgw(280,70,`${tx(45,30,'6',28)}${tx(85,30,'+',26)}${tx(125,30,'3',28)}${tx(165,30,'=',26)}${tx(210,30,'9',28)}${tx(45,60,'Số hạng',13)}${tx(125,60,'Số hạng',13)}${tx(210,60,'Tổng',13)}`)],
+['Số bị trừ, số trừ, hiệu','12 − 2 = 10. <b>12</b> là <b>số bị trừ</b>, <b>2</b> là <b>số trừ</b>, <b>10</b> là <b>hiệu</b>. “12 − 2” cũng gọi là hiệu.',svgw(280,70,`${tx(45,30,'12',28)}${tx(85,30,'−',26)}${tx(125,30,'2',28)}${tx(165,30,'=',26)}${tx(210,30,'10',28)}${tx(45,60,'Số bị trừ',13)}${tx(125,60,'Số trừ',13)}${tx(210,60,'Hiệu',13)}`)],
+['Tính tổng, tính hiệu','“Tính tổng, biết các số hạng là 42 và 35” → đặt tính 42 + 35 = 77.<br>“Tính hiệu, biết số bị trừ là 68, số trừ là 25” → 68 − 25 = 43.',colFig(68,25,'-',43)],
+['Tìm thành phần chưa biết','<b>Số hạng</b> chưa biết = Tổng − Số hạng kia: ? + 18 = 43 → 43 − 18 = 25.<br><b>Số bị trừ</b> = Hiệu + Số trừ: ? − 28 = 22 → 22 + 28 = 50.<br><b>Số trừ</b> = Số bị trừ − Hiệu: 50 − ? = 22 → 50 − 22 = 28.']]},
+{ch:1,b:4,st:'lv',p:16,t:'Hơn, kém nhau bao nhiêu',c:[
+['Hơn bao nhiêu','Có 10 con gà, 7 con vịt. <b>Số gà hơn số vịt</b> mấy con? Lấy số lớn trừ số bé.<br><i>Bài giải:</i> Số gà hơn số vịt là: 10 − 7 = 3 (con). <i>Đáp số:</i> 3 con.',dots(10,0,'#ff5a4e')+dots(7,0,'#2350d8')],
+['Kém bao nhiêu','Có 5 con ngỗng, 7 con vịt. <b>Số ngỗng kém số vịt</b> mấy con?<br><i>Bài giải:</i> Số ngỗng kém số vịt là: 7 − 5 = 2 (con). <i>Đáp số:</i> 2 con.'],
+['So sánh độ dài','Băng giấy đỏ 7 cm, băng vàng 4 cm. Băng đỏ <b>dài hơn</b> băng vàng: 7 cm − 4 cm = 3 cm.',bars([['Đỏ',7,'#ff5a4e'],['Vàng',4,'#ffcf33'],['Xanh',6,'#2350d8']])],
+['Ghi nhớ','Hỏi “<b>hơn / kém</b> nhau bao nhiêu”, “<b>nhiều hơn / ít hơn</b> bao nhiêu” → luôn lấy <b>số lớn trừ số bé</b>.']]},
+{ch:1,b:5,st:'tinh',p:19,t:'Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100',c:[
+['Cộng, trừ số tròn chục','Nghĩ theo “chục”: 60 + 40 → 6 chục + 4 chục = 10 chục, vậy 60 + 40 = <b>100</b>.<br>100 − 20 → 10 chục − 2 chục = 8 chục, vậy 100 − 20 = <b>80</b>.'],
+['Đặt tính không nhớ','Viết thẳng cột, tính từ phải sang trái: 52 + 37 = 89; 79 − 55 = 24.',colFig(52,37,'+',89)],
+['Tính liên tiếp','Tính lần lượt theo chiều mũi tên: 50 → +30 → 80 → −40 → 40 → +15 → 55.']]},
+/* ===== Chủ đề 2 ===== */
+{ch:2,b:7,st:'bang',p:26,t:'Phép cộng (qua 10) trong phạm vi 20',c:[
+['Cách 1: Đếm tiếp','9 + 5: bắt đầu từ 9, đếm tiếp 5 số: 10, 11, 12, 13, <b>14</b>. Vậy 9 + 5 = 14.'],
+['Cách 2: Tách số (làm tròn 10)','9 + 5: tách 5 = 1 + 4. 9 + 1 = 10; 10 + 4 = <b>14</b>.<br>8 + 6: tách 6 = 2 + 4. 8 + 2 = 10; 10 + 4 = <b>14</b>.',dots(9,5)],
+['Mẹo','Số thứ nhất cần thêm mấy để được 10? Tách số thứ hai ra đúng số đó, phần còn lại cộng với 10.']]},
+{ch:2,b:8,st:'bang',p:33,t:'Bảng cộng (qua 10)',c:[
+['Bảng cộng qua 10','9 + 2 = 11 · 9 + 3 = 12 · … · 9 + 9 = 18<br>8 + 3 = 11 · 8 + 4 = 12 · … · 8 + 9 = 17<br>7 + 4 = 11 · 7 + 5 = 12 · … · 7 + 9 = 16<br>6 + 5 = 11 · 6 + 6 = 12 · … · 6 + 9 = 15<br>5 + 6 = 11 · … · 5 + 9 = 14 &nbsp; 4 + 7 = 11 · … · 4 + 9 = 13 &nbsp; 3 + 8 = 11 · 3 + 9 = 12 &nbsp; 2 + 9 = 11'],
+['Đổi chỗ các số hạng','Đổi chỗ hai số hạng thì tổng không đổi: 7 + 5 = 5 + 7 = 12. Nhớ một phép là biết phép kia.'],
+['Tính liên tiếp','8 + 6 = 14, 14 − 4 = 10. Tính lần lượt từ trái sang phải.']]},
+{ch:2,b:11,st:'bang',p:41,t:'Phép trừ (qua 10) trong phạm vi 20',c:[
+['Cách 1: Đếm lùi','11 − 5: đếm lùi 5 số từ 11: 10, 9, 8, 7, <b>6</b>.'],
+['Cách 2: Tách số','11 − 5: tách 11 = 10 + 1. 10 − 5 = 5; 5 + 1 = <b>6</b>.<br>13 − 5: tách 13 = 10 + 3. 10 − 5 = 5; 5 + 3 = <b>8</b>.',dots(10,1,'#ffcf33','#18a058')],
+['Cách 3: Trừ về 10','13 − 5: tách 5 = 3 + 2. 13 − 3 = 10; 10 − 2 = <b>8</b>.']]},
+{ch:2,b:12,st:'bang',p:47,t:'Bảng trừ (qua 10)',c:[
+['Bảng trừ qua 10','11 − 2 = 9 · 11 − 3 = 8 · … · 11 − 9 = 2<br>12 − 3 = 9 · … · 12 − 9 = 3 &nbsp; 13 − 4 = 9 · … · 13 − 9 = 4<br>14 − 5 = 9 · … · 14 − 9 = 5 &nbsp; 15 − 6 = 9 · … · 15 − 9 = 6<br>16 − 7 = 9 · 16 − 8 = 8 · 16 − 9 = 7 &nbsp; 17 − 8 = 9 · 17 − 9 = 8 &nbsp; 18 − 9 = 9'],
+['Cộng, trừ là “anh em”','Biết <b>8 + 5 = 13</b> thì biết luôn <b>13 − 5 = 8</b> và <b>13 − 8 = 5</b>. Khi trừ, hãy nghĩ: “số nào cộng với 5 được 13?”']]},
+{ch:2,b:9,st:'lv',p:36,t:'Bài toán về thêm, bớt một số đơn vị',c:[
+['Bài toán về thêm','Trên khay có 8 quả trứng, Mai cho thêm 2 quả. Hỏi có tất cả bao nhiêu quả trứng?<br><i>Tóm tắt:</i> Có: 8 quả · Thêm: 2 quả · Có tất cả: … quả?<br><i>Bài giải:</i> Số quả trứng có tất cả là: 8 + 2 = 10 (quả). <i>Đáp số:</i> 10 quả trứng.'],
+['Bài toán về bớt','Có 10 con chim, 3 con bay đi. Hỏi còn lại bao nhiêu con?<br><i>Tóm tắt:</i> Có: 10 con · Bay đi: 3 con · Còn lại: … con?<br><i>Bài giải:</i> Số con chim còn lại là: 10 − 3 = 7 (con). <i>Đáp số:</i> 7 con chim.'],
+['Các bước giải','1. Đọc đề, tìm xem bài cho biết gì, hỏi gì. 2. Viết tóm tắt. 3. Trình bày bài giải gồm: câu lời giải, phép tính (đơn vị trong ngoặc), đáp số.']]},
+{ch:2,b:13,st:'lv',p:50,t:'Bài toán về nhiều hơn, ít hơn một số đơn vị',c:[
+['Nhiều hơn → cộng','6 bông hoa đỏ, hoa vàng <b>nhiều hơn</b> hoa đỏ 3 bông. Hỏi có bao nhiêu hoa vàng?<br><i>Bài giải:</i> Số bông hoa màu vàng là: 6 + 3 = 9 (bông). <i>Đáp số:</i> 9 bông hoa.',dots(6,3,'#ff5a4e','#ffcf33')],
+['Ít hơn → trừ','Mai gấp 8 cái thuyền, Nam gấp <b>ít hơn</b> Mai 2 cái. Hỏi Nam gấp mấy cái?<br><i>Bài giải:</i> Số thuyền Nam gấp được là: 8 − 2 = 6 (cái). <i>Đáp số:</i> 6 cái thuyền.'],
+['Coi chừng bẫy!','“Anh 32 tuổi, anh <b>hơn</b> em 15 tuổi. Hỏi em?” → em ít tuổi hơn → <b>trừ</b>: 32 − 15 = 17.<br>“Bán 37 xe thì còn 28 xe. Hỏi <b>lúc đầu</b>?” → <b>cộng</b>: 28 + 37 = 65.<br>“2 chục” phải đổi ra 20 trước khi tính.']]},
+/* ===== Chủ đề 3 ===== */
+{ch:3,b:15,st:'dl',p:57,t:'Ki-lô-gam',c:[
+['Nặng hơn, nhẹ hơn','Đĩa cân bên nào <b>thấp xuống</b> thì vật bên đó <b>nặng hơn</b>. Cân <b>thăng bằng</b> thì hai bên nặng bằng nhau.',tilt('Quả','Rau')],
+['Ki-lô-gam','Quả cân 1 ki-lô-gam. Ki-lô-gam viết tắt là <b>kg</b>.<br>Hộp sữa cân bằng quả cân 1 kg → hộp sữa nặng 1 kg. Túi gạo cân bằng 2 quả cân 1 kg → túi gạo nặng 2 kg.',balance('Gạo',[1,1])],
+['Tính với đơn vị kg','Tính như số rồi ghi kg vào kết quả: 8 kg + 6 kg = 14 kg; 12 kg − 7 kg = 5 kg.']]},
+{ch:3,b:16,st:'dl',p:62,t:'Lít',c:[
+['Nhiều hơn, ít hơn','Bình đựng <b>nhiều nước hơn</b> cốc. Rót hết nước từ bình sang 4 cốc thì lượng nước trong bình bằng lượng nước ở cả 4 cốc.'],
+['Lít','Ca 1 lít, chai 1 lít. Lít viết tắt là <b>l</b>. Rót nước đầy hai ca 1 l, ta được 2 l nước.'],
+['Tính với đơn vị l','5 l + 4 l = 9 l; 9 l − 3 l = 6 l. Can có 10 l, rót ra 4 l thì trong can còn 6 l.']]},
+{ch:3,b:17,st:'dl',p:66,t:'Thực hành với ki-lô-gam, lít',c:[
+['Chọn đơn vị đúng','Đo <b>nặng nhẹ</b> dùng kg: con gà nặng 2 kg. Đo <b>lượng nước, sữa, dầu</b> dùng l: xô đựng 10 l nước. Đo <b>độ dài</b> dùng cm: bút chì dài 15 cm.'],
+['Đổi chục','4 chục l = 40 l; 3 chục kg = 30 kg. Nếu sau chỗ chấm đã có sẵn đơn vị (… kg) thì chỉ điền số.']]},
+/* ===== Chủ đề 4 ===== */
+{ch:4,b:19,st:'tinh',p:72,t:'Phép cộng (có nhớ) số có hai chữ số với số có một chữ số',c:[
+['Ví dụ 35 + 7','• 5 cộng 7 bằng 12, viết 2, nhớ 1.<br>• 3 thêm 1 bằng 4, viết 4.<br>Vậy 35 + 7 = <b>42</b>.',colFig(35,7,'+',42,'nhớ 1')],
+['Đặt tính','Chữ số 7 viết thẳng cột với chữ số 5 (hàng đơn vị). Tính từ phải sang trái.']]},
+{ch:4,b:20,st:'tinh',p:76,t:'Phép cộng (có nhớ) số có hai chữ số với số có hai chữ số',c:[
+['Ví dụ 36 + 17','• 6 cộng 7 bằng 13, viết 3, nhớ 1.<br>• 3 thêm 1 bằng 4, 4 cộng 1 bằng 5, viết 5.<br>Vậy 36 + 17 = <b>53</b>.',colFig(36,17,'+',53,'nhớ 1')],
+['Lỗi hay gặp','Quên nhớ 1: 36 + 17 ra 43 là <b>sai</b>. Viết lệch cột cũng dễ sai.']]},
+{ch:4,b:22,st:'tinh',p:83,t:'Phép trừ (có nhớ) số có hai chữ số cho số có một chữ số',c:[
+['Ví dụ 32 − 7','• 2 không trừ được 7, lấy 12 trừ 7 bằng 5, viết 5, nhớ 1.<br>• 3 trừ 1 bằng 2, viết 2.<br>Vậy 32 − 7 = <b>25</b>.',colFig(32,7,'-',25,'nhớ 1')],
+['Tháo 1 chục','“Lấy 12” nghĩa là tháo 1 bó chục ra thành 10 que lẻ. Vì đã lấy 1 chục nên hàng chục phải bớt đi 1.']]},
+{ch:4,b:23,st:'tinh',p:89,t:'Phép trừ (có nhớ) số có hai chữ số cho số có hai chữ số',c:[
+['Ví dụ 42 − 15','• 2 không trừ được 5, lấy 12 trừ 5 bằng 7, viết 7, nhớ 1.<br>• 4 trừ 1 bằng 3, 3 trừ 1 bằng 2, viết 2.<br>Vậy 42 − 15 = <b>27</b>.',colFig(42,15,'-',27,'nhớ 1')],
+['Thử lại','Lấy hiệu cộng số trừ phải bằng số bị trừ: 27 + 15 = 42 ✓.'],
+['Tính liên tiếp','Có nhiều phép tính thì tính <b>từ trái sang phải</b>: 72 − 18 − 7 = 54 − 7 = 47.']]},
+/* ===== Chủ đề 5 ===== */
+{ch:5,b:25,st:'hinh',p:98,t:'Điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng',c:[
+['Điểm, đoạn thẳng','Đầu mỗi chiếc đinh là một <b>điểm</b>. Trên bảng có ba điểm A, B, C. Nối điểm B với điểm C ta có <b>đoạn thẳng BC</b>.',svgw(260,60,`${pt([30,35],'A',0,-12)}${ln([110,35],[230,35])}${pt([110,35],'B',0,-12)}${pt([230,35],'C',0,-12)}`)],
+['Đo đoạn thẳng','Đặt vạch 0 của thước trùng điểm đầu, đọc số ở điểm cuối: đoạn thẳng AB dài 5 cm.',ruler(0,5)],
+['Đường thẳng, đường cong','Vạch kẻ đường có dạng <b>đường thẳng</b>. Cầu vồng có dạng <b>đường cong</b>. Đường thẳng kéo dài mãi về hai phía.',svgw(340,80,`<line x1="10" y1="30" x2="170" y2="30"/><path d="M17 24l-7 6 7 6M163 24l7 6-7 6"/>${pt([50,30],'A',0,-10)}${pt([130,30],'B',0,-10)}${tx(90,70,'đường thẳng AB',13)}<path d="M200 25Q265 75 330 25"/>${tx(265,72,'đường cong a',13)}`)],
+['Ba điểm thẳng hàng','Ba điểm cùng nằm trên một đường thẳng là <b>ba điểm thẳng hàng</b>: M, P, N thẳng hàng. Kiểm tra bằng thước kẻ.',svgw(320,100,`<path d="M40 90L110 10L180 90Z"/>${ln([110,10],[110,90])}${pt([110,10],'A',0,-2)}${pt([40,90],'B',-12,6)}${pt([180,90],'C',12,6)}${pt([110,90],'M',0,14)}${pt([110,55],'H',12,4)}<text x="200" y="40" font-size="13" font-weight="700" fill="currentColor" stroke="none">A, H, M thẳng hàng</text><text x="200" y="62" font-size="13" font-weight="700" fill="currentColor" stroke="none">B, M, C thẳng hàng</text>`)]]},
+{ch:5,b:26,st:'hinh',p:102,t:'Đường gấp khúc. Hình tứ giác',c:[
+['Đường gấp khúc','Đường gấp khúc MNPQ gồm ba đoạn thẳng: MN, NP, PQ. (Cầu thang lên Thác Bạc có dạng đường gấp khúc.)',gapk([2,5,3],['M','N','P','Q'])],
+['Độ dài đường gấp khúc','Độ dài đường gấp khúc MNPQ là <b>tổng</b> độ dài các đoạn thẳng MN, NP, PQ: 2 cm + 5 cm + 3 cm = 10 cm.<br><i>Bài giải:</i> Độ dài đường gấp khúc ABCD là: 5 + 4 + 4 = 13 (cm). <i>Đáp số:</i> 13 cm.'],
+['Hình tứ giác','Hình có <b>4 cạnh</b>, <b>4 đỉnh</b> là hình tứ giác. Hình vuông, hình chữ nhật cũng là hình tứ giác. Hình tròn, hình tam giác không phải tứ giác.',svgw(330,90,`<path d="M10 80L30 15L100 25L90 85Z"/><rect x="120" y="20" width="60" height="60"/><path d="M200 80L225 20H300L320 80Z"/>`)],
+['Đếm hình','Đếm hình <b>nhỏ</b> trước, rồi đếm hình <b>ghép</b> từ 2, 3 hình nhỏ. Hình bên có 3 tứ giác: 2 hình nhỏ và 1 hình to.',FIG.tp2]]},
+{ch:5,b:27,st:'hinh',p:106,t:'Thực hành gấp, cắt, ghép, xếp hình. Vẽ đoạn thẳng',c:[
+['Gấp, cắt, ghép','Gấp chéo tờ giấy hình chữ nhật rồi cắt được 1 hình vuông và 1 hình chữ nhật nhỏ. Gấp hình vuông theo hai đường chéo rồi cắt được 4 hình tam giác.',FIG.r3],
+['Vẽ đoạn thẳng','Chấm hai điểm, đặt thước kẻ đi qua hai điểm rồi kẻ nối. Muốn vẽ đoạn thẳng dài 6 cm: chấm điểm ở vạch 0 và vạch 6 rồi nối lại.']]},
+/* ===== Chủ đề 6 ===== */
+{ch:6,b:29,st:'gio',p:112,t:'Ngày – giờ, giờ – phút',c:[
+['Một ngày, một giờ','Một ngày có <b>24 giờ</b>, tính từ 12 giờ đêm hôm trước đến 12 giờ đêm hôm sau. Một giờ có <b>60 phút</b>.'],
+['Các buổi trong ngày','<b>Sáng:</b> 1 giờ đến 10 giờ sáng.<br><b>Trưa:</b> 11 giờ, 12 giờ trưa.<br><b>Chiều:</b> 1 giờ chiều (13 giờ) đến 6 giờ chiều (18 giờ).<br><b>Tối:</b> 7 giờ tối (19 giờ), 8 giờ tối (20 giờ), 9 giờ tối (21 giờ).<br><b>Đêm:</b> 10 giờ đêm (22 giờ), 11 giờ đêm (23 giờ), 12 giờ đêm (24 giờ).'],
+['Đồng hồ điện tử','19:00 là 7 giờ tối · 14:00 là 2 giờ chiều · 07:00 là 7 giờ sáng. Mẹo: từ 13 giờ trở đi lấy số giờ <b>trừ 12</b>.'],
+['Xem giờ, phút','<b>Kim ngắn</b> chỉ giờ, <b>kim dài</b> chỉ phút. Kim dài chỉ số 3 là <b>15 phút</b>, chỉ số 6 là <b>30 phút</b> (giờ rưỡi).<br>5 giờ 15 phút sáng (mặt trời mọc) · 5 giờ 30 phút chiều (mặt trời lặn).',`<span style="display:inline-flex;gap:8px;flex-wrap:wrap">${clock(5,15,110)}${clock(5,30,110)}${clock(8,0,110)}</span>`]]},
+{ch:6,b:30,st:'gio',p:116,t:'Ngày – tháng',c:[
+['Xem lịch','Tờ lịch tháng 11: tháng 11 có 30 ngày, ngày 1 tháng 11 là thứ Hai, ngày 20 tháng 11 là thứ Bảy. Tìm ngày rồi dóng lên hàng tên thứ ở trên.',cal(2026,11)],
+['Số ngày trong tháng','Tháng 1, 3, 5, 7, 8, 10, 12 có <b>31 ngày</b>.<br>Tháng 4, 6, 9, 11 có <b>30 ngày</b>.<br>Tháng 2 có <b>28 hoặc 29 ngày</b>.'],
+['Tuần trước, tuần sau','Một tuần có <b>7 ngày</b>. Cùng thứ tuần sau: cộng 7; cùng thứ tuần trước: trừ 7.<br>Thứ Bảy 30 tháng 4 → thứ Bảy tuần trước là ngày 23 tháng 4.']]},
+{ch:6,b:31,st:'gio',p:119,t:'Thực hành xem đồng hồ, xem lịch',c:[
+['Giờ rưỡi','8 giờ 30 phút còn gọi là <b>8 giờ rưỡi</b>: kim dài chỉ số 6, kim ngắn nằm <b>giữa số 8 và số 9</b>.',clock(8,30,120)],
+['Ngày hôm qua, ngày mai','Hôm nay thứ Hai thì hôm qua là Chủ nhật, ngày mai là thứ Ba. Thứ Tư ngày 19 thì thứ Bảy cùng tuần là ngày 22 (thêm 3 ngày).']]}
+];
+const CHU=['','Ôn tập và bổ sung','Phép cộng, phép trừ trong phạm vi 20','Làm quen với khối lượng, dung tích','Phép cộng, phép trừ (có nhớ) trong phạm vi 100','Làm quen với hình phẳng','Ngày – giờ, giờ – phút, ngày – tháng'];
+const GQ={
+so:[mcFix('Số gồm 6 chục và 3 đơn vị là:',['36','63','603','9'],1,'6 chục là 60, 3 đơn vị là 3: 63.'),mcFix('Số 25 đọc là:',['Hai mươi năm','Hai năm','Hai mươi lăm','Hai lăm'],2,'Hàng đơn vị là 5 đọc là “lăm”.',null,{txt:1}),mcFix('Số liền trước của 70 là:',['71','69','60','80'],1,'Liền trước = bớt 1: 70 − 1 = 69.'),mcFix('Trên tia số, số ở bên phải thì:',['bé hơn','lớn hơn','bằng nhau'],1,'Mỗi số lớn hơn các số ở bên trái nó.',null,{txt:1}),mcFix('67 = 60 + ?',['6','7','60','13'],1,'67 gồm 6 chục và 7 đơn vị.')],
+bang:[mcFix('9 + 6 = ?',['14','15','16','13'],1,'Tách 6 = 1 + 5. 9 + 1 = 10; 10 + 5 = 15.'),mcFix('13 − 5 = ?',['7','8','9','18'],1,'Tách 13 = 10 + 3. 10 − 5 = 5; 5 + 3 = 8.'),mcFix('Biết 9 + 4 = 13. Vậy 13 − 9 = ?',['4','9','13','5'],0,'Cộng, trừ là “anh em”: 13 − 9 = 4.'),mcFix('7 + 5 = 5 + ?',['5','7','12','2'],1,'Đổi chỗ các số hạng thì tổng không đổi.'),mcFix('16 − 7 = ?',['8','9','10','7'],1,'Bảng trừ: 16 − 7 = 9.')],
+tinh:[mcFix('38 + 25 = ?',['53','63','513','73'],1,'8 cộng 5 bằng 13, viết 3 nhớ 1; 3 thêm 1 bằng 4, 4 cộng 2 bằng 6. Được 63.'),mcFix('61 − 16 = ?',['55','45','47','35'],1,'1 không trừ được 6, lấy 11 − 6 = 5, nhớ 1; 6 trừ 1 bằng 5, 5 trừ 1 bằng 4. Được 45.'),mcFix('Khi đặt tính, ta tính từ đâu?',['Từ trái sang phải','Từ phải sang trái (hàng đơn vị trước)','Hàng nào trước cũng được'],1,'Luôn tính hàng đơn vị trước.',null,{txt:1}),mcFix('60 + 40 = ?',['10','100','64','20'],1,'6 chục + 4 chục = 10 chục = 100.'),mcFix('Thử lại 42 − 15 = 27 bằng phép tính:',['27 − 15','27 + 15','42 + 15'],1,'Hiệu + số trừ = số bị trừ: 27 + 15 = 42.',null,{txt:1})],
+tp:[mcFix('Trong 37 − 32 = 5, số 37 gọi là:',['Số trừ','Hiệu','Số bị trừ','Tổng'],2,'Số đứng đầu phép trừ là số bị trừ.'),mcFix('Hiệu của 45 và 28 là:',['73','17','27','13'],1,'Hiệu → trừ: 45 − 28 = 17.'),mcFix('? + 46 = 55. Số cần điền là:',['101','19','9','11'],2,'Số hạng chưa biết = 55 − 46 = 9.'),mcFix('Trong 6 + 3 = 9, số 6 gọi là:',['Tổng','Số hạng','Hiệu'],1,'6 và 3 là số hạng.',null,{txt:1}),mcFix('? − 28 = 22. Số cần điền là:',['6','50','40','60'],1,'Số bị trừ = hiệu + số trừ = 22 + 28 = 50.')],
+lv:[mcFix('“Bao ngô nhẹ hơn bao gạo 6 kg.” Tìm bao ngô ta làm phép:',['Cộng','Trừ'],1,'Nhẹ hơn → trừ.'),mcFix('“Bán 20 quả thì còn 15 quả. Hỏi lúc đầu có bao nhiêu quả?” Ta tính:',['20 − 15','15 + 20','20 + 20'],1,'Lúc đầu = còn lại + đã bán = 15 + 20 = 35.'),mcFix('Dòng đáp số viết đúng là:',['Đáp số: 25 (học sinh)','Đáp số: 25 học sinh','Đáp số: 25'],1,'Đáp số không để đơn vị trong ngoặc.',null,{txt:1}),mcFix('Mai 7 tuổi, bố 38 tuổi. Bố hơn Mai bao nhiêu tuổi?',['45','31','30','41'],1,'Hơn bao nhiêu → số lớn trừ số bé: 38 − 7 = 31.'),mcFix('Lọ có 9 bông hoa, cắm thêm 6 bông. Có tất cả:',['3 bông','15 bông','16 bông'],1,'Thêm → cộng: 9 + 6 = 15.',null,{txt:1})],
+dl:[mcFix('Bao gạo nặng 10 …',['l','kg','cm'],1,'Nặng → ki-lô-gam (kg).'),mcFix('25 kg + 8 kg = ?',['33','33 kg','23 kg','105 kg'],1,'25 + 8 = 33, ghi đơn vị: 33 kg.'),mcFix('Cân thăng bằng: quả dưa ở một bên, quả cân 2 kg và 1 kg ở bên kia. Quả dưa nặng:',['2 kg','1 kg','3 kg','21 kg'],2,'2 + 1 = 3 (kg).'),mcFix('Lít viết tắt là:',['kg','l','cm','lt'],1,'Lít viết tắt là l.'),mcFix('Can có 15 l nước, rót ra 5 l. Trong can còn:',['20 l','10 l','5 l'],1,'15 − 5 = 10 (l).',null,{txt:1})],
+hinh:[mcFix('Ba điểm thẳng hàng là ba điểm:',['tạo thành hình tam giác','cùng nằm trên một đường thẳng','cách xa nhau'],1,'Cùng nằm trên một đường thẳng.',null,{txt:1}),mcFix('Hình tứ giác có mấy cạnh?',['3','4','5','6'],1,'Tứ giác: 4 cạnh, 4 đỉnh.'),mcFix('Đường gấp khúc gồm các đoạn 5 cm, 6 cm, 9 cm dài:',['11 cm','15 cm','20 cm','14 cm'],2,'5 + 6 + 9 = 20 (cm).'),mcFix('Đường gấp khúc MNPQ gồm mấy đoạn thẳng?',['2','3','4'],1,'MN, NP, PQ: 3 đoạn thẳng.'),mcFix('Cầu vồng có dạng:',['đường thẳng','đường cong','đoạn thẳng'],1,'Cầu vồng có dạng đường cong.',null,{txt:1})],
+gio:[mcFix('Kim dài chỉ số 6, kim ngắn ở giữa số 4 và 5. Đồng hồ chỉ:',['4 giờ','5 giờ 30 phút','4 giờ 30 phút','6 giờ 4 phút'],2,'Kim dài số 6 là 30 phút; kim ngắn quá số 4: 4 giờ 30 phút.'),mcFix('17 giờ là mấy giờ chiều?',['7 giờ','5 giờ','3 giờ','17 giờ'],1,'17 − 12 = 5: 5 giờ chiều.'),mcFix('Thứ Hai là ngày 7 thì thứ Hai tuần sau là ngày:',['8','14','13','15'],1,'Cộng 7: 7 + 7 = 14.'),mcFix('22 giờ là:',['10 giờ tối','10 giờ đêm','2 giờ chiều'],1,'Theo SGK, 22 giờ là 10 giờ đêm.',null,{txt:1}),mcFix('Tháng nào có 30 ngày?',['Tháng 12','Tháng 11','Tháng 1','Tháng 7'],1,'Tháng 4, 6, 9, 11 có 30 ngày.')]};
 /* ---------- chấm ---------- */
 function grade(q,u){if(u==null)return 0;switch(q.k){case 'mc':return u===q.a?1:0;case 'cmp':return u===q.a?1:0;case 'num':case 'col':return u!==''&&+u===q.a?1:0;
 case 'ds':return q.a.filter((v,i)=>u[i]===v).length/q.a.length;case 'word':return ((u.o===q.oa?1:0)+(u.v!==''&&+u.v===q.a?1:0))/2}return 0}
@@ -568,7 +629,7 @@ function sendLog(mode,label,right,total,score){if(!H)return;const tp={};(G?G.qs:
  H.log({subject:'toan',mode,label,right,total,score,secs:Math.min(3600,Math.round((Date.now()-(G&&G.t0||Date.now()))/1000)),topics:tp})}
 function home(){
  $('play').hidden=true;$('home').hidden=false;stopTimer();stopGame();G=null;
- const wk=weakList().map(x=>x.id);$('lts').innerHTML=ST.map(([id,n])=>`<button class="de lt-b" data-lt="${id}">${n}</button>`).join('');$('stations').innerHTML=ST.map(([id,n,d])=>`<button class="st" data-st="${id}"><span class="ic">${ICON[id]}</span><b>${n}</b>${wk.includes(id)?'<span class="need">Cần luyện thêm</span>':''}${stars(S.stars[id]||0,20)}<span>${d}</span></button>`).join('');meBox();if(H)$('who').innerHTML=H.badge();
+ const wk=weakList().map(x=>x.id);$('lts').innerHTML=`<button class="de" data-lt="all" style="background:var(--blue);color:#fff">Cả sách (theo mục lục)</button>`+ST.map(([id,n])=>`<button class="de lt-b" data-lt="${id}">${n} <span class="note">${BAI.filter(x=>x.st==id).map(x=>'B'+x.b).join(', ')}</span></button>`).join('');$('stations').innerHTML=ST.map(([id,n,d])=>`<button class="st" data-st="${id}"><span class="ic">${ICON[id]}</span><b>${n}</b>${wk.includes(id)?'<span class="need">Cần luyện thêm</span>':''}${stars(S.stars[id]||0,20)}<span>${d}</span></button>`).join('');meBox();if(H)$('who').innerHTML=H.badge();
  const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);
  $('tot').innerHTML=`${star(1,20)} ${tot} / 24 sao`;
  $('games').innerHTML=GAMES.map(([id,n,d])=>`<button class="st" data-gs="${id}"><span class="ic">${GICON[id]}</span><b>${n}</b><span>${d}</span><span>${S.games[id]!=null?'Kỷ lục: '+S.games[id]+({bong:' quả',the:' lượt',dua:' lần thắng',ech:'/8',dongho:'/6'})[id]:'Chưa chơi'}</span></button>`).join('');
@@ -712,14 +773,17 @@ GS.dongho=()=>{const box=gShell('dongho');let r=0,score=0,h=12,m=0,cur,done=0;co
   if(k=='ok'){done=1;const ok=h==cur.h&&m==cur.m;if(ok)score++;tone(ok);return draw(`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Chính xác!':'Chưa đúng rồi.'}</b><pre>${cur.e?cur.e+'\n':''}${cur.s}: kim ngắn ${cur.m==0?'chỉ đúng số '+cur.h:cur.m==30?'nằm giữa số '+cur.h+' và '+(cur.h%12+1):'chỉ quá số '+cur.h+' một chút'}, kim dài chỉ số ${cur.m==0?12:cur.m/5}.</pre>${ok?'':`<div class="fig">${clock(cur.h,cur.m,130)}</div>`}</div><div class="act"><button class="go" data-g="next">Lượt tiếp ›</button></div>`)}draw()}}};
 
 /* ---------- GHI NHỚ: giao diện ---------- */
-function theory(id){stopTimer();if(typeof stopGame=='function')stopGame();G=null;const L0=GHI[id];const L={...L0,q:L0.q.map(q=>{const o=shuf(q.o.map((x,i)=>[x,i]));return{...q,o:o.map(x=>x[0]),a:o.findIndex(x=>x[1]===q.a)}})};$('home').hidden=true;$('play').hidden=false;const lq=L.q.map(()=>null);
- const draw=()=>{let h=`<div class="top"><button class="ghost" id="bHome">‹ Trang chính</button><span class="t">Ghi nhớ: ${L.t}</span></div><div class="lt">`;
- h+=L.c.map(([t,x,f])=>`<div class="q ltc"><h3>${t}</h3><p>${x}</p>${f?`<div class="fig">${f}</div>`:''}</div>`).join('');
- h+=`<h2>Kiểm tra nhanh</h2>`+L.q.map((q,qi)=>{const u=lq[qi];return `<div class="q"><div class="qt">${q.t}</div><div class="opts${q.txt?' txt':''}">${q.o.map((o,i)=>`<button class="opt${u!=null&&i===q.a?' ok':''}${u===i&&i!==q.a?' no':''}" data-lq="${qi}|${i}"${u!=null?' disabled':''}><span class="l">${'ABCD'[i]}</span>${o}</button>`).join('')}</div>${u!=null?`<div class="fb ${u===q.a?'ok':'no'}"><b>${u===q.a?'Đúng rồi!':'Chưa đúng.'}</b><pre>${q.e}</pre></div>`:''}</div>`}).join('');
- h+=`<div class="act"><button class="go" data-st="${id}">Vào luyện trạm này ›</button><button class="ghost" id="bHome2">Về trang chính</button></div></div>`;$('play').innerHTML=h};
- draw();window.scrollTo(0,0);
- GL={draw,lq,L}}
 let GL=null;
+function theory(id){stopTimer();if(typeof stopGame=='function')stopGame();G=null;$('home').hidden=true;$('play').hidden=false;
+ const all=id=='all';const ls=all?BAI.slice().sort((a,b)=>a.ch-b.ch||a.b-b.b):BAI.filter(x=>x.st==id).sort((a,b)=>a.b-b.b);
+ const qs=all?[]:GQ[id].map(q=>{const o=shuf(q.o.map((x,i)=>[x,i]));return{...q,o:o.map(x=>x[0]),a:o.findIndex(x=>x[1]===q.a)}});const lq=qs.map(()=>null);
+ const name=all?'Toàn bộ lý thuyết theo SGK':'Ghi nhớ: '+ST.find(s=>s[0]==id)[1];
+ const draw=()=>{let h=`<div class="top"><button class="ghost" id="bHome">‹ Trang chính</button><span class="t">${name}</span></div><div class="lt">`;let ch=0;
+ ls.forEach(L=>{if(all&&L.ch!==ch){ch=L.ch;h+=`<h2>Chủ đề ${ch}. ${CHU[ch]}</h2>`}
+  h+=`<div class="bai"><div class="bh"><span class="tag ok">Bài ${L.b}</span> <b>${L.t}</b> <span class="note">SGK trang ${L.p}</span></div>`+L.c.map(([t,x,f])=>`<div class="q ltc"><h3>${t}</h3><p>${x}</p>${f?`<div class="fig">${f}</div>`:''}</div>`).join('')+`</div>`});
+ if(qs.length)h+=`<h2>Kiểm tra nhanh</h2>`+qs.map((q,qi)=>{const u=lq[qi];return `<div class="q"><div class="qt">${qi+1}. ${q.t}</div><div class="opts${q.txt?' txt':''}">${q.o.map((o,i)=>`<button class="opt${u!=null&&i===q.a?' ok':''}${u===i&&i!==q.a?' no':''}" data-lq="${qi}|${i}"${u!=null?' disabled':''}><span class="l">${'ABCD'[i]}</span>${o}</button>`).join('')}</div>${u!=null?`<div class="fb ${u===q.a?'ok':'no'}"><b>${u===q.a?'Đúng rồi!':'Chưa đúng.'}</b><pre>${q.e}</pre></div>`:''}</div>`}).join('');
+ h+=`<div class="act">${all?'':`<button class="go" data-st="${id}">Vào luyện trạm này ›</button>`}<button class="ghost" id="bHome2">Về trang chính</button></div></div>`;$('play').innerHTML=h};
+ draw();window.scrollTo(0,0);GL={draw,lq,L:{q:qs}}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.lt)return theory(b.dataset.lt);
