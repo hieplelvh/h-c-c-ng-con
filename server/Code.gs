@@ -23,7 +23,8 @@ const SHEETS = {
 const TOPICS = {
   tv: {
     doc: 'Đọc hiểu', sgk: 'Bài đọc SGK', tu: 'Từ chỉ sự vật, hoạt động, đặc điểm', cau: 'Kiểu câu', von: 'Vốn từ',
-    dau: 'Dấu câu', phay: 'Dấu phẩy', ct: 'Chính tả', dien: 'Điền từ vào đoạn văn', nv: 'Nghe – viết', on: 'Ôn câu sai'
+    dau: 'Dấu câu', phay: 'Dấu phẩy', ct: 'Chính tả', dien: 'Điền từ vào đoạn văn', nv: 'Nghe – viết', on: 'Ôn câu sai',
+    hoa: 'Viết hoa và sửa lỗi sai', mix: 'Thử thách nhiều dạng'
   },
   an: {
     loi1: 'Lời ca: Học sinh lớp Hai chăm ngoan', loi2: 'Lời ca: Chú chim nhỏ dễ thương', hieu: 'Hiểu bài hát',
@@ -50,6 +51,7 @@ const TIPS = {
   cau: 'Ôn 3 kiểu câu: Ai là gì? (giới thiệu), Ai làm gì? (hoạt động), Ai thế nào? (đặc điểm).',
   dau: 'Nhắc con: câu kể dùng dấu chấm, câu hỏi dùng dấu chấm hỏi, câu bộc lộ cảm xúc dùng dấu chấm than.',
   phay: 'Dấu phẩy ngăn cách các từ cùng loại đứng liền nhau, ví dụ: bút, thước, vở.',
+  hoa: 'Nhắc con viết hoa chữ đầu câu và tên riêng; đọc lại câu để tìm lỗi sai.',
   ct: 'Cho con viết lại những từ hay sai chính tả, mỗi từ 3 lần.',
   nv: 'Đọc chậm cho con nghe – viết khoảng 40 chữ trong 15–20 phút.',
   khac: 'Cho con làm lại các câu sai trong mục "Ôn lại câu sai".'
