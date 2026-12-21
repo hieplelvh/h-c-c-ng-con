@@ -10,4 +10,14 @@ Trò chơi ôn thi cuối học kì 1 môn Toán lớp 2 (sách Kết nối tri 
 - Thi thử 40 phút, 4 đề ôn tập của cô và 12 đề luyện cùng khung
 - 5 trò chơi: bắn bóng bay, lật thẻ ghép đôi, đua xe tính nhẩm, ếch nhảy tia số, vặn kim đồng hồ
 
-Chỉ cần mở trang bằng trình duyệt, không cần cài đặt. Điểm và sao được lưu trên máy của từng bạn.
+Chỉ cần mở trang bằng trình duyệt, không cần cài đặt.
+
+## Tài khoản phụ huynh và báo cáo
+
+- Phụ huynh đăng nhập bằng email (nhận mã 6 số, không cần mật khẩu), tạo hồ sơ riêng cho từng con. Kết quả lưu theo tài khoản, mở máy nào cũng thấy.
+- Game ghi lại con đúng, sai ở từng phần; trang môn học gợi ý "Luyện phần con còn yếu" và đánh dấu trạm cần luyện thêm.
+- Mỗi tối (hoặc mỗi Chủ nhật) phụ huynh nhận mail báo cáo: thời gian luyện, số câu đúng, tỉ lệ từng phần và gợi ý ôn.
+- Không đăng nhập vẫn chơi được như cũ, điểm lưu trên máy.
+
+Phần máy chủ nằm ở `server/` (Google Apps Script). Cách cài: [server/HUONG-DAN.md](server/HUONG-DAN.md).
+Các trang môn học dùng chung `common/hcc.js` (xem chú thích đầu tệp để gắn vào môn mới).
