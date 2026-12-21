@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học cùng Con – Ôn thi lớp 2</title>
+<meta name="claude:search" content="Trang chủ ôn thi cuối học kì 1 lớp 2: chọn môn Toán hoặc Tiếng Việt để vào trò chơi ôn tập. Thẻ môn học lớn màu vàng, xanh, đỏ, có lịch thi.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8e1,#121a3a);--band:light-dark(#ffcf33,#1d2a5c);--ink:light-dark(#1b2250,#f3f1e6);--card:light-dark(#fff,#1b2550);--line:light-dark(#e6dcc0,#33406f);--mut:light-dark(#5b6283,#b3b8d4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif}
+header{background:var(--band);padding:28px 16px 34px}
+.w{max-width:1000px;margin:auto}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 6px}
+main{padding:22px 16px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.sub,div.sub{display:flex;gap:16px;align-items:center;padding:20px;border-radius:24px;color:#fff;text-decoration:none;min-height:140px}
+.sub b{font-size:30px;line-height:1.1;display:block}.sub span{font-size:16px;opacity:.95}
+.sub svg{flex:none}
+.t{background:#2350d8}.v{background:#ff5a4e}.soon{opacity:.6}
+a.sub:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+h2{font-size:26px;margin:28px 0 10px}
+table{border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;width:100%}
+td,th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--band)}
+.note{color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Học cùng Con</h1><div>Ôn thi cuối học kì 1 lớp 2 · năm học 2026–2027 · sách Kết nối tri thức</div></div></header>
+<main class="w">
+<div class="grid" id="subs"></div>
+<h2>Lịch thi</h2>
+<table><tr><th>Ngày</th><th>Thời gian</th><th>Môn</th></tr>
+<tr><td>Thứ Ba 29/12/2026</td><td>Tiết 1, 2</td><td>Tiếng Việt (Đọc)</td></tr>
+<tr><td>Thứ Tư 30/12/2026</td><td>Tiết 1, 2</td><td>Tiếng Việt (Viết)</td></tr>
+<tr><td>Thứ Tư 30/12/2026</td><td>Tiết 5</td><td>Toán</td></tr></table>
+<p class="note">Điểm, sao và kỷ lục được lưu trên máy của từng bạn. Chơi trên cùng một máy để giữ thành tích nhé.</p>
+</main>
+<script>
+{
+const IC={
+toan:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="60" height="60" rx="16" fill="#fff"/><path d="M22 26h14M29 19v14M40 26h12M22 48h12M44 44l8 8M52 44l-8 8" stroke="#2350d8" stroke-width="5" stroke-linecap="round"/></svg>',
+tv:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="60" height="60" rx="16" fill="#fff"/><path d="M18 52l12-32 12 32M22 42h16" stroke="#ff5a4e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 30h10M46 40h10M46 50h10" stroke="#1b2250" stroke-width="4" stroke-linecap="round"/></svg>'};
+const SUBS=[
+{id:'toan',name:'Toán',href:'toan/',cls:'t',d:'8 trạm luyện, thi thử 40 phút, 13 đề ôn và 5 trò chơi'},
+{id:'tv',name:'Tiếng Việt',href:'tieng-viet/',cls:'v',d:'Đọc hiểu, luyện từ và câu, chính tả',soon:true}];
+document.getElementById('subs').innerHTML=SUBS.map(s=>s.soon?`<div class="sub ${s.cls} soon">${IC[s.id]}<div><b>${s.name}</b><span>Sắp có · ${s.d}</span></div></div>`:`<a class="sub ${s.cls}" href="${s.href}">${IC[s.id]}<div><b>${s.name}</b><span>${s.d}</span></div></a>`).join('');
+}
+</script>
+</body>
+</html>
