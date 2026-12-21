@@ -148,6 +148,24 @@ details.box2{background:var(--card);border:2px solid var(--line);border-radius:1
 .rd{flex-wrap:wrap;row-gap:4px}.rd>span:not(.stars){flex:1 1 calc(100% - 60px)}.rd small{margin-left:34px}.rd button.mini{margin-left:auto}
 
 .readl{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))!important}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt>div{display:flex;flex-direction:column;gap:8px}
+.mt button{display:flex;align-items:center;gap:8px;text-align:left;min-height:52px;padding:8px 10px;border-radius:14px;background:var(--soft);border:2px solid transparent;font-size:17px;font-weight:600;color:var(--ink)}
+.mt button.sel{border-color:var(--blue);background:var(--card)}.mt button.on{background:var(--card);border-color:var(--line)}
+.mt button.good{border-color:var(--good);background:light-dark(#dcf7e6,#1d4a39)}.mt button.bad{border-color:var(--coral);background:light-dark(#ffe3df,#4a2622)}
+.bdg{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:15px}.bdg.e{background:var(--line);color:var(--mut)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;padding:8px;border:2px dashed var(--line);border-radius:16px;margin-bottom:10px}
+.pool .chipb.sel{outline:3px solid var(--blue)}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.bk{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:110px;padding:10px;border-radius:16px;background:var(--soft);border:2px solid var(--line);color:var(--ink);text-align:left}
+.bk>b{font-size:16px}.bk>span{display:flex;flex-wrap:wrap;gap:6px}
+.bk i{font-style:normal;font-weight:600;font-size:16px;padding:6px 10px;border-radius:12px;background:var(--card);border:2px solid var(--line)}
+.bk i.good{border-color:var(--good)}.bk i.bad{border-color:var(--coral);text-decoration:line-through}
+.chipb.good{border-color:var(--good)!important}.chipb.bad{border-color:var(--coral)!important}
+.tp{gap:6px 4px;line-height:1.4}.tw{font-size:22px;font-weight:600;padding:4px 8px;border-radius:10px;background:transparent;border:2px solid transparent;color:var(--ink);min-height:44px}
+.tw.sel{background:light-dark(#fff1b8,#4a4020);border-color:var(--sun,#ffcf33)}.tw.ok{border-color:var(--good);background:light-dark(#dcf7e6,#1d4a39)}.tw.no{border-color:var(--coral);text-decoration:line-through}
+@media(max-width:520px){.mt button{font-size:15px;min-height:48px}.tw{font-size:19px}}
+.ds.tf>div{display:flex;flex-direction:column;align-items:stretch;gap:8px}.ds.tf .sg{justify-content:flex-end}.ds.tf .ctw{font-size:18px;line-height:1.5}
+.pool .chipb{background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:17px}.pool .chipb.sel{background:var(--blue);color:#fff;border-color:var(--blue);outline:none}
 </style>
 </head>
 <body>
@@ -381,7 +399,7 @@ T.doc=[];
 function sgkQ(b){const t=SGKT[b[0]];const r={ten:`Bài ${b[0]}. ${b[1]}`,tg:`${t.tg} · SGK trang ${b[2]}`,text:t.text};return b[3]().map(q=>({...q,t:q.t.replace(/^Bài \d+(\s*“[^”]*”)?:\s*/,''),read:r}))}
 function round(id,n=10){if(/^b\d+$/.test(id))return sgkQ(SGK.find(b=>b[0]==+id.slice(1)));if(/^s\d$/.test(id)){const c=CHUDIEM.find(x=>x[0]==id);const bs=shuf(SGK.filter(b=>b[0]>=c[3]&&b[0]<=c[4]));const L=[];for(const b of bs){if(L.length>=8)break;L.push(...sgkQ(b))}return L}
  if(id=='doc'){const ps=shuf(MY).slice(0,2);return ps.flatMap(p=>p.qs().slice(0,5).map(q=>({...q,read:p})))}
- const g=T[id];const L=[];const seen=new Set();let tries=0;let bag=[];while(L.length<n&&tries<300){tries++;if(!bag.length)bag=shuf(g.map((_,i)=>i));const q=g[bag.pop()]();const key=q.t+JSON.stringify(q.o||q.h||q.w);if(seen.has(key))continue;seen.add(key);L.push(q)}return shuf(L)}
+ const g=T[id];const L=[];const seen=new Set();let tries=0;let bag=[];while(L.length<n&&tries<300){tries++;if(!bag.length)bag=shuf(g.map((_,i)=>i));const q=g[bag.pop()]();const key=q.t+JSON.stringify(q.o||q.h||q.l||q.w||q.rows);if(seen.has(key))continue;seen.add(key);L.push(q)}return shuf(L)}
 const ST=[
 ['tu','Từ chỉ sự vật, hoạt động, đặc điểm','Nhận biết, phân loại từ; tìm từ trong câu'],
 ['cau','Ba kiểu câu','Câu giới thiệu, câu nêu hoạt động, câu nêu đặc điểm; Ai? Làm gì? Thế nào?'],
@@ -785,6 +803,71 @@ F('Dòng nào dưới đây gồm các từ chỉ đặc điểm?',['to khỏe, 
 CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Ở Bắc Cực có chim ưng trắng cú trắng thỏ trắng và gấu trắng.',[6,8],'Dấu phẩy ngăn cách các con vật được kể ra: chim ưng trắng, cú trắng, thỏ trắng và gấu trắng. Trước chữ “và” không cần dấu phẩy.')]});
 MY4.forEach((p,i)=>DE.push({n:`Luyện giống đề số 4 (${i+1})`,...p}));
 
+/* ===== DẠNG BÀI MỚI: nối cột, xếp nhóm, chạm chọn từ ===== */
+function MT(t,l,r,e,x){const o=shuf(r);return{k:'match',t,l,r:o,a:r.map(v=>o.indexOf(v)),e,...x}}
+function SO(t,g,items,e,x){const it=shuf(items);return{k:'sort',t,g,w:it.map(z=>z[0]),a:it.map(z=>z[1]),e,...x}}
+function TP2(t,toks,a,e,x){return{k:'tap',t,w:toks,a,e,...x}}
+/* câu đã gắn nhãn: sv = sự vật, hd = hoạt động, dd = đặc điểm, x = từ khác */
+const TAGS=[
+'Mẹ:sv nấu:hd cơm:sv cho:x cả_nhà:sv.',
+'Bé:sv tưới:hd cây:sv ở:x ngoài:x vườn:sv.',
+'Những:x bông_hoa:sv đỏ_thắm:dd nở_rộ:hd trong:x vườn:sv.',
+'Chú_mèo_mướp:sv nằm:hd sưởi_nắng:hd bên:x hiên_nhà:sv.',
+'Bầu_trời:sv mùa_thu:sv cao:dd và:x trong_xanh:dd.',
+'Các_bạn:sv đá:hd bóng:sv trên:x sân_trường:sv.',
+'Bố:sv đọc:hd báo:sv, còn:x mẹ:sv may:hd áo:sv.',
+'Chiếc:x cặp:sv của:x em:sv rất:x mới:dd.',
+'Gà_trống:sv gáy:hd trên:x mái_nhà:sv.',
+'Dòng_sông:sv rất:x hiền_hoà:dd.',
+'Lan:sv chăm_chỉ:dd làm:hd bài_tập:sv.',
+'Cô_giáo:sv giảng:hd bài:sv rất:x dễ_hiểu:dd.',
+'Chú_chó:sv vẫy:hd đuôi:sv chào:hd em:sv.',
+'Bạn_Hà:sv rất:x thông_minh:dd và:x vui_tính:dd.',
+'Em:sv quét:hd nhà:sv giúp:hd mẹ:sv.',
+'Mặt_trời:sv đỏ_rực:dd nhô:hd lên:x sau:x rặng_tre:sv.',
+'Bà:sv kể:hd chuyện_cổ_tích:sv cho:x em:sv nghe:hd.',
+'Cánh_diều:sv bay:hd lượn:hd trên:x bầu_trời:sv.',
+'Quyển_vở:sv của:x em:sv trắng_tinh:dd.',
+'Chú_chim:sv hót:hd trên:x cành_cây:sv.',
+'Bạn_Nam:sv cao:dd và:x khoẻ:dd nhất:x lớp:sv.',
+'Ông:sv đọc:hd thơ:sv, bà:sv ru:hd em_bé:sv ngủ:hd.',
+'Gấu_trắng:sv rất:x to_khoẻ:dd và:x tò_mò:dd.',
+'Voi_em:sv nhặt:hd cành_cây:sv gài:hd lên:x đầu:sv.'];
+const tagParse=s=>s.split(' ').map(t=>{const m=t.match(/^(.*):(\w+)([.,!?]?)$/);return{w:m[1].replace(/_/g,' ')+m[3],k:m[2]}});
+/* câu có một chữ viết sai: [câu đúng, từ đúng, từ viết sai] */
+const LOI=[['Bé ngắm ông trăng tròn.','ngắm','nghắm'],['Mẹ mua cho em một chiếc cặp mới.','cặp','kặp'],['Em ghi bài vào vở.','ghi','gi'],['Chú gà trống gáy vang.','gà','ghà'],['Ông trồng cây chuối sau nhà.','chuối','truối'],['Đàn kiến tha mồi về tổ.','kiến','ciến'],['Lá cờ đỏ sao vàng tung bay.','cờ','kờ'],['Em giúp mẹ nhặt rau.','rau','dau'],['Bạn Lan có giọng hát rất hay.','giọng','dọng'],['Sân trường em rất sạch sẽ.','sạch','xạch'],['Buổi sáng, em tập thể dục.','sáng','xáng'],['Mùa xuân, cây cối đâm chồi nảy lộc.','xuân','suân'],['Chú bộ đội nghỉ chân bên suối.','nghỉ','ngỉ'],['Em bé ngủ rất ngon.','ngon','nghon'],['Bé nặn đồ chơi bằng đất.','nặn','lặn'],['Trời nắng chang chang.','nắng','lắng'],['Bố đi làm về muộn.','muộn','muộng'],['Cô giáo dạy em tập viết.','giáo','dáo'],['Bà nội may cho em chiếc áo mới.','may','mai'],['Em xếp sách vở gọn gàng.','gọn','ghọn'],['Con trâu đang gặm cỏ.','trâu','châu'],['Chú ếch kêu ộp oạp bên bờ ao.','kêu','cêu']];
+/* chữ cần viết hoa đánh dấu ^ */
+const HOA=['^hôm nay, ^lan và ^mai cùng đi học.','^bố đưa em về quê nội ở ^thái ^bình.','^bạn ^minh học cùng lớp với em.','^nghỉ hè, em được đi tắm biển ở ^nha ^trang.','^chú mèo của bà tên là ^mướp.','^mỗi sáng, ông nội đưa ^hùng đi học.','^cô giáo dạy lớp em môn ^tiếng ^việt.','^chủ nhật, cả nhà em đi dạo quanh ^hồ ^gươm.','^bạn ^hà và bạn ^nam là đôi bạn thân.','^sông ^hồng chảy qua thủ đô ^hà ^nội.','^chị em ^nết và ^na sống bên nhau rất đầm ấm.','^gấu con và bạn khỉ chơi đá bóng cùng nhau.'];
+/* bài đọc SGK – nhân vật */
+const NV2=[['Niềm vui của Bi và Bống','hai anh em Bi và Bống'],['Em có xinh không?','voi em'],['Một giờ học','bạn Quang'],['Cầu thủ dự bị','gấu con'],['Tớ nhớ cậu','sóc và kiến'],['Gọi bạn','bê vàng và dê trắng'],['Nhím nâu kết bạn','nhím nâu và nhím trắng'],['Sự tích hoa tỉ muội','chị em Nết và Na'],['Trò chơi của bố','bé Hường và bố'],['Thương ông','bé Việt và ông'],['Chữ A và những người bạn','chữ A'],['Cây xấu hổ','cây xấu hổ và chim xanh']];
+/* Đúng hay sai – nội dung bài đọc SGK */
+const DS=[['Bài “Tôi là học sinh lớp 2”: bạn nhỏ là người đến lớp sớm nhất.',0],['Bài “Tôi là học sinh lớp 2”: các em lớp 1 rụt rè níu chặt tay bố mẹ.',1],['Bài “Niềm vui của Bi và Bống”: hai anh em tìm được bảy hũ vàng.',0],['Bài “Niềm vui của Bi và Bống”: hai anh em vẽ tặng nhau những thứ mình thích.',1],['Bài “Em có xinh không?”: voi em gắn sừng và râu giả thì xinh hơn.',0],['Bài “Một giờ học”: lúc đầu Quang lúng túng khi nói trước lớp.',1],['Bài “Cầu thủ dự bị”: gấu con chăm chỉ luyện tập nên đá bóng ngày càng giỏi.',1],['Bài “Cầu thủ dự bị”: gấu con giận các bạn và bỏ về nhà.',0],['Bài “Tớ nhớ cậu”: sóc viết thư cho kiến: “Tớ nhớ cậu.”',1],['Bài “Gọi bạn”: bê vàng đi tìm cỏ rồi lạc đường về.',1],['Bài “Nhím nâu kết bạn”: nhím nâu rất mạnh dạn ngay từ lần đầu gặp nhím trắng.',0],['Bài “Sự tích hoa tỉ muội”: Nết cõng em chạy lũ đến nơi an toàn.',1],['Bài “Trò chơi của bố”: bố dạy Hường đưa và nhận đồ bằng hai tay.',1],['Bài “Cánh cửa nhớ bà”: khi cháu lớn, bà cài được then trên.',0],['Bài “Thương ông”: Việt để ông vịn vai rồi đỡ ông lên thềm.',1],['Bài “Rồng rắn lên mây”: bạn làm khúc đuôi bị bắt thì đổi vai làm thầy thuốc.',1],['Bài “Làm việc thật là vui”: cành đào nở hoa cho sắc xuân thêm rực rỡ.',1],['Bài “Thả diều”: cánh diều được so sánh với trăng vàng, chiếc thuyền, hạt cau, lưỡi liềm.',1],['Bài “Tớ là lê-gô”: lê-gô chỉ có một màu.',0],['Bài “Mẹ”: mẹ quạt cho con ngủ trong đêm hè oi bức.',1]];
+const KK=['sv','hd','dd'],GN=['Từ chỉ sự vật','Từ chỉ hoạt động','Từ chỉ đặc điểm'];
+const G_={
+tapWord(){const k=pick(KK);const s=tagParse(pick(TAGS.filter(x=>x.includes(':'+k))));const a=s.map((z,i)=>z.k==k?i:-1).filter(i=>i>=0);return TP2(`Chạm vào tất cả các <b>${WN[k]}</b> trong câu:`,s.map(z=>z.w),a,`${cap(WN[k])}: ${a.map(i=>s[i].w.replace(/[.,!?]$/,'')).join(', ')}.`)},
+sortWord(){const it=KK.flatMap((k,g)=>shuf(WORDS[k]).slice(0,2).map(w=>[w,g]));return SO('Xếp mỗi từ vào đúng nhóm:',GN,it,'Sự vật: người, con vật, đồ vật, cây cối… Hoạt động: việc làm. Đặc điểm: hình dáng, màu sắc, tính nết…')},
+sortTag(){const s=tagParse(pick(TAGS));const it=s.filter(z=>z.k!='x').map(z=>[z.w.replace(/[.,!?]$/,''),KK.indexOf(z.k)]);return SO(`Xếp các từ trong câu <i>“${s.map(z=>z.w).join(' ')}”</i> vào đúng nhóm:`,GN,it,'')},
+sortCau(){const it=shuf(['gt','hd','dd']).flatMap(k=>shuf(CB[k]).slice(0,R(1,2)).map(c=>[sen(c),['gt','hd','dd'].indexOf(k)]));return SO('Xếp mỗi câu vào đúng kiểu câu:',KIEU,it,'Câu giới thiệu: Ai là gì? · Câu nêu hoạt động: Ai làm gì? · Câu nêu đặc điểm: Ai thế nào?')},
+matchCau(){const ks=['gt','hd','dd'];const cs=ks.map(k=>pick(CB[k]));return MT('Nối mỗi câu với kiểu câu của nó:',cs.map(sen),ks.map(k=>KN[k]),'Câu giới thiệu trả lời Là gì? · Câu nêu hoạt động trả lời Làm gì? · Câu nêu đặc điểm trả lời Thế nào?')},
+matchTrai(){const ps=[];for(const t of shuf(TRAI)){if(ps.length>=4)break;if(!ps.some(p=>p.includes(t[0])||p.includes(t[1])))ps.push(t)}return MT('Nối mỗi từ với từ <b>trái nghĩa</b> của nó:',ps.map(p=>p[0]),ps.map(p=>p[1]),ps.map(p=>`${p[0]} – ${p[1]}`).join(' · '))},
+matchNghia(){const ps=shuf(NGHIA).slice(0,4);return MT('Nối mỗi từ với từ <b>cùng nghĩa</b> với nó:',ps.map(p=>p[0]),ps.map(p=>p[1]),ps.map(p=>`${p[0]} – ${p[1]}`).join(' · '))},
+matchDau(){const o=['.','?','!'];const cs=o.map(d=>pick(DC1.filter(x=>x[1]==d)));return MT('Nối mỗi câu với dấu câu thích hợp ở cuối câu:',cs.map(c=>c[0].replace('{0}',' …')),['dấu chấm (.)','dấu chấm hỏi (?)','dấu chấm than (!)'],'Câu kể: dấu chấm · Câu hỏi: dấu chấm hỏi · Câu bộc lộ cảm xúc: dấu chấm than')},
+matchNV(){const ps=shuf(NV2).slice(0,4);return MT('Nối mỗi bài đọc với nhân vật trong bài:',ps.map(p=>p[0]),ps.map(p=>p[1]),ps.map(p=>`${p[0]}: ${p[1]}`).join(' · '))},
+sortVon(){const gs=shuf([['Đồ dùng học tập','ddht'],['Đồ chơi','dc'],['Đồ dùng trong nhà','gdinh']]).slice(0,R(2,3));const it=gs.flatMap((g,i)=>shuf(VT[g[1]]).slice(0,gs.length==2?3:2).map(w=>[w,i]));return SO('Xếp mỗi từ vào đúng nhóm:',gs.map(g=>g[0]),it,'')},
+sortTC(){const it=[...shuf(VT.bb).slice(0,3).map(w=>[w,0]),...shuf(VT.xau).slice(0,2).map(w=>[w,1])];return SO('Xếp các từ vào nhóm thích hợp:',['Việc làm thể hiện tình bạn đẹp','Việc làm không nên làm với bạn'],it,'Bạn bè cần đoàn kết, giúp đỡ, chia sẻ; không trêu chọc, cãi nhau, bắt nạt.')},
+sortCT(){const g=pick(Object.keys(CT).filter(g=>g.split(' / ').length==2));const o=g.split(' / ');const L=[...shuf(CT[g].filter(x=>x[1]==o[0])).slice(0,3),...shuf(CT[g].filter(x=>x[1]==o[1])).slice(0,3)];return SO(`Mỗi từ viết với <b>${o[0]}</b> hay <b>${o[1]}</b>? Xếp vào đúng nhóm:`,o.map(x=>'Viết với '+x),L.map(x=>[x[0].replace('_','…'),o.indexOf(x[1])]),`${L.map(x=>x[0].replace('_',x[1])).join(', ')}. ${ctRule(g)}`)},
+tapLoi(){const x=pick(LOI);const w=x[0].replace(x[1],x[2]).split(' ');const i=w.findIndex(z=>z.replace(/[.,!?]$/,'')==x[2]);return TP2('Chạm vào <b>chữ viết sai chính tả</b> trong câu:',w,[i],`Viết đúng: “${x[1]}”. Câu đúng: ${x[0]}`)},
+tapHoa(){const s=pick(HOA);const w=s.split(' ');const a=w.map((z,i)=>z[0]=='^'?i:-1).filter(i=>i>=0);const ok=w.map(z=>z[0]=='^'?cap(z.slice(1)):z).join(' ');return TP2('Chạm vào những chữ <b>cần viết hoa</b>:',w.map(z=>z.replace('^','')),a,`Viết hoa chữ đầu câu và tên riêng của người, nơi chốn, môn học. Câu đúng: ${ok}`)},
+dungSai(){const L=shuf(DS).slice(0,4);return GP('Mỗi ý sau <b>đúng</b> hay <b>sai</b>?','',L.map(()=>['Đúng','Sai']),L.map(x=>x[1]?0:1),'Con đọc lại bài trong sách để kiểm tra nhé.',{rows:L.map(x=>x[0]+' _'),tf:1})}};
+T.tu.push(G_.tapWord,G_.tapWord,G_.sortWord,G_.sortTag);
+T.cau.push(G_.sortCau,G_.matchCau);
+T.von.push(G_.matchTrai,G_.matchNghia,G_.sortVon,G_.sortTC);
+T.dau.push(G_.matchDau);
+T.ct.push(G_.sortCT,G_.tapLoi,G_.tapLoi);
+T.hoa=[G_.tapHoa,G_.tapHoa,G_.tapLoi,G_.tapLoi,()=>{const x=pick(LOI);const ok=x[0];const bad=x[0].replace(x[1],x[2]);const y=pick(HOA);const yb=y.replace(/\^/g,'');const yo=y.split(' ').map(z=>z[0]=='^'?cap(z.slice(1)):z).join(' ');return Math.random()<.5?Q('Câu nào viết <b>đúng chính tả</b>?',ok,[bad,ok.replace(/^./,c=>c.toLowerCase())],`Câu đúng: ${ok}`):Q('Câu nào viết hoa <b>đúng</b>?',yo,[yb,cap(yb)],`Câu đúng: ${yo}`)}];
+T.mix=Object.values(G_);
+ST.push(['hoa','Viết hoa và sửa lỗi sai','Viết hoa tên riêng, tìm chữ viết sai chính tả'],['mix','Thử thách nhiều dạng','Nối cột, xếp nhóm, chạm chọn từ, đúng hay sai']);
+
 /* ===== TRẠNG THÁI ===== */
 const H=window.HCC;
 const KEY=H?H.key('tv2-hk1'):'tv2-hk1';
@@ -799,7 +882,7 @@ const hd=window.claude?.hot?.data;if(hd&&hd.S&&!localStorage.getItem?.(KEY))Obje
 const star=(on,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8Z" fill="${on?'#ffb800':'none'}" stroke="${on?'#e09a00':'#b9b3a0'}" stroke-width="1.6"/></svg>`;
 const stars=(n,s=20)=>`<span class="stars" aria-label="${n} sao">${[0,1,2].map(i=>star(i<n,s)).join('')}</span>`;
 const IC=(t,c,sz=22)=>`<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="${c}"/><text x="24" y="${24+sz*.36}" font-size="${sz}" font-weight="800" text-anchor="middle" fill="#fff">${t}</text></svg>`;
-const ICON={tu:IC('Từ','#ff5a4e',18),cau:IC('Câu','#2350d8',16),von:IC('Aa','#18a058'),dau:IC('.?!','#a24bd8',20),phay:IC(',','#ff8a00',34),ct:IC('ch','#e0457b'),dien:IC('…','#0f8fa8',28),doc:IC('Đọc','#5b6283',16),s1:IC('1–8','#ff5a4e',15),s2:IC('9–16','#2350d8',14),s3:IC('17–24','#18a058',12),s4:IC('25–30','#a24bd8',12)};
+const ICON={hoa:IC('Hà','#e0457b',18),mix:IC('★','#0f8fa8',24),tu:IC('Từ','#ff5a4e',18),cau:IC('Câu','#2350d8',16),von:IC('Aa','#18a058'),dau:IC('.?!','#a24bd8',20),phay:IC(',','#ff8a00',34),ct:IC('ch','#e0457b'),dien:IC('…','#0f8fa8',28),doc:IC('Đọc','#5b6283',16),s1:IC('1–8','#ff5a4e',15),s2:IC('9–16','#2350d8',14),s3:IC('17–24','#18a058',12),s4:IC('25–30','#a24bd8',12)};
 const GAMES=[['bong','Bắn bóng bay từ loại','Bắn bóng có từ đúng loại cô yêu cầu, 60 giây'],['the','Lật thẻ trái nghĩa','Lật hai thẻ có nghĩa trái ngược nhau'],['dua','Đua xe chính tả','Chọn chữ đúng để xe chạy về đích trước'],['xep','Xếp câu thần tốc','Xếp các từ thành câu, 6 câu, tính giờ'],['dauc','Thợ săn dấu câu','Chọn . ? ! thật nhanh trong 60 giây']];
 const GICON={bong:IC('🎈','#bfe6ff',26),the:IC('⇄','#2350d8',26),dua:IC('🚗','#ffcf33',24),xep:IC('⇢','#18a058',26),dauc:IC('?!','#ff5a4e',22)};
 /* ===== ÂM THANH ===== */
@@ -836,7 +919,7 @@ function home(){$('play').hidden=true;$('home').hidden=false;stopTimer();stopGam
  window.scrollTo(0,0)}
 function countWords(s){return s.replace(/[–\n]/g,' ').split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)).length}
 /* ===== CHƠI CÂU HỎI ===== */
-const u0=q=>q.k=='pick'?q.o.map(()=>false):q.k=='gap'?q.ch.map(()=>null):q.k=='comma'?q.w.slice(1).map(()=>false):q.k=='ord'?[]:q.k=='open'?{txt:'',self:null,show:false}:null;
+const u0=q=>q.k=='match'?{m:q.l.map(()=>null),s:0}:q.k=='sort'?{g:q.w.map(()=>null),s:0}:q.k=='tap'?q.w.map(()=>false):q.k=='pick'?q.o.map(()=>false):q.k=='gap'?q.ch.map(()=>null):q.k=='comma'?q.w.slice(1).map(()=>false):q.k=='ord'?[]:q.k=='open'?{txt:'',self:null,show:false}:null;
 function start(mode,title,qs,extra){G={t0:Date.now(),mode,title,qs,i:0,u:qs.map(u0),done:qs.map(()=>false),...extra};
  $('home').hidden=true;$('play').hidden=false;stopTimer();stopGame();
  if(mode=='exam'){G.end=Date.now()+35*60e3;tm=setInterval(()=>{const r=G.end-Date.now();const el=$('tmr');if(el)el.textContent=fmt(r);if(r<=0){stopTimer();finish()}},1000)}
@@ -862,25 +945,31 @@ function body(q,u,dn){const lock=dn?' disabled':'';
  case 'mc':return `<div class="opts${q.txt||q.o.some(o=>plain(o).length>22)?' txt':''}">${q.o.map((o,i)=>`<button class="opt${u===i?' sel':''}${dn&&i==q.a?' ok':''}${dn&&u===i&&i!=q.a?' no':''}" data-o="${i}"${lock}><span class="l">${L3[i]}</span><span>${o}</span></button>`).join('')}</div>`;
  case 'pick':return `<div class="chips">${q.o.map((o,i)=>`<button class="${u[i]?'sel':''}${dn&&q.a.includes(i)?' ok':''}${dn&&u[i]&&!q.a.includes(i)?' no':''}" data-pk="${i}"${lock}>${o}</button>`).join('')}</div><div class="lab">Chạm để chọn, chạm lại để bỏ chọn</div>`;
  case 'gap':{const sl=i=>{const v=u[i];const ok=dn&&okSlot(q.a[i],v);return `<span class="slot${v!=null?' on':''}${dn?(ok?' good':' bad'):''}">${v!=null?esc(q.ch[i][v]):'<small>'+(i+1)+'</small>'}</span>`};
-  if(q.rows)return `<div class="ds">${q.rows.map((r,i)=>`<div><span class="ctw">${esc(r).replace('_',sl(i))}</span><span class="sg">${q.ch[i].map((o,j)=>`<button class="${u[i]===j?'sel':''}" data-gp="${i}" data-v="${j}"${lock}>${esc(o)}</button>`).join('')}</span></div>`).join('')}</div>`;
+  if(q.rows)return `<div class="ds${q.tf?' tf':''}">${q.rows.map((r,i)=>`<div><span class="ctw">${esc(r).replace('_',sl(i))}</span><span class="sg">${q.ch[i].map((o,j)=>`<button class="${u[i]===j?'sel':''}" data-gp="${i}" data-v="${j}"${lock}>${esc(o)}</button>`).join('')}</span></div>`).join('')}</div>`;
   let h=`<div class="gtext">${q.h.replace(/\{(\d)\}/g,(_,i)=>sl(+i))}</div>`;
   if(q.bank)h+=`<div class="lab">Từ trong khung: ${q.bank.map(esc).join(' · ')}</div>`;
   return h+`<div class="ds">${q.ch.map((c,i)=>`<div><span>Ô số ${i+1}</span><span class="sg${c.length>3||c.some(x=>x.length>2)?' wide':''}">${c.map((o,j)=>`<button class="${u[i]===j?'sel':''}" data-gp="${i}" data-v="${j}"${lock}>${esc(o)}</button>`).join('')}</span></div>`).join('')}</div>`}
  case 'comma':return `<div class="cm">${q.w.map((w,i)=>`<span class="cw">${esc(w)}</span>${i<q.w.length-1?`<button class="cg${u[i]?' on':''}${dn?(q.a.includes(i)?(u[i]?' good':' miss'):(u[i]?' bad':'')):''}" data-cg="${i}" aria-label="đặt dấu phẩy sau ${esc(w)}"${lock}>${u[i]||dn&&q.a.includes(i)?',':''}</button>`:''}`).join('')}<span class="cw">${q.end}</span></div><div class="lab">Chạm vào khoảng trống giữa hai từ để đặt hoặc bỏ dấu phẩy</div>`;
  case 'ord':{const built=u.map(i=>q.w[i]);return `<div class="built">${built.length?built.map((w,k)=>`<button class="chipb" data-un="${k}"${lock}>${esc(k==0?cap(w):w)}</button>`).join(' ')+(built.length==q.w.length?'<span class="cw">.</span>':''):'<span class="note">Chạm các từ bên dưới theo đúng thứ tự</span>'}</div><div class="chips">${q.w.map((w,i)=>`<button data-ow="${i}"${u.includes(i)||dn?' disabled':''}>${esc(w)}</button>`).join('')}</div>`}
+ case 'match':{const C=['#2350d8','#ff5a4e','#18a058','#a24bd8','#ff8a00'];const bd=i=>`<b class="bdg" style="background:${C[i%5]}">${i+1}</b>`;return `<div class="mt"><div>${q.l.map((l,i)=>`<button class="ml${!dn&&u.s===i?' sel':''}${dn?(u.m[i]===q.a[i]?' good':' bad'):''}" data-ml="${i}"${lock}>${bd(i)}<span>${l}</span></button>`).join('')}</div><div>${q.r.map((r,j)=>{const li=u.m.indexOf(j);return `<button class="mr${li>=0?' on':''}" data-mr="${j}"${lock}>${li>=0?bd(li):'<b class="bdg e">?</b>'}<span>${r}</span></button>`}).join('')}</div></div><div class="lab">Chạm một ô bên trái, rồi chạm ô bên phải để nối. Chạm lại ô bên phải để gỡ.</div>`}
+ case 'sort':{const chip=i=>`<button class="chipb${u.s===i?' sel':''}${dn?(u.g[i]===q.a[i]?' good':' bad'):''}" data-sw="${i}"${lock}>${esc(q.w[i])}</button>`;const pool=q.w.map((_,i)=>i).filter(i=>u.g[i]==null);return `<div class="pool">${pool.length?pool.map(chip).join(''):'<span class="note">Đã xếp hết. Bấm Kiểm tra nhé!</span>'}</div><div class="bks">${q.g.map((g,gi)=>`<button class="bk" data-sb="${gi}"${lock}><b>${esc(g)}</b><span>${q.w.map((_,i)=>i).filter(i=>u.g[i]===gi).map(i=>`<i class="${dn?(q.a[i]===gi?'good':'bad'):''}" data-sx="${i}">${esc(q.w[i])}</i>`).join('')}</span></button>`).join('')}</div><div class="lab">Chạm một từ, rồi chạm vào nhóm để xếp. Chạm từ trong nhóm để lấy ra.</div>`}
+ case 'tap':return `<div class="cm tp">${q.w.map((w,i)=>`<button class="tw${u[i]?' sel':''}${dn&&q.a.includes(i)?' ok':''}${dn&&u[i]&&!q.a.includes(i)?' no':''}" data-tw="${i}"${lock}>${esc(w)}</button>`).join(' ')}</div><div class="lab">Chạm vào từ để chọn, chạm lại để bỏ chọn</div>`;
  case 'open':return `<textarea class="ta" id="ta" rows="3" placeholder="Con viết câu trả lời vào đây (hoặc viết ra giấy)"${dn?' disabled':''}>${esc(u.txt)}</textarea>${q.hint?`<div class="lab">Gợi ý: ${esc(q.hint)}</div>`:''}`}}
-function ready(q,u){if(q.k=='pick')return u.some(Boolean);if(q.k=='gap')return u.every(x=>x!=null);if(q.k=='ord')return u.length==q.w.length;if(q.k=='comma')return true;if(q.k=='open')return true;return u!=null}
+function ready(q,u){if(q.k=='match')return u.m.every(x=>x!=null);if(q.k=='sort')return u.g.every(x=>x!=null);if(q.k=='tap')return u.some(Boolean);if(q.k=='pick')return u.some(Boolean);if(q.k=='gap')return u.every(x=>x!=null);if(q.k=='ord')return u.length==q.w.length;if(q.k=='comma')return true;if(q.k=='open')return true;return u!=null}
 const norm=s=>s.toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
 function grade(q,u){switch(q.k){
  case 'mc':return u===q.a?1:0;
+ case 'match':return u.m.filter((v,i)=>v===q.a[i]).length/q.a.length;
+ case 'sort':return u.g.filter((v,i)=>v===q.a[i]).length/q.a.length;
+ case 'tap':{let c=0,w=0;u.forEach((s,i)=>{if(s){q.a.includes(i)?c++:w++}});return c==q.a.length&&!w?1:Math.max(0,(c-w)/q.a.length)}
  case 'pick':{let c=0,w=0;u.forEach((s,i)=>{if(s){q.a.includes(i)?c++:w++}});return c==q.a.length&&!w?1:Math.max(0,(c-w)/q.a.length)}
  case 'gap':return u.filter((v,i)=>okSlot(q.a[i],v)).length/q.a.length;
  case 'comma':return u.every((v,i)=>v==q.a.includes(i))?1:0;
  case 'ord':return u.length==q.w.length&&q.a.map(norm).includes(norm(u.map(i=>q.w[i]).join(' ')))?1:0;
  case 'open':{if(u.self!=null)return u.self;const t=u.txt.trim();if(!t)return 0;return /^[A-ZÀ-Ỹ]/u.test(t)&&/[.!?]$/.test(t)&&t.split(/\s+/).length>=4?1:.5}}}
-function ansText(q){switch(q.k){case 'mc':return (q.abc?L3[q.a]+'. ':'')+q.o[q.a];case 'pick':return q.a.map(i=>q.o[i]).join(', ');case 'gap':return q.rows?q.rows.map((r,i)=>esc(r.replace('_',q.ch[i][Array.isArray(q.a[i])?q.a[i][0]:q.a[i]]))).join(', '):q.a.map((a,i)=>`(${i+1}) ${esc(q.ch[i][Array.isArray(a)?a[0]:a])}`).join('  ');case 'comma':return esc(fixComma(q.w,q.a,q.end));case 'ord':return esc(cap(q.a[0]))+'.';case 'open':return esc(q.sample)}}
-function userText(q,u){switch(q.k){case 'mc':return u==null?'(chưa làm)':(q.abc?L3[u]+'. ':'')+q.o[u];case 'pick':return u.some(Boolean)?q.o.filter((_,i)=>u[i]).join(', '):'(chưa làm)';case 'gap':return u.map((v,i)=>v==null?'…':esc(q.ch[i][v])).join(' · ');case 'comma':return esc(fixComma(q.w,u.map((v,i)=>v?i:-1).filter(i=>i>=0),q.end));case 'ord':return u.length?esc(u.map(i=>q.w[i]).join(' ')):'(chưa làm)';case 'open':return u.txt?esc(u.txt):'(chưa viết)'}}
-const qkey=q=>q.t+'|'+JSON.stringify(q.a)+'|'+(q.h||q.w||'');
+function ansText(q){switch(q.k){case 'match':return q.l.map((l,i)=>`${l} – ${q.r[q.a[i]]}`).join('; ');case 'sort':return q.g.map((g,gi)=>`${esc(g)}: ${q.w.filter((_,i)=>q.a[i]===gi).map(esc).join(', ')}`).join('<br>');case 'tap':return q.a.map(i=>esc(q.w[i].replace(/[.,!?]$/,''))).join(', ');case 'mc':return (q.abc?L3[q.a]+'. ':'')+q.o[q.a];case 'pick':return q.a.map(i=>q.o[i]).join(', ');case 'gap':return q.rows?q.rows.map((r,i)=>esc(r.replace('_',q.ch[i][Array.isArray(q.a[i])?q.a[i][0]:q.a[i]]))).join(', '):q.a.map((a,i)=>`(${i+1}) ${esc(q.ch[i][Array.isArray(a)?a[0]:a])}`).join('  ');case 'comma':return esc(fixComma(q.w,q.a,q.end));case 'ord':return esc(cap(q.a[0]))+'.';case 'open':return esc(q.sample)}}
+function userText(q,u){switch(q.k){case 'match':return q.l.map((l,i)=>`${l} – ${u.m[i]==null?'…':q.r[u.m[i]]}`).join('; ');case 'sort':return q.g.map((g,gi)=>`${esc(g)}: ${q.w.filter((_,i)=>u.g[i]===gi).map(esc).join(', ')||'…'}`).join('<br>');case 'tap':return u.some(Boolean)?q.w.filter((_,i)=>u[i]).map(esc).join(', '):'(chưa làm)';case 'mc':return u==null?'(chưa làm)':(q.abc?L3[u]+'. ':'')+q.o[u];case 'pick':return u.some(Boolean)?q.o.filter((_,i)=>u[i]).join(', '):'(chưa làm)';case 'gap':return u.map((v,i)=>v==null?'…':esc(q.ch[i][v])).join(' · ');case 'comma':return esc(fixComma(q.w,u.map((v,i)=>v?i:-1).filter(i=>i>=0),q.end));case 'ord':return u.length?esc(u.map(i=>q.w[i]).join(' ')):'(chưa làm)';case 'open':return u.txt?esc(u.txt):'(chưa viết)'}}
+const qkey=q=>q.t+'|'+JSON.stringify(q.a)+'|'+(q.h||q.l||q.w||'');
 function addWrong(q){const kk=qkey(q);if(!S.wrong.some(w=>qkey(w)==kk)){const c={...q};if(c.read)c.read={ten:c.read.ten,tg:c.read.tg,text:c.read.text};S.wrong.push(c);if(S.wrong.length>60)S.wrong.shift()}}
 function check(){const q=G.qs[G.i];const g=grade(q,G.u[G.i]);G.done[G.i]=true;tone(g==1);
  if(g<1&&q.k!='open')addWrong(q);else if(G.mode=='wrong'&&g==1)S.wrong=S.wrong.filter(w=>qkey(w)!=qkey(q));save();render()}
@@ -973,6 +1062,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  if(b.dataset.cg!=null){u[+b.dataset.cg]=!u[+b.dataset.cg];render();return}
  if(b.dataset.ow!=null){u.push(+b.dataset.ow);render();return}
  if(b.dataset.un!=null){u.splice(+b.dataset.un,1);render();return}
+ if(b.dataset.ml!=null){u.s=+b.dataset.ml;render();return}
+ if(b.dataset.mr!=null){const j=+b.dataset.mr;const li=u.m.indexOf(j);if(u.s==null||li===u.s){if(li>=0){u.m[li]=null;u.s=li}}else{if(li>=0)u.m[li]=null;u.m[u.s]=j;const nx=u.m.findIndex(v=>v==null);u.s=nx>=0?nx:null}render();return}
+ if(b.dataset.tw!=null){u[+b.dataset.tw]=!u[+b.dataset.tw];render();return}
+ if(b.dataset.sw!=null){const i=+b.dataset.sw;u.s=u.s===i?null:i;render();return}
+ if(b.dataset.sb!=null){const ix=e.target.closest('[data-sx]');if(ix){u.g[+ix.dataset.sx]=null;render();return}if(u.s!=null){u.g[u.s]=+b.dataset.sb;const nx=u.g.findIndex(v=>v==null);u.s=nx>=0?nx:null}render();return}
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='ta'&&G){G.u[G.i].txt=t.value}else if(t.dataset&&t.dataset.vk!=null&&GM&&GM.input)GM.input(t)});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.rd){S.read[t.dataset.rd]=t.checked;save();$('readN').textContent=`${Object.values(S.read).filter(Boolean).length}/30 bài đã đọc to`}});
