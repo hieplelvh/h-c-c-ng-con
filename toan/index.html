@@ -185,6 +185,7 @@ r2:svgw(220,140,`<rect x="10" y="10" width="200" height="120"/>${ln([110,10],[11
 r3:svgw(220,140,`<rect x="10" y="10" width="200" height="120"/>${ln([10,10],[210,130])}${ln([210,10],[10,130])}`),
 r4:svgw(220,140,`<rect x="10" y="10" width="200" height="120"/>${ln([77,10],[77,130])}${ln([143,10],[143,130])}`),
 t5:svgw(220,150,`<path d="M110 10L12 140H208Z"/>${ln([61,75],[159,75])}`),
+de5:svgw(240,130,`<path d="M80 12L10 118H230Z"/>${ln([80,12],[115,118])}`),
 tp2:svgw(230,130,`<path d="M55 10H175L220 120H10Z"/>${ln([115,10],[115,120])}`),
 r5:svgw(220,140,`<rect x="10" y="10" width="200" height="120"/>${ln([110,10],[10,130])}${ln([110,10],[210,130])}`)
 };
@@ -375,6 +376,21 @@ S(num('Số nào điền vào ô trống? <b><span class="box">?</span> + 46 = 5
 S(num(`Số nào điền vào ô trống? <b><span class="box">?</span> ${M} 28 = 22</b>`,50,'Số bị trừ = hiệu + số trừ: 22 + 28 = 50.'),.5,'B'),
 S(wordQ(mkWord({t:'Vườn nhà Linh có 28 cây nhãn. Vườn nhà Hải có nhiều hơn vườn nhà Linh 36 cây nhãn. Hỏi vườn nhà Hải có bao nhiêu cây nhãn?',op:'+',u:'cây',d:'cây nhãn',lg:'Vườn nhà Hải có số cây nhãn là:',tip:'“Nhiều hơn” → làm phép cộng.'},28,36)),1.5,'B'),
 S(num('Tính tổng của số lớn nhất có hai chữ số với số nhỏ nhất có một chữ số.',99,'Số lớn nhất có hai chữ số là 99. Số nhỏ nhất có một chữ số là 0.\nTổng là: 99 + 0 = 99.\nĐáp số: 99.'),.5,'B')],
+5:()=>[S(mcFix('Số liền sau của số tròn chục nhỏ nhất có 2 chữ số là:',['9','10','11','12'],2,'Số tròn chục nhỏ nhất có 2 chữ số là 10. Số liền sau của 10 là 11.'),.5),
+S(mcFix('Số 65 đọc là:',['Sáu năm','Sáu mươi năm','Sáu mươi lăm','Sáu lăm'],2,'65 có 6 chục và 5 đơn vị. Số 5 đứng sau “mươi” đọc là “lăm”: Sáu mươi lăm.',null,{txt:1}),.5),
+S(mcFix('70 là tổng của phép tính nào dưới đây?',['11 + 69','33 + 37','25 + 55',`86 ${M} 16`],1,'11 + 69 = 80; 33 + 37 = 70; 25 + 55 = 80. 86 – 16 cũng bằng 70 nhưng đó là phép trừ, kết quả gọi là hiệu chứ không phải tổng. Vậy chọn 33 + 37.'),.5),
+S(mcFix('79 là số liền trước của số ……',['78','77','81','80'],3,'Số liền sau của 79 là 80, nên 79 là số liền trước của 80.'),.5),
+S(mcFix('Dãy số được viết theo thứ tự tăng dần là:',['91; 57; 58; 73; 24','57; 58; 91; 73; 24','57; 58; 24; 73; 91','24; 57; 58; 73; 91'],3,'Tăng dần là từ bé đến lớn: 24; 57; 58; 73; 91.',null,{txt:1}),.5),
+S(cmpQ('23 + 37',60,`71 ${M} 8`,63),.5),
+S(mcFix('Đồng hồ sau chỉ mấy giờ?',['7 giờ 3 phút','3 giờ 7 phút','19 giờ 15 phút','7 giờ 30 phút'],2,'Kim ngắn chỉ qua số 7 một chút, kim dài chỉ số 3 (15 phút): 7 giờ 15 phút, buổi tối còn gọi là 19 giờ 15 phút. Kim dài chỉ số 3 là 15 phút chứ không phải 3 phút nhé!',clock(7,15,140)),.5),
+S(mcFix('Anh có 25 cái bánh. Em có 17 cái bánh. Hỏi anh có nhiều hơn em bao nhiêu cái bánh?',['32 cái bánh','18 cái bánh','8 cái bánh','42 cái bánh'],2,'Tìm phần nhiều hơn → trừ: 25 – 17 = 8 (cái bánh).',null,{txt:1}),.5),
+S(mcFix('Hình vẽ dưới đây có bao nhiêu đoạn thẳng?',['6 đoạn thẳng','5 đoạn thẳng','4 đoạn thẳng','3 đoạn thẳng'],0,'Gọi đỉnh trên là A, đáy có 3 điểm B, D, C. Đoạn thẳng từ A: AB, AD, AC (3 đoạn). Trên đáy: BD, DC, BC (3 đoạn). Tất cả: 6 đoạn thẳng.',FIG.de5,{txt:1}),.5),
+S(mcFix('Bao thứ nhất đựng được 33 kg gạo. Bao thứ nhất đựng được ít hơn bao thứ hai 9 kg gạo. Hỏi bao thứ hai đựng được bao nhiêu ki-lô-gam gạo?',['24','24 kg gạo','42 kg gạo','32kg gạo'],2,'Bao thứ nhất ít hơn, nghĩa là bao thứ hai nhiều hơn 9 kg → cộng: 33 + 9 = 42 (kg gạo). Câu bẫy: đừng làm phép trừ nhé! Đáp án phải có đơn vị.',null,{txt:1}),.5),
+S(colQ(71,16,'-'),.5,'B'),S(colQ(86,9,'-'),.5,'B'),S(colQ(4,38,'+'),.5,'B'),S(colQ(46,24,'+'),.5,'B'),
+S(num('Số nào điền vào ô trống? <b>45 &lt; 15 + <span class="box">?</span> &lt; 47</b>',31,'Số nằm giữa 45 và 47 là 46. Vậy 15 + ? = 46, nên ? = 46 – 15 = 31.'),.5,'B'),
+S(num(`Tính: <b>49 l + 16 l ${M} 7 l = ?</b>`,58,'49 + 16 = 65; 65 – 7 = 58. Kết quả: 58 l.',null,'l'),.5,'B'),
+S(wordQ(mkWord({t:'Mai hái được 26 bông hoa. Mi hái được nhiều hơn Mai 15 bông hoa. Hỏi Mi hái được bao nhiêu bông hoa?',op:'+',u:'bông hoa',d:'bông hoa',lg:'Mi hái được số bông hoa là:',tip:'“Nhiều hơn” → làm phép cộng.'},26,15)),1.5,'B'),
+S(num('Tính hiệu của số tròn chục lớn nhất có hai chữ số và số nhỏ nhất có hai chữ số giống nhau.',79,'Số tròn chục lớn nhất có hai chữ số là 90. Số nhỏ nhất có hai chữ số giống nhau là 11.\nHiệu là: 90 – 11 = 79.\nĐáp số: 79.'),.5,'B')],
 3:()=>[S(mcFix('Số tròn chục liền trước của 64 là:',['63','60','70','65'],1,'64 nằm giữa 60 và 70. Số tròn chục liền trước là 60.'),.5),
 S(mcFix('Hiệu của 53 và 17 là:',['36','46','70','60'],0,'53 – 17 = 36.'),.5),
 S(mcFix('Số liền trước của số lẻ nhỏ nhất có hai chữ số là:',['9','10','11','12'],1,'Số lẻ nhỏ nhất có hai chữ số là 11. Liền trước 11 là 10.'),.5),
@@ -635,7 +651,7 @@ function home(){
  $('tot').innerHTML=`${star(1,20)} ${tot} / 24 sao`;
  $('games').innerHTML=GAMES.map(([id,n,d])=>`<button class="st" data-gs="${id}"><span class="ic">${GICON[id]}</span><b>${n}</b><span>${d}</span><span>${S.games[id]!=null?'Kỷ lục: '+S.games[id]+({bong:' quả',the:' lượt',dua:' lần thắng',ech:'/8',dongho:'/6'})[id]:'Chưa chơi'}</span></button>`).join('');
  $('des2').innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12].map(k=>`<button class="de" data-de="L${k}">Đề luyện ${k}${S.de['L'+k]!=null?`<em>${String(S.de['L'+k]).replace('.',',')} điểm</em>`:''}</button>`).join('');
- $('des').innerHTML=[1,2,3,4].map(k=>`<button class="de" data-de="${k}">Đề ôn số ${k}${S.de[k]!=null?`<em>${S.de[k]} điểm</em>`:''}</button>`).join('');
+ $('des').innerHTML=[1,2,3,4,5].map(k=>`<button class="de" data-de="${k}">Đề ôn số ${k}${S.de[k]!=null?`<em>${S.de[k]} điểm</em>`:''}</button>`).join('');
  $('wn').textContent=S.wrong.length?`Có ${S.wrong.length} câu từng làm sai đang chờ con làm lại`:'Chưa có câu sai nào. Con chơi các trạm trước nhé!';
  $('hh').hidden=!S.hist.length;
  $('hist').innerHTML=S.hist.slice(-6).reverse().map(h=>`<span class="chip">${h.d}: ${h.s} điểm</span>`).join('');
