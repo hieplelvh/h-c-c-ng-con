@@ -835,6 +835,61 @@ F('Dòng nào dưới đây gồm các từ chỉ đặc điểm?',['to khỏe, 
 CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Ở Bắc Cực có chim ưng trắng cú trắng thỏ trắng và gấu trắng.',[6,8],'Dấu phẩy ngăn cách các con vật được kể ra: chim ưng trắng, cú trắng, thỏ trắng và gấu trắng. Trước chữ “và” không cần dấu phẩy.')]});
 MY4.forEach((p,i)=>DE.push({n:`Luyện giống đề số 4 (${i+1})`,...p}));
 
+DE.push({n:'Đề ôn số 5',co:1,ten:'Khu vườn của bé',tg:'Sưu tầm',text:`Sáng chủ nhật, bé Lan ra vườn chơi. Em thấy một cây hồng nhỏ bị héo rũ, lá vàng úa. Lan lo lắng chạy vào hỏi ông: “Ông ơi, sao cây hồng lại bị ốm thế ạ?”. Ông mỉm cười xoa đầu Lan: “Cây khát nước đấy cháu ạ. Nếu cháu muốn cây xanh tốt, cháu hãy tưới nước và bắt sâu cho cây nhé.”
+Nghe lời ông, chiều nào Lan cũng múc nước tưới cho cây. Chẳng bao lâu sau, cây hồng tươi tỉnh lại, bật những mầm xanh mơn mởn. Một buổi sáng, Lan reo lên vui sướng khi thấy trên cành nụ hoa đỏ thắm đang hé nở. Những chú bướm xinh đẹp cũng bay về chung vui.`,
+qs:()=>[
+F('Khi ra vườn, bé Lan đã nhìn thấy điều gì?',['Cây hồng nở hoa rực rỡ.','Cây hồng bị héo rũ, lá vàng úa.','Những chú bướm đang bay lượn.'],1,'“Em thấy một cây hồng nhỏ bị héo rũ, lá vàng úa.”'),
+F('Ông đã khuyên Lan làm gì để giúp cây?',['Mang cây vào trong nhà','Mua một cây mới đẹp hơn','Tưới nước và bắt sâu cho cây'],2,'“…cháu hãy tưới nước và bắt sâu cho cây nhé.”'),
+F('Sau khi được Lan chăm sóc, điều kì diệu gì đã xảy ra?',['Cây hồng vẫn bị héo hon.','Cây hồng bật mầm xanh mơn mởn.','Cây hồng bật mầm xanh và nở hoa.'],2,'Cây “bật những mầm xanh mơn mởn” và sau đó “nụ hoa đỏ thắm đang hé nở”. Ý C đủ cả hai điều nên đúng nhất.'),
+F('Qua câu chuyện, em rút ra bài học gì?',['Cần phải chăm sóc và bảo vệ cây xanh','Cây cối tự lớn lên không cần chăm sóc','Chỉ cần tưới nước một lần là đủ'],0,'Nhờ Lan chăm chỉ tưới nước mỗi chiều, cây mới tươi tốt và nở hoa.'),
+F('Câu “Lan múc nước tưới cho cây.” thuộc kiểu câu nào đã học?',KIEU,1,'“múc nước”, “tưới” là từ chỉ hoạt động, câu cho biết Lan làm gì → câu nêu hoạt động.'),
+F('Tìm từ ngữ chỉ đặc điểm trong câu: “Cây hồng tươi tỉnh lại, bật những mầm xanh mơn mởn.”',['tươi, mầm xanh','cây hồng, mầm xanh mơn mởn','tươi tỉnh, xanh mơn mởn'],2,'“cây hồng”, “mầm” là sự vật; “bật” là hoạt động. Từ chỉ đặc điểm: tươi tỉnh, xanh mơn mởn.'),
+O('Hãy viết 2 việc em đã làm để chăm sóc và bảo vệ cây.','Em tưới nước cho cây vào mỗi buổi chiều. Em không bẻ cành, hái hoa ở vườn trường.','Mỗi việc viết thành một câu, đầu câu viết hoa, cuối câu có dấu chấm. Ví dụ: tưới cây, nhổ cỏ, bắt sâu, không bẻ cành…'),
+O('Hãy viết một câu giới thiệu về một loài cây hoặc một loài hoa em thích.','Hoa sen là loài hoa em thích nhất.','Câu giới thiệu theo mẫu: Ai (cái gì, con gì) là gì? Ví dụ: Cây bàng là cây che mát cho sân trường em.'),
+F('Đâu là các từ chỉ sự vật?',['Lan, vườn, chú bướm','Lan, vui sướng, chú bướm','vườn, vui sướng, chú bướm'],0,'“vui sướng” là từ chỉ đặc điểm (cảm xúc), không phải sự vật. Dòng A toàn từ chỉ sự vật.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Hoa hồng hoa cúc hoa đồng tiền đang đua nhau khoe sắc.',[1,3],'Dấu phẩy ngăn cách các loài hoa được kể ra: Hoa hồng, hoa cúc, hoa đồng tiền đang đua nhau khoe sắc.')]});
+const MY5=[
+{ten:'Chậu cúc của Minh',text:`Ngày Tết, bà tặng Minh một chậu cúc nhỏ. Minh đặt chậu cúc ở bậu cửa sổ. Mấy hôm sau, Minh mải chơi quên tưới, lá cúc rũ xuống, cánh hoa khô quăn lại. Minh buồn lắm, ôm chậu hoa sang hỏi bà.
+Bà bảo: “Cây cũng như người, cũng biết đói, biết khát cháu ạ. Mỗi sáng cháu tưới một chút nước, nhặt lá úa và đưa chậu ra chỗ có nắng nhé.” Từ hôm đó, sáng nào Minh cũng dậy sớm chăm cây. Chẳng bao lâu, chậu cúc lại xanh tươi, nở những bông hoa vàng rực như những chiếc cúc áo nhỏ xíu. Minh vui sướng khoe với bà. Bà cười hiền: “Cháu chăm cây, cây sẽ làm đẹp cho cháu.”`,
+qs:()=>[
+F('Ai đã tặng Minh chậu cúc?',['Mẹ','Bà','Cô giáo'],1,'“Ngày Tết, bà tặng Minh một chậu cúc nhỏ.”'),
+F('Vì sao chậu cúc bị rũ lá, khô hoa?',['Vì Minh mải chơi quên tưới','Vì trời mưa quá nhiều','Vì có sâu ăn lá'],0,'“Minh mải chơi quên tưới, lá cúc rũ xuống…”'),
+F('Bà dặn Minh chăm cây thế nào?',['Bón thật nhiều phân','Tưới chút nước mỗi sáng, nhặt lá úa, đưa chậu ra chỗ có nắng','Cắt hết lá và hoa đi'],1,'“Mỗi sáng cháu tưới một chút nước, nhặt lá úa và đưa chậu ra chỗ có nắng nhé.”'),
+F('Được chăm sóc, chậu cúc thay đổi thế nào?',['Vẫn héo úa như cũ','Chỉ ra thêm lá','Xanh tươi và nở hoa vàng rực'],2,'“…chậu cúc lại xanh tươi, nở những bông hoa vàng rực…”'),
+F('Câu chuyện khuyên em điều gì?',['Phải chăm sóc cây thường xuyên thì cây mới tươi tốt','Chỉ nên trồng cây vào ngày Tết','Không nên đặt cây gần cửa sổ'],0,'Bà nói: “Cháu chăm cây, cây sẽ làm đẹp cho cháu.”'),
+F('Câu “Chậu cúc là quà Tết của bà.” thuộc kiểu câu nào?',KIEU,0,'Câu theo mẫu Ai (cái gì, con gì) là gì? → câu giới thiệu.'),
+F('Tìm từ ngữ chỉ đặc điểm trong câu: “Chậu cúc lại xanh tươi, nở những bông hoa vàng rực.”',['chậu cúc, bông hoa','xanh tươi, vàng rực','nở, vàng rực'],1,'“chậu cúc”, “bông hoa” là sự vật; “nở” là hoạt động. Từ chỉ đặc điểm: xanh tươi, vàng rực.'),
+O('Viết một câu nêu hoạt động em làm để chăm sóc cây.','Sáng nào em cũng tưới nước cho cây hoa ở ban công.','Câu nêu hoạt động cho biết em làm gì: tưới cây, nhổ cỏ, bắt sâu…'),
+F('Đâu là các từ chỉ sự vật?',['Minh, chậu cúc, cửa sổ','Minh, vui sướng, cửa sổ','chậu cúc, tưới, bà'],0,'“vui sướng” là đặc điểm, “tưới” là hoạt động. Dòng A toàn từ chỉ sự vật.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Minh tưới nước nhặt lá úa và đưa chậu ra nắng.',[2],'Ngăn cách các việc Minh làm: tưới nước, nhặt lá úa và đưa chậu ra nắng. Trước “và” không cần dấu phẩy.')]},
+{ten:'Cây bàng sân trường',text:`Giữa sân trường em có một cây bàng cổ thụ. Thân cây to, mấy bạn ôm không xuể. Mùa hè, tán bàng xòe rộng như chiếc ô xanh khổng lồ che mát cả góc sân. Giờ ra chơi, chúng em ngồi dưới gốc bàng đọc truyện, chơi ô ăn quan.
+Có lần, mấy bạn nghịch ngợm bẻ cành, khắc chữ lên thân cây. Bác bảo vệ thấy vậy liền ân cần nhắc: “Cây cũng đau như các cháu đấy. Cây cho chúng ta bóng mát thì chúng ta phải biết giữ gìn cây.” Các bạn ấy hiểu ra, cúi đầu xin lỗi. Từ đó, lớp em thay nhau tưới nước, nhặt rác quanh gốc bàng. Cây bàng càng thêm xanh tốt, lá non mơn mởn đung đưa trong gió như vẫy chào chúng em.`,
+qs:()=>[
+F('Cây bàng được trồng ở đâu?',['Ở cổng trường','Giữa sân trường','Sau vườn nhà em'],1,'“Giữa sân trường em có một cây bàng cổ thụ.”'),
+F('Mùa hè, tán bàng được so sánh với gì?',['Chiếc ô xanh khổng lồ','Ngọn đèn sáng','Tấm thảm đỏ'],0,'“…tán bàng xòe rộng như chiếc ô xanh khổng lồ…”'),
+F('Giờ ra chơi, các bạn làm gì dưới gốc bàng?',['Ngủ trưa','Đọc truyện, chơi ô ăn quan','Ăn cơm'],1,'“…chúng em ngồi dưới gốc bàng đọc truyện, chơi ô ăn quan.”'),
+F('Bác bảo vệ đã nhắc các bạn điều gì?',['Không được chơi trong sân trường','Cây cho bóng mát thì phải biết giữ gìn cây','Phải về lớp ngay'],1,'“Cây cho chúng ta bóng mát thì chúng ta phải biết giữ gìn cây.”'),
+F('Lớp em đã làm gì để chăm sóc cây bàng?',['Thay nhau tưới nước, nhặt rác quanh gốc','Hái lá bàng về chơi','Khắc tên lên thân cây'],0,'“…lớp em thay nhau tưới nước, nhặt rác quanh gốc bàng.”'),
+F('Câu “Lớp em tưới nước cho cây bàng.” thuộc kiểu câu nào?',KIEU,1,'Câu cho biết lớp em làm gì → câu nêu hoạt động.'),
+F('Dòng nào gồm các từ chỉ đặc điểm?',['to, xanh tốt, mơn mởn','cây bàng, tưới, xanh','bẻ cành, khắc, xin lỗi'],0,'“cây bàng” là sự vật; “tưới, bẻ cành, khắc, xin lỗi” là hoạt động. Dòng A toàn từ chỉ đặc điểm.'),
+O('Em sẽ làm gì để bảo vệ cây xanh ở trường? Viết 1–2 câu.','Em không bẻ cành, không hái lá. Em cùng các bạn tưới cây và nhặt rác quanh gốc cây.','Viết thành câu, đầu câu viết hoa, cuối câu có dấu chấm.'),
+P('Chọn các từ chỉ sự vật có trong câu: “Bác bảo vệ nhắc các bạn giữ gìn cây.”',['bác bảo vệ','nhắc','các bạn','giữ gìn','cây'],[0,2,4],'Từ chỉ sự vật: bác bảo vệ, các bạn, cây. “nhắc”, “giữ gìn” là hoạt động.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Chúng em đọc truyện chơi ô ăn quan và kể chuyện dưới gốc bàng.',[3],'Ngăn cách các hoạt động: đọc truyện, chơi ô ăn quan và kể chuyện.')]},
+{ten:'Luống rau của bà',text:`Sau nhà bà nội có mấy luống rau nhỏ. Nào rau cải, rau muống, rau mồng tơi, cả mấy khóm hành xanh mướt. Hè này, Nam về quê chơi, ngày nào cũng theo bà ra vườn.
+Bà dạy Nam xới đất, nhổ cỏ, tưới rau bằng chiếc gáo dừa. Lúc đầu, Nam tưới mạnh tay quá, nước làm dập cả lá non. Bà nhẹ nhàng cầm tay Nam: “Tưới rau phải nhẹ nhàng, như mưa phùn ấy cháu ạ.” Nam làm theo lời bà. Ít hôm sau, luống cải đã lên xanh mởn, lá to bằng bàn tay. Bữa cơm hôm ấy có bát canh cải do chính tay Nam chăm. Nam thấy bát canh ngọt hơn mọi ngày.`,
+qs:()=>[
+F('Vườn rau của bà có những loại rau nào?',['Rau cải, rau muống, rau mồng tơi, hành','Bắp cải, su hào, cà rốt','Rau ngót, rau dền, xà lách'],0,'“Nào rau cải, rau muống, rau mồng tơi, cả mấy khóm hành xanh mướt.”'),
+F('Bà dạy Nam làm những việc gì?',['Nấu cơm, rửa bát','Xới đất, nhổ cỏ, tưới rau','Đi chợ bán rau'],1,'“Bà dạy Nam xới đất, nhổ cỏ, tưới rau bằng chiếc gáo dừa.”'),
+F('Lúc đầu Nam tưới rau thế nào?',['Tưới mạnh tay quá, làm dập lá non','Quên không tưới','Tưới rất nhẹ nhàng'],0,'“Nam tưới mạnh tay quá, nước làm dập cả lá non.”'),
+F('Bà khuyên Nam tưới rau như thế nào?',['Thật nhanh cho xong','Nhẹ nhàng như mưa phùn','Tưới một lần thật nhiều'],1,'“Tưới rau phải nhẹ nhàng, như mưa phùn ấy cháu ạ.”'),
+F('Vì sao Nam thấy bát canh cải ngọt hơn mọi ngày?',['Vì bà cho nhiều đường','Vì đó là rau do chính tay Nam chăm sóc','Vì Nam rất đói'],1,'Bát canh “do chính tay Nam chăm” nên Nam thấy vui và thấy ngọt hơn.'),
+F('Câu “Luống cải xanh mởn.” thuộc kiểu câu nào?',KIEU,2,'“xanh mởn” cho biết luống cải thế nào → câu nêu đặc điểm.'),
+F('Tìm từ chỉ hoạt động trong câu: “Bà dạy Nam xới đất, nhổ cỏ.”',['bà, Nam','dạy, xới, nhổ','đất, cỏ'],1,'“bà, Nam, đất, cỏ” là sự vật. Từ chỉ hoạt động: dạy, xới, nhổ.'),
+O('Viết một câu nêu đặc điểm của một loại rau hoặc quả em biết.','Quả cà chua chín đỏ mọng.','Câu nêu đặc điểm cho biết sự vật thế nào: xanh mướt, đỏ mọng, giòn ngọt…'),
+F('Đâu là các từ chỉ sự vật?',['Nam, gáo dừa, luống rau','Nam, nhẹ nhàng, gáo dừa','luống rau, tưới, bà'],0,'“nhẹ nhàng” là đặc điểm, “tưới” là hoạt động. Dòng A toàn từ chỉ sự vật.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Vườn bà có rau cải rau muống rau mồng tơi và hành.',[4,6],'Ngăn cách các loại rau: rau cải, rau muống, rau mồng tơi và hành.')]}];
+MY5.forEach((p,i)=>DE.push({n:`Luyện giống đề số 5 (${i+1})`,...p}));
+
 /* ===== DẠNG BÀI MỚI: nối cột, xếp nhóm, chạm chọn từ ===== */
 function MT(t,l,r,e,x){const o=shuf(r);return{k:'match',t,l,r:o,a:r.map(v=>o.indexOf(v)),e,...x}}
 function SO(t,g,items,e,x){const it=shuf(items);return{k:'sort',t,g,w:it.map(z=>z[0]),a:it.map(z=>z[1]),e,...x}}
