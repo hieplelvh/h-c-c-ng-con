@@ -21,3 +21,7 @@ Chỉ cần mở trang bằng trình duyệt, không cần cài đặt.
 
 Phần máy chủ nằm ở `server/` (Google Apps Script). Cách cài: [server/HUONG-DAN.md](server/HUONG-DAN.md).
 Các trang môn học dùng chung `common/hcc.js` (xem chú thích đầu tệp để gắn vào môn mới).
+
+## Giao diện Giáng sinh
+
+`common/noel.js` tự bật cảnh Giáng sinh và lời chúc của ông già Noel từ 1/12 đến hết 1/1, ngoài thời gian đó trang về giao diện thường. Sửa hoặc thêm lời chúc ở `WISH` và `RESULT` đầu tệp.
