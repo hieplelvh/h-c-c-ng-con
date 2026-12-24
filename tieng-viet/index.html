@@ -194,6 +194,17 @@ details.box2{background:var(--card);border:2px solid var(--line);border-radius:1
 .gnb summary{font-weight:700;cursor:pointer}
 @media(max-width:600px){.abc{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}.abc b{font-size:20px}}
 .gbh b{flex:1 1 100%}.gbh small{color:#888}.gbh .mini{margin-left:auto}
+/* 24/12: trò chơi mới */
+.baskets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin:14px auto}
+.baskets button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:18px;background:light-dark(#fff3d6,#4a3a12);border:3px solid light-dark(#f0c96b,#8a6d1f);font-size:30px;min-height:110px}
+.baskets b{font-size:17px}.baskets small{font-size:14px;color:var(--mut)}
+.ops.tf2 button{font-size:26px;min-width:140px;padding:12px 18px}
+.ops.tf2 button:first-child{background:light-dark(#dcf7e6,#1d4a39)}.ops.tf2 button:last-child{background:light-dark(#ffe3df,#4a2622)}
+.ops.col{flex-direction:column;align-items:stretch;max-width:620px;margin-left:auto;margin-right:auto}
+.ops.col button{font-size:19px;text-align:left;padding:10px 14px;border-radius:14px}
+.ops.col button.ok{border-color:var(--good);background:light-dark(#dcf7e6,#1d4a39)}.ops.col button.no{border-color:var(--coral);background:light-dark(#ffe3df,#4a2622)}
+.mtn{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 8px}
+@media(max-width:420px){.baskets b{font-size:15px}.ops.col button{font-size:17px}}
 </style>
 <script src="../common/noel.js"></script>
 </head>
@@ -1173,6 +1184,7 @@ const stars=(n,s=20)=>`<span class="stars" aria-label="${n} sao">${[0,1,2].map(i
 const IC=(t,c,sz=22)=>`<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="${c}"/><text x="24" y="${24+sz*.36}" font-size="${sz}" font-weight="800" text-anchor="middle" fill="#fff">${t}</text></svg>`;
 const ICON={hoa:IC('Hà','#e0457b',18),mix:IC('★','#0f8fa8',24),tu:IC('Từ','#ff5a4e',18),cau:IC('Câu','#2350d8',16),von:IC('Aa','#18a058'),dau:IC('.?!','#a24bd8',20),phay:IC(',','#ff8a00',34),ct:IC('ch','#e0457b'),dien:IC('…','#0f8fa8',28),doc:IC('Đọc','#5b6283',16),s1:IC('1–8','#ff5a4e',15),s2:IC('9–16','#2350d8',14),s3:IC('17–24','#18a058',12),s4:IC('25–30','#a24bd8',12)};
 const GAMES=[['bong','Bắn bóng bay từ loại','Bắn bóng có từ đúng loại cô yêu cầu, 60 giây'],['the','Lật thẻ trái nghĩa','Lật hai thẻ có nghĩa trái ngược nhau'],['dua','Đua xe chính tả','Chọn chữ đúng để xe chạy về đích trước'],['xep','Xếp câu thần tốc','Xếp các từ thành câu, 6 câu, tính giờ'],['dauc','Thợ săn dấu câu','Chọn . ? ! thật nhanh trong 60 giây']];
+const GUNIT={bong:' quả',the:' lượt',dua:' lần thắng',xep:' giây',dauc:' câu'};
 const GICON={bong:IC('🎈','#bfe6ff',26),the:IC('⇄','#2350d8',26),dua:IC('🚗','#ffcf33',24),xep:IC('⇢','#18a058',26),dauc:IC('?!','#ff5a4e',22)};
 /* ===== ÂM THANH ===== */
 let ac;function tone(ok){try{ac=ac||new AudioContext();const n=ok?[523,659,784]:[330,262];n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.0001,ac.currentTime+i*.11);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.11+.22);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.11);o.stop(ac.currentTime+i*.11+.25)})}catch(e){}}
@@ -1198,7 +1210,7 @@ function home(){$('play').hidden=true;$('home').hidden=false;stopTimer();stopGam
  $('desMy').innerHTML=DE.map((d,i)=>!d.co&&!d.sgk?deb(i):'').join('');
  $('nvList').innerHTML=NV.map((x,i)=>`<button class="st sm" data-nv="${i}"><b>${x[0]}</b><span>${x[1]} · ${countWords(x[2])} chữ</span>${S.nv[i]!=null?`<span class="okt">Lần tốt nhất: ${S.nv[i]} lỗi</span>`:'<span>Chưa luyện</span>'}</button>`).join('');
  $('vdList').innerHTML=VD.map((x,i)=>`<button class="st sm" data-vd="${i}"><b>${x[1]}</b><span>${x[2]}${S.draft[x[0]]&&S.draft[x[0]].some(Boolean)?' · đã viết nháp':''}</span></button>`).join('');
- $('games').innerHTML=GAMES.map(([id,n,d])=>`<button class="st" data-gs="${id}"><span class="ic">${GICON[id]}</span><b>${n}</b><span>${d}</span><span>${S.games[id]!=null?'Kỷ lục: '+S.games[id]+({bong:' quả',the:' lượt',dua:' lần thắng',xep:' giây',dauc:' câu'})[id]:'Chưa chơi'}</span></button>`).join('');
+ $('games').innerHTML=GAMES.map(([id,n,d])=>`<button class="st" data-gs="${id}"><span class="ic">${GICON[id]}</span><b>${n}</b><span>${d}</span><span>${S.games[id]!=null?'Kỷ lục: '+S.games[id]+(GUNIT[id]||''):'Chưa chơi'}</span></button>`).join('');
  const nr=Object.values(S.read).filter(Boolean).length;$('readN').textContent=`${nr}/30 bài đã đọc to`;
  $('readList').innerHTML=SGK.map(b=>`<label class="rd"><input type="checkbox" data-rd="${b[0]}"${S.read[b[0]]?' checked':''}> <span>Bài ${b[0]}. ${b[1]}</span><small>trang ${b[2]}</small>${stars(S.stars['b'+b[0]]||0)}<button class="mini" data-st="b${b[0]}">Đọc & trả lời</button></label>`).join('');
  $('wn').textContent=S.wrong.length?`Có ${S.wrong.length} câu từng làm sai đang chờ con làm lại`:'Chưa có câu sai nào. Con luyện các trạm trước nhé!';
@@ -1409,6 +1421,110 @@ GS.dauc=()=>{const box=gShell('dauc');let score=0,streak=0,d;const end=Date.now(
  const nq=()=>{d=pick(DC1);box.innerHTML=`<div class="qt" style="text-align:center;font-size:26px">${esc(d[0]).replace('{0}','<span class="slot">?</span>')}</div><div class="ops big3">${o.map(x=>`<button data-dc="${x}">${x}</button>`).join('')}</div><div class="lab">Đúng: <b>${score}</b> · Chuỗi: ${streak}${streak>=3?' 🔥':''}</div>`};
  const iv=setInterval(()=>{const r=end-Date.now();const e=$('gt');if(e)e.textContent=fmt(r);if(r<=0){clearInterval(iv);S.games.dauc=Math.max(S.games.dauc||0,score);gOver('dauc',`${score} câu`,score>=15?'Thợ săn dấu câu cừ khôi!':'Chơi lại để được nhiều câu hơn nhé!',`Kỷ lục: ${S.games.dauc} câu`)}},250);
  nq();GM={stop(){clearInterval(iv)},click(_,b){if(!b.dataset.dc)return;if(b.dataset.dc==d[1]){tone(1);score++;streak++;nq()}else{tone(0);streak=0;b.classList.add('shake')}}}};
+
+/* ===== BỔ SUNG 24/12: đề nước rút, trạm "Ai? Làm gì? Thế nào?", 3 trò chơi mới ===== */
+/* --- 3 đề nước rút, cùng khung 10 câu với đề của cô (đẩy vào CUỐI mảng DE) --- */
+const NUOCRUT=[
+{ten:'Hộp bút màu của Na',text:`Hôm nay, lớp 2A học vẽ. Na mở cặp thì không thấy hộp bút màu đâu. Na sực nhớ tối qua em để quên hộp bút trên bàn học ở nhà. Na ngồi im, mắt rơm rớm. Thấy vậy, Hoa liền đẩy hộp bút màu của mình sang giữa bàn và nói nhỏ: “Bạn dùng chung với tớ nhé!”. Na cảm động, cảm ơn Hoa.
+Hai bạn cùng vẽ một bức tranh về ngôi trường. Na tô mái ngói màu đỏ tươi, Hoa tô hàng cây màu xanh biếc. Cuối giờ, cô giáo khen bức tranh của hai bạn đẹp nhất lớp. Từ hôm đó, Na và Hoa càng thêm thân thiết.`,
+qs:()=>[
+F('Hôm nay, lớp 2A học gì?',['Học hát','Học vẽ','Học bơi'],1,'“Hôm nay, lớp 2A học vẽ.”'),
+F('Vì sao Na ngồi im, mắt rơm rớm?',['Vì Na bị cô giáo nhắc nhở','Vì Na để quên hộp bút màu ở nhà','Vì bạn trêu Na'],1,'“Na sực nhớ tối qua em để quên hộp bút trên bàn học ở nhà.”'),
+F('Thấy Na buồn, Hoa đã làm gì?',['Hoa đi mách cô giáo','Hoa đẩy hộp bút màu sang giữa bàn, rủ Na dùng chung','Hoa cho Na mượn quyển vở'],1,'Hoa “đẩy hộp bút màu của mình sang giữa bàn và nói nhỏ: Bạn dùng chung với tớ nhé!”'),
+F('Cuối giờ, cô giáo khen điều gì?',['Bức tranh của hai bạn đẹp nhất lớp','Na ngồi học ngoan nhất lớp','Hoa có hộp bút màu đẹp nhất'],0,'“Cuối giờ, cô giáo khen bức tranh của hai bạn đẹp nhất lớp.”'),
+F('Câu chuyện khuyên em điều gì?',['Biết chia sẻ, giúp đỡ bạn khi bạn gặp khó khăn','Không cần mang đồ dùng học tập','Chỉ chơi với bạn có bút màu đẹp'],0,'Nhờ Hoa biết chia sẻ, hai bạn vẽ được bức tranh đẹp và càng thêm thân thiết.'),
+F('Câu “Hoa là bạn cùng bàn của Na.” thuộc kiểu câu nào đã học?',KIEU,0,'Câu theo mẫu Ai là gì? → câu giới thiệu.'),
+F('Tìm từ ngữ chỉ đặc điểm trong câu: “Na tô mái ngói màu đỏ tươi, Hoa tô hàng cây màu xanh biếc.”',['tô, đỏ tươi','đỏ tươi, xanh biếc','mái ngói, hàng cây'],1,'“tô” là hoạt động; “mái ngói, hàng cây” là sự vật. Từ chỉ đặc điểm: đỏ tươi, xanh biếc.'),
+O('Nếu em là Na, em sẽ nói gì với Hoa? Viết 1–2 câu.','Cảm ơn bạn đã cho tớ dùng chung hộp bút màu. Bạn thật tốt bụng!','Lời cảm ơn có dấu chấm hoặc dấu chấm than ở cuối câu.'),
+F('Dòng nào gồm các từ chỉ hoạt động?',['vẽ, tô, đẩy','hộp bút, vẽ, tô','đỏ tươi, vẽ, đẩy'],0,'“hộp bút” là sự vật, “đỏ tươi” là đặc điểm. Dòng A toàn từ chỉ hoạt động.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Hộp bút của Hoa có bút chì thước kẻ cục tẩy và bút màu.',[6,8],'Ngăn cách các đồ dùng được kể ra: bút chì, thước kẻ, cục tẩy và bút màu.')]},
+{ten:'Món quà tặng bà',text:`Bà nội của Tuấn đã già, tóc bạc trắng như cước, lưng còng. Mắt bà kém nên mỗi lần xâu kim, bà lại gọi: “Tuấn ơi, xâu kim giúp bà với!”. Tuấn chạy ngay đến, xâu kim thoăn thoắt.
+Sắp đến sinh nhật bà, Tuấn để dành tiền ăn sáng, mua tặng bà một chiếc kính mới. Nhận món quà, bà ôm Tuấn vào lòng, rưng rưng nói: “Cháu bà ngoan quá! Có kính rồi, bà tự xâu kim được, cháu yên tâm đi học nhé.” Tuấn cười tươi. Em thấy vui hơn cả khi chính mình được nhận quà.`,
+qs:()=>[
+F('Bà nội của Tuấn trông như thế nào?',['Tóc bạc trắng như cước, lưng còng','Tóc đen nhánh, dáng nhanh nhẹn','Tóc ngắn, đeo kính đen'],0,'“Bà nội của Tuấn đã già, tóc bạc trắng như cước, lưng còng.”'),
+F('Mỗi lần xâu kim, bà gọi ai giúp?',['Gọi mẹ','Gọi Tuấn','Gọi bác hàng xóm'],1,'“Tuấn ơi, xâu kim giúp bà với!”'),
+F('Tuấn tặng bà món quà gì?',['Một chiếc khăn len','Một chiếc kính mới','Một đôi dép'],1,'“…mua tặng bà một chiếc kính mới.”'),
+F('Tuấn lấy tiền ở đâu để mua quà?',['Xin bố mẹ','Để dành tiền ăn sáng','Bán đồ chơi'],1,'“Tuấn để dành tiền ăn sáng, mua tặng bà…”'),
+F('Khi nhận quà, bà đã làm gì?',['Ôm Tuấn vào lòng, rưng rưng khen cháu ngoan','Cất quà đi, không nói gì','Bảo Tuấn mang trả lại'],0,'“…bà ôm Tuấn vào lòng, rưng rưng nói: Cháu bà ngoan quá!”'),
+F('Câu “Tuấn xâu kim giúp bà.” thuộc kiểu câu nào đã học?',KIEU,1,'Câu cho biết Tuấn làm gì → câu nêu hoạt động.'),
+F('Dòng nào gồm các từ chỉ đặc điểm?',['bạc trắng, còng, ngoan','bà, xâu kim, ngoan','kính, tóc, lưng'],0,'“bà, kính, tóc, lưng” là sự vật; “xâu kim” là hoạt động. Dòng A toàn từ chỉ đặc điểm.'),
+O('Viết một câu nêu đặc điểm về ông hoặc bà của em.','Bà em có mái tóc bạc trắng và nụ cười rất hiền.','Câu nêu đặc điểm cho biết ông bà trông thế nào, tính tình ra sao: hiền hậu, vui tính, tóc bạc…'),
+F('Cuối câu “Cháu bà ngoan quá” cần đặt dấu câu nào?',['Dấu chấm (.)','Dấu chấm hỏi (?)','Dấu chấm than (!)'],2,'Câu bày tỏ cảm xúc (khen, vui mừng) thì cuối câu đặt dấu chấm than.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Bà kể chuyện ru em ngủ và dạy em hát.',[2],'Ngăn cách các việc bà làm: kể chuyện, ru em ngủ và dạy em hát.')]},
+{ten:'Trận kéo co',text:`Giờ ra chơi, các bạn lớp em rủ nhau chơi kéo co. Đội của Bình có năm bạn, đội của Khôi cũng có năm bạn. Tiếng còi vừa vang lên, hai đội đã ra sức kéo. Các bạn đứng xung quanh hò reo cổ vũ ầm ĩ.
+Bỗng Khôi trượt chân ngã. Bình vội buông dây, chạy lại đỡ bạn dậy, hỏi han: “Cậu có đau không?”. Khôi lắc đầu, cười: “Tớ không sao!”. Trận đấu lại tiếp tục. Đội của Khôi thắng, nhưng cả hai đội đều vui vẻ bắt tay nhau. Bình nói: “Thắng hay thua không quan trọng, quan trọng là chúng mình được chơi cùng nhau.”`,
+qs:()=>[
+F('Giờ ra chơi, các bạn chơi trò gì?',['Nhảy dây','Kéo co','Đá cầu'],1,'“…các bạn lớp em rủ nhau chơi kéo co.”'),
+F('Mỗi đội có mấy bạn?',['Ba bạn','Bốn bạn','Năm bạn'],2,'“Đội của Bình có năm bạn, đội của Khôi cũng có năm bạn.”'),
+F('Khi Khôi trượt chân ngã, Bình đã làm gì?',['Bình vẫn tiếp tục kéo thật mạnh','Bình buông dây, chạy lại đỡ bạn dậy và hỏi han','Bình cười trêu Khôi'],1,'“Bình vội buông dây, chạy lại đỡ bạn dậy, hỏi han…”'),
+F('Đội nào thắng trận kéo co?',['Đội của Bình','Đội của Khôi','Hai đội hoà nhau'],1,'“Đội của Khôi thắng…”'),
+F('Câu nói của Bình cho em biết điều gì?',['Bình chỉ muốn thắng','Bình coi trọng tình bạn hơn chuyện thắng thua','Bình không thích chơi kéo co'],1,'“Thắng hay thua không quan trọng, quan trọng là chúng mình được chơi cùng nhau.”'),
+F('Câu “Các bạn đứng xung quanh hò reo cổ vũ.” thuộc kiểu câu nào?',KIEU,1,'Câu cho biết các bạn làm gì (hò reo, cổ vũ) → câu nêu hoạt động.'),
+F('Tìm các từ chỉ hoạt động trong câu: “Bình vội buông dây, chạy lại đỡ bạn dậy.”',['buông, chạy, đỡ','Bình, dây, bạn','vội, lại, dậy'],0,'“Bình, dây, bạn” là sự vật. Từ chỉ hoạt động: buông, chạy, đỡ.'),
+O('Viết 1–2 câu kể về một trò chơi em thích chơi trong giờ ra chơi.','Giờ ra chơi, em thích chơi nhảy dây cùng các bạn. Trò chơi giúp em khoẻ mạnh và vui vẻ.','Nói tên trò chơi, em chơi với ai, em thấy thế nào. Đầu câu viết hoa, cuối câu có dấu chấm.'),
+F('Dòng nào gồm các từ chỉ trò chơi?',['kéo co, nhảy dây, đá cầu','kéo co, sân trường, cổ vũ','cái còi, nhảy dây, hò reo'],0,'“sân trường, cái còi” là sự vật; “cổ vũ, hò reo” là hoạt động. Dòng A toàn tên trò chơi.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Các bạn chơi nhảy dây đá cầu đá bóng và kéo co.',[4,6],'Ngăn cách các trò chơi: nhảy dây, đá cầu, đá bóng và kéo co.')]}];
+NUOCRUT.forEach((p,i)=>DE.push({n:`Đề nước rút ${i+1}`,...p}));
+
+/* --- Trạm mới: Ai? Làm gì? Thế nào? (bộ phận câu) --- */
+const BPK=['gt','hd','dd'];
+const BPQ={gt:'là gì',hd:'làm gì',dd:'thế nào'};
+const DDM=[['bầu trời mùa thu','xanh ngắt'],['mái tóc của bà','bạc trắng'],['đôi mắt em bé','đen láy'],['hoa phượng','đỏ rực'],['chú voi','to khỏe'],['tảng băng','lạnh buốt'],['cục tẩy','nhỏ xíu'],['tiếng chim hót','trong trẻo'],['chú rùa','chậm chạp'],['quả chanh','chua lè'],['bông gạo','trắng xốp'],['dòng sông','hiền hoà']];
+const VCM=[
+['Viết một <b>câu giới thiệu</b> về bạn thân của em.','Bạn Minh là bạn thân nhất của em.','Mẫu: Ai là gì? Ví dụ: Bạn … là …'],
+['Viết một <b>câu giới thiệu</b> về một đồ dùng học tập.','Thước kẻ là đồ dùng giúp em kẻ lề vở thật thẳng.','Mẫu: Cái gì là gì?'],
+['Viết một <b>câu nêu hoạt động</b> của em ở nhà.','Em quét nhà giúp mẹ.','Mẫu: Ai làm gì? Ví dụ: Em tưới cây, em gấp quần áo…'],
+['Viết một <b>câu nêu hoạt động</b> của các bạn trong giờ ra chơi.','Các bạn nữ chơi nhảy dây dưới gốc bàng.','Mẫu: Ai làm gì?'],
+['Viết một <b>câu nêu đặc điểm</b> của một con vật em yêu thích.','Chú mèo nhà em có bộ lông mượt như nhung.','Mẫu: Ai (con gì) thế nào? Dùng từ chỉ đặc điểm: mượt, trắng muốt, nhanh nhẹn…'],
+['Viết một <b>câu nêu đặc điểm</b> của mẹ (hoặc bố) em.','Mẹ em rất hiền và chăm chỉ.','Mẫu: Ai thế nào? Ví dụ: hiền, vui tính, chăm chỉ…'],
+['Viết một câu thể hiện sự <b>ngạc nhiên</b> hoặc <b>vui mừng</b> khi được tặng quà.','Ôi, món quà đẹp quá!','Câu bày tỏ cảm xúc kết thúc bằng dấu chấm than (!).'],
+['Viết một câu <b>hỏi</b> bạn về môn học bạn thích.','Bạn thích học môn nào nhất?','Câu hỏi kết thúc bằng dấu chấm hỏi (?).']];
+const BP_={
+tapChu(){const k=pick(BPK);const c=pick(CB[k]);const w=sen(c).split(' ');const n=c[0].split(' ').length;return TP2(`Chạm vào các từ trả lời câu hỏi <b>${c[2]}?</b> trong câu:`,w,[...Array(n).keys()],`Bộ phận trả lời câu hỏi ${c[2]}? là “${c[0]}”.`,{tp:'cau'})},
+tapVi(){const k=pick(BPK);const c=pick(CB[k]);const w=sen(c).split(' ');const n=c[0].split(' ').length;const q=cap(BPQ[k]);return TP2(`Chạm vào các từ trả lời câu hỏi <b>${q}?</b> trong câu:`,w,w.map((_,i)=>i).filter(i=>i>=n),`Bộ phận trả lời câu hỏi ${q}? là “${c[1]}”.`,{tp:'cau'})},
+hoiNao(){const k=pick(BPK);const c=pick(CB[k]);const chu=Math.random()<.5;const ok=chu?c[2]+'?':cap(BPQ[k])+'?';const t=chu?`<b>${c[0]}</b> ${c[1]}.`:`${c[0]} <b>${c[1]}</b>.`;
+ return Q(`Bộ phận in đậm trong câu “${t}” trả lời cho câu hỏi nào?`,ok,['Ai?','Cái gì?','Con gì?','Là gì?','Làm gì?','Thế nào?'].filter(x=>x!=ok).sort(()=>Math.random()-.5),chu?`“${c[0]}” chỉ người, con vật hoặc đồ vật → trả lời câu hỏi ${c[2]}?`:`Bộ phận “${c[1]}” trả lời câu hỏi ${cap(BPQ[k])}? → ${KN[k].toLowerCase()}.`,{tp:'cau'})},
+datHoi(){const k=pick(['hd','dd']);const c=pick(CB[k]);const chu=Math.random()<.5;
+ const ok=chu?`${c[2]} ${c[1]}?`:`${c[0]} ${BPQ[k]}?`;const t=chu?`<b>${c[0]}</b> ${c[1]}.`:`${c[0]} <b>${c[1]}</b>.`;
+ const wr=chu?[`${c[0]} ${BPQ[k]}?`,`${c[0]} ở đâu?`,`Khi nào ${c[2].toLowerCase()} ${c[1]}?`]:[`${c[2]} ${c[1]}?`,`${c[0]} ${BPQ[k=='hd'?'dd':'hd']}?`,`${c[0]} ở đâu?`];
+ return Q(`Chọn câu hỏi đúng cho bộ phận in đậm: “${t}”`,ok,wr,`Bộ phận in đậm trả lời câu hỏi ${chu?c[2]+'?':cap(BPQ[k])+'?'} nên câu hỏi là: ${ok}`,{tp:'cau'})},
+noiDD(){const ps=shuf(DDM).slice(0,4);return MT('Nối mỗi sự vật với từ chỉ <b>đặc điểm</b> phù hợp:',ps.map(p=>p[0]),ps.map(p=>p[1]),ps.map(p=>`${p[0]} – ${p[1]}`).join(' · '),{tp:'tu'})},
+vietCau(){const v=pick(VCM);return O(v[0],v[1],v[2],{tp:'cau'})},
+xepKieu(){const ks=shuf(BPK);const cs=ks.map(k=>pick(CB[k]));return MT('Nối mỗi câu với câu hỏi mà bộ phận in nghiêng trả lời:',cs.map((c,i)=>`${c[0]} <i>${c[1]}</i>.`),ks.map(k=>cap(BPQ[k])+'?'),'Câu giới thiệu trả lời Là gì? · Câu nêu hoạt động trả lời Làm gì? · Câu nêu đặc điểm trả lời Thế nào?',{tp:'cau'})}};
+T.bp=[BP_.tapChu,BP_.tapVi,BP_.hoiNao,BP_.hoiNao,BP_.datHoi,BP_.datHoi,BP_.noiDD,BP_.vietCau,BP_.xepKieu];
+T.mix.push(BP_.tapVi,BP_.noiDD,BP_.datHoi);
+ST.push(['bp','Ai? Làm gì? Thế nào?','Tìm bộ phận câu, đặt câu hỏi, viết câu theo mẫu']);
+ICON.bp=IC('Ai?','#e09a00',16);
+
+/* --- 3 trò chơi mới --- */
+GAMES.push(['kieu','Rổ kiểu câu','Thả mỗi câu vào đúng rổ: giới thiệu, hoạt động, đặc điểm. 60 giây'],['dsai','Đúng hay sai siêu tốc','Câu viết đúng chính tả, viết hoa, dấu câu chưa? 60 giây'],['leo','Leo núi đọc hiểu','Đọc bài, trả lời đúng để leo lên đỉnh núi']);
+GICON.kieu=IC('🧺','#ffe7b3',24);GICON.dsai=IC('✓✗','#18a058',20);GICON.leo=IC('⛰️','#d8f3dc',24);
+Object.assign(GUNIT,{kieu:' câu',dsai:' câu',leo:' lần lên đỉnh'});
+/* Rổ kiểu câu */
+GS.kieu=()=>{const box=gShell('kieu');let score=0,streak=0,c,k;const end=Date.now()+60e3;
+ const nq=()=>{k=pick(BPK);c=pick(CB[k]);box.innerHTML=`<div class="qt" style="text-align:center;font-size:26px">${esc(sen(c))}</div><div class="baskets">${BPK.map(x=>`<button data-rk="${x}">🧺<b>${cap(KN[x].replace('Câu ',''))}</b><small>${cap(BPQ[x])}?</small></button>`).join('')}</div><div class="lab">Đúng: <b>${score}</b> · Chuỗi: ${streak}${streak>=3?' 🔥':''}</div>`};
+ const iv=setInterval(()=>{const r=end-Date.now();const e=$('gt');if(e)e.textContent=fmt(r);if(r<=0){clearInterval(iv);S.games.kieu=Math.max(S.games.kieu||0,score);gOver('kieu',`${score} câu`,score>=15?'Xếp rổ siêu nhanh!':score>=8?'Giỏi lắm!':'Chơi lại để được nhiều câu hơn nhé!',`Kỷ lục: ${S.games.kieu} câu`)}},250);
+ nq();GM={stop(){clearInterval(iv)},click(_,b){if(!b.dataset.rk)return;if(b.dataset.rk==k){tone(1);score++;streak++;nq()}else{tone(0);streak=0;b.classList.add('shake');const l=box.querySelector('.lab');if(l)l.innerHTML=`Chưa đúng: câu này trả lời câu hỏi <b>${cap(BPQ[k])}?</b> → ${KN[k]}`;setTimeout(nq,1400)}}}};
+/* Đúng hay sai siêu tốc */
+function dsItem(){const r=Math.random();
+ if(r<.4){const x=pick(LOI);return Math.random()<.5?[x[0],1,'Câu viết đúng chính tả.']:[x[0].replace(x[1],x[2]),0,`Sai chính tả: phải viết “${x[1]}”.`]}
+ if(r<.7){const s=pick(HOA);const ok=s.split(' ').map(z=>z[0]=='^'?cap(z.slice(1)):z).join(' ');if(Math.random()<.5)return[ok,1,'Đã viết hoa đúng.'];const w=s.split(' ');const hs=w.map((z,i)=>z[0]=='^'?i:-1).filter(i=>i>0);const j=hs.length?pick(hs):0;
+  return[w.map((z,i)=>z[0]=='^'?(i==j?z.slice(1):cap(z.slice(1))):z).join(' '),0,`Chưa viết hoa chữ “${cap(w[j].slice(1))}”.`]}
+ const d=pick(DC1);if(Math.random()<.5)return[d[0].replace('{0}',d[1]),1,'Dấu câu đúng.'];const o=pick(['.','?','!'].filter(x=>x!=d[1]));return[d[0].replace('{0}',o),0,`Cuối câu này phải là dấu “${d[1]}”.`]}
+GS.dsai=()=>{const box=gShell('dsai');let score=0,streak=0,d;const end=Date.now()+60e3;
+ const nq=(msg)=>{d=dsItem();box.innerHTML=`<div class="lab" style="text-align:center">Câu dưới đây viết <b>đúng</b> hay <b>sai</b>? (chính tả, viết hoa, dấu câu)</div><div class="qt" style="text-align:center;font-size:26px">${esc(d[0])}</div><div class="ops tf2"><button data-ds="1">✓ Đúng</button><button data-ds="0">✗ Sai</button></div><div class="lab">${msg||''} Đúng: <b>${score}</b> · Chuỗi: ${streak}${streak>=3?' 🔥':''}</div>`};
+ const iv=setInterval(()=>{const r=end-Date.now();const e=$('gt');if(e)e.textContent=fmt(r);if(r<=0){clearInterval(iv);S.games.dsai=Math.max(S.games.dsai||0,score);gOver('dsai',`${score} câu`,score>=15?'Mắt tinh như cú mèo!':score>=8?'Giỏi lắm!':'Chơi lại để được nhiều câu hơn nhé!',`Kỷ lục: ${S.games.dsai} câu`)}},250);
+ nq();GM={stop(){clearInterval(iv)},click(_,b){if(b.dataset.ds==null)return;if(+b.dataset.ds==d[1]){tone(1);score++;streak++;nq()}else{tone(0);streak=0;nq(`<span style="color:var(--coral)">Chưa đúng. ${esc(d[2])}</span><br>`)}}}};
+/* Leo núi đọc hiểu */
+GS.leo=()=>{const box=gShell('leo');const N=6;const pool=DE.map((x,i)=>i).filter(i=>DE[i].text);const di=pick(pool);const de=DE[di];
+ const qs=shuf(de.qs().filter(q=>q.k=='mc')).slice(0,N);let i=0,up=0,miss=0;const t0=Date.now();
+ const tick=setInterval(()=>{const e=$('gt');if(e)e.textContent=fmt(Date.now()-t0)},500);
+ const mtn=()=>`<svg class="mtn" viewBox="0 0 300 120" aria-hidden="true"><path d="M10 115 L150 12 L290 115Z" fill="#9bd59e"/><path d="M128 28 L150 12 L172 28 L160 33 L150 27 L140 33Z" fill="#fff"/><path d="M150 12 v-10" stroke="#c0392b" stroke-width="2"/><path d="M150 2 l12 4 l-12 4Z" fill="#ff5a4e"/>${[...Array(N+1).keys()].map(s=>`<circle cx="${30+s*(120/N)}" cy="${115-s*(103/N)}" r="3" fill="#2d6a4f"/>`).join('')}<text x="${30+up*(120/N)}" y="${111-up*(103/N)}" font-size="20" text-anchor="middle">🧒</text></svg>`;
+ const draw=()=>{const q=qs[i];box.innerHTML=`${mtn()}<details class="read"${i==0?' open':''}><summary><b>${esc(de.ten)}</b> · bấm để mở / thu gọn bài đọc</summary><div class="rtext">${esc(de.text).replace(/\n/g,'<br>')}</div></details><div class="lab">Câu ${i+1}/${qs.length} · Đã leo ${up}/${N} bậc</div><div class="qt">${q.t}</div><div class="ops col">${q.o.map((o,j)=>`<button data-lo="${j}">${'ABC'[j]||''}. ${esc(o)}</button>`).join('')}</div><div id="lfb"></div>`};
+ const fin=()=>{clearInterval(tick);const top=up==N;if(top)S.games.leo=(S.games.leo||0)+1;gOver('leo',top?'Lên đỉnh!':`${up}/${N} bậc`,top?'Con trả lời đúng hết, đã cắm cờ trên đỉnh núi!':'Đọc kĩ lại bài rồi leo lại nhé!',`Bài: ${de.ten} · Số lần lên đỉnh: ${S.games.leo||0}`)};
+ draw();let lock=false;GM={stop(){clearInterval(tick)},click(_,b){if(b.dataset.lo==null||lock)return;const q=qs[i];lock=true;const ok=+b.dataset.lo==q.a;
+  if(ok){tone(1);up++;b.classList.add('ok')}else{tone(0);miss++;b.classList.add('no');box.querySelector(`[data-lo="${q.a}"]`).classList.add('ok');$('lfb').innerHTML=`<div class="note">${q.e||''}</div>`}
+  setTimeout(()=>{lock=false;i++;if(i>=qs.length)return fin();draw()},ok?700:2600)}}};
 
 home();
 H&&H.sync('tv',KEY,s=>{Object.assign(S,s);if(!$('home').hidden)home()});
