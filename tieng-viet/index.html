@@ -1526,6 +1526,98 @@ GS.leo=()=>{const box=gShell('leo');const N=6;const pool=DE.map((x,i)=>i).filter
   if(ok){tone(1);up++;b.classList.add('ok')}else{tone(0);miss++;b.classList.add('no');box.querySelector(`[data-lo="${q.a}"]`).classList.add('ok');$('lfb').innerHTML=`<div class="note">${q.e||''}</div>`}
   setTimeout(()=>{lock=false;i++;if(i>=qs.length)return fin();draw()},ok?700:2600)}}};
 
+/* ===== BỔ SUNG 26/12: 6 đề luyện thêm cùng khung đề của cô + mở rộng ngân hàng câu cho các trạm ===== */
+const LUYENTHEM=[
+{ten:'Đôi bạn Thỏ và Sóc',text:`Thỏ và Sóc là đôi bạn thân. Một hôm, trời đổ mưa to. Nhà Sóc trên cây bị gió thổi bay mất mái lá. Sóc ướt sũng, run lập cập. Thỏ thấy vậy liền gọi: “Sóc ơi, sang nhà tớ trú mưa đi!”. Thỏ lấy khăn lau khô người cho Sóc và mời bạn ăn củ cà rốt thơm ngon.
+Hôm sau, trời tạnh. Thỏ cùng Sóc đi nhặt lá khô, cành cây về lợp lại mái nhà. Ngôi nhà mới của Sóc còn đẹp hơn trước. Sóc cảm động nói: “Cảm ơn Thỏ. Cậu đúng là người bạn tốt nhất của tớ!”`,
+qs:()=>[
+F('Vì sao Sóc bị ướt sũng?',['Vì Sóc đi chơi quên mang ô','Vì nhà Sóc bị gió thổi bay mất mái lá','Vì Sóc bị ngã xuống suối'],1,'“Nhà Sóc trên cây bị gió thổi bay mất mái lá. Sóc ướt sũng…”'),
+F('Thấy Sóc bị ướt, Thỏ đã làm gì?',['Gọi Sóc sang nhà mình trú mưa','Đóng cửa đi ngủ','Chạy đi gọi mẹ'],0,'“Sóc ơi, sang nhà tớ trú mưa đi!”'),
+F('Thỏ mời Sóc ăn gì?',['Hạt dẻ','Củ cà rốt','Bánh mì'],1,'“…mời bạn ăn củ cà rốt thơm ngon.”'),
+F('Hôm sau, hai bạn cùng làm gì?',['Cùng nhau đi học','Nhặt lá khô, cành cây về lợp lại mái nhà cho Sóc','Đi hái nấm trong rừng'],1,'“Thỏ cùng Sóc đi nhặt lá khô, cành cây về lợp lại mái nhà.”'),
+F('Câu chuyện nói về điều gì?',['Tình bạn thân thiết, biết giúp đỡ nhau lúc khó khăn','Một trận mưa to','Cách làm một ngôi nhà'],0,'Thỏ giúp Sóc khi Sóc gặp nạn, nên Sóc nói Thỏ là “người bạn tốt nhất”.'),
+F('Câu “Thỏ và Sóc là đôi bạn thân.” thuộc kiểu câu nào đã học?',KIEU,0,'Câu theo mẫu Ai là gì? → câu giới thiệu.'),
+F('Tìm từ ngữ chỉ đặc điểm trong câu: “Ngôi nhà mới của Sóc còn đẹp hơn trước.”',['mới, đẹp','ngôi nhà, Sóc','còn, hơn'],0,'“ngôi nhà, Sóc” là sự vật. Từ chỉ đặc điểm: mới, đẹp.'),
+O('Em đã từng giúp đỡ bạn bè việc gì? Viết 1–2 câu.','Hôm bạn Lan quên bút, em cho bạn mượn bút chì. Bạn cảm ơn em và em thấy rất vui.','Kể việc em giúp bạn, bạn thế nào, em thấy thế nào. Đầu câu viết hoa, cuối câu có dấu chấm.'),
+F('Dòng nào gồm các từ chỉ hoạt động?',['lau, nhặt, lợp','khăn, lá khô, mái nhà','ướt sũng, đẹp, thân'],0,'“khăn, lá khô, mái nhà” là sự vật; “ướt sũng, đẹp, thân” là đặc điểm.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Nhà Thỏ có cà rốt bắp cải su hào và rau xanh.',[4,6],'Ngăn cách các thứ được kể ra: cà rốt, bắp cải, su hào và rau xanh.')]},
+{ten:'Chợ hoa ngày Tết',text:`Gần Tết, mẹ đưa Hà đi chợ hoa. Chợ hoa đông vui, nhộn nhịp. Hoa đào hồng thắm, hoa mai vàng rực, quất trĩu quả vàng óng. Người mua, người bán cười nói rộn ràng.
+Mẹ chọn một cành đào nhiều nụ để cắm trong nhà. Hà xin mẹ mua thêm một chậu cúc nhỏ để tặng ông bà. Về nhà, Hà cùng mẹ lau dọn bàn thờ, cắm hoa, bày mâm ngũ quả. Ngôi nhà bỗng sáng bừng lên. Hà háo hức chờ đón năm mới.`,
+qs:()=>[
+F('Gần Tết, mẹ đưa Hà đi đâu?',['Đi chợ hoa','Đi công viên','Đi thăm bà'],0,'“Gần Tết, mẹ đưa Hà đi chợ hoa.”'),
+F('Chợ hoa được tả như thế nào?',['Vắng vẻ, yên tĩnh','Đông vui, nhộn nhịp','Nhỏ bé, buồn tẻ'],1,'“Chợ hoa đông vui, nhộn nhịp.”'),
+F('Hoa mai có màu gì?',['Hồng thắm','Trắng tinh','Vàng rực'],2,'“…hoa mai vàng rực…”'),
+F('Hà xin mẹ mua chậu cúc để làm gì?',['Để mang đi bán','Để tặng ông bà','Để chơi trò chơi'],1,'“…mua thêm một chậu cúc nhỏ để tặng ông bà.”'),
+F('Về nhà, Hà cùng mẹ làm những việc gì?',['Lau dọn bàn thờ, cắm hoa, bày mâm ngũ quả','Đi ngủ sớm','Xem ti vi'],0,'“Hà cùng mẹ lau dọn bàn thờ, cắm hoa, bày mâm ngũ quả.”'),
+F('Câu “Chợ hoa đông vui, nhộn nhịp.” thuộc kiểu câu nào đã học?',KIEU,2,'“đông vui, nhộn nhịp” cho biết chợ hoa thế nào → câu nêu đặc điểm.'),
+F('Dòng nào gồm các từ chỉ sự vật?',['hoa đào, quất, mâm ngũ quả','hoa đào, cười nói, vàng rực','chợ hoa, háo hức, lau dọn'],0,'“cười nói, lau dọn” là hoạt động; “vàng rực, háo hức” là đặc điểm.'),
+O('Viết một câu nêu việc em làm để giúp bố mẹ chuẩn bị đón Tết.','Em giúp mẹ lau cửa kính và cắm hoa đào.','Câu nêu hoạt động: Em làm gì? Ví dụ: dọn nhà, lau bàn ghế, gói bánh chưng…'),
+F('Từ nào tả màu của hoa đào trong bài?',['hồng thắm','vàng rực','trĩu quả'],0,'“Hoa đào hồng thắm”.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Chợ hoa có hoa đào hoa mai hoa cúc và cây quất.',[4,6],'Ngăn cách các loài hoa, cây được kể ra: hoa đào, hoa mai, hoa cúc và cây quất.')]},
+{ten:'Chú chó Vàng',text:`Nhà em có một chú chó tên là Vàng. Bộ lông của Vàng mượt như nhung, đôi tai lúc nào cũng vểnh lên nghe ngóng. Mỗi chiều, nghe tiếng xe của bố, Vàng chạy ra cổng, ngoe nguẩy đuôi mừng rỡ.
+Một đêm, có kẻ trộm lẻn vào vườn. Vàng sủa vang làm cả nhà thức giấc. Kẻ trộm sợ quá bỏ chạy. Sáng hôm sau, bố xoa đầu Vàng khen: “Vàng giỏi lắm!”. Em thưởng cho Vàng một khúc xương to. Em rất yêu quý chú chó nhỏ trung thành ấy.`,
+qs:()=>[
+F('Chú chó nhà em tên là gì?',['Mực','Vàng','Lu'],1,'“Nhà em có một chú chó tên là Vàng.”'),
+F('Bộ lông của Vàng như thế nào?',['Mượt như nhung','Xù như bông','Cứng như gai'],0,'“Bộ lông của Vàng mượt như nhung…”'),
+F('Mỗi chiều, nghe tiếng xe của bố, Vàng làm gì?',['Nằm ngủ trong ổ','Chạy ra cổng, ngoe nguẩy đuôi mừng rỡ','Sủa thật to'],1,'“Vàng chạy ra cổng, ngoe nguẩy đuôi mừng rỡ.”'),
+F('Khi có kẻ trộm lẻn vào vườn, Vàng đã làm gì?',['Sủa vang làm cả nhà thức giấc','Trốn vào gầm giường','Chạy ra ngoài đường'],0,'“Vàng sủa vang làm cả nhà thức giấc.”'),
+F('Từ nào nói đúng về chú chó Vàng?',['trung thành','lười biếng','nhút nhát'],0,'“Em rất yêu quý chú chó nhỏ trung thành ấy.”'),
+F('Câu “Vàng sủa vang làm cả nhà thức giấc.” thuộc kiểu câu nào?',KIEU,1,'Câu cho biết Vàng làm gì → câu nêu hoạt động.'),
+F('Từ chỉ đặc điểm trong câu “Bộ lông của Vàng mượt như nhung.” là từ nào?',['bộ lông','mượt','nhung'],1,'“bộ lông, nhung” là sự vật. Từ chỉ đặc điểm: mượt.'),
+O('Viết một câu nêu đặc điểm của một con vật nuôi trong nhà em.','Chú mèo nhà em có bộ lông trắng muốt và đôi mắt xanh biếc.','Câu nêu đặc điểm cho biết con vật trông thế nào: lông mượt, mắt tròn, nhanh nhẹn…'),
+F('Dòng nào gồm các từ chỉ hoạt động?',['sủa, chạy, xoa','lông, tai, đuôi','mượt, to, giỏi'],0,'“lông, tai, đuôi” là sự vật; “mượt, to, giỏi” là đặc điểm.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Vàng biết trông nhà đón bố và chơi với em.',[3],'Ngăn cách các việc Vàng làm: trông nhà, đón bố và chơi với em.')]},
+{ten:'Ngày khai giảng',text:`Hôm nay là ngày khai giảng. Mai mặc chiếc áo trắng tinh, đeo chiếc cặp mới, theo mẹ đến trường. Sân trường rộn rã tiếng cười nói. Cờ đỏ, hoa tươi rực rỡ khắp nơi.
+Mai gặp lại các bạn sau ba tháng hè. Bạn nào cũng cao lớn hơn. Cô giáo của lớp 2B có giọng nói nhẹ nhàng, ấm áp. Cô dặn: “Năm nay các em đã là anh chị lớp Hai, các em hãy chăm ngoan và giúp đỡ các em lớp Một nhé!”. Mai thầm hứa sẽ học thật giỏi để cô và bố mẹ vui lòng.`,
+qs:()=>[
+F('Hôm nay là ngày gì?',['Ngày khai giảng','Ngày Tết','Ngày sinh nhật của Mai'],0,'“Hôm nay là ngày khai giảng.”'),
+F('Mai mặc gì đến trường?',['Áo khoác len','Chiếc áo trắng tinh','Váy hoa'],1,'“Mai mặc chiếc áo trắng tinh…”'),
+F('Sân trường hôm nay thế nào?',['Vắng lặng','Rộn rã tiếng cười nói, cờ hoa rực rỡ','Lạnh lẽo'],1,'“Sân trường rộn rã tiếng cười nói. Cờ đỏ, hoa tươi rực rỡ khắp nơi.”'),
+F('Cô giáo dặn các bạn lớp 2B điều gì?',['Chăm ngoan và giúp đỡ các em lớp Một','Về nhà thật sớm','Mua thật nhiều sách mới'],0,'“…các em hãy chăm ngoan và giúp đỡ các em lớp Một nhé!”'),
+F('Mai thầm hứa điều gì?',['Sẽ đi chơi nhiều hơn','Sẽ học thật giỏi để cô và bố mẹ vui lòng','Sẽ ngủ dậy muộn hơn'],1,'“Mai thầm hứa sẽ học thật giỏi để cô và bố mẹ vui lòng.”'),
+F('Câu “Mai là học sinh lớp 2B.” thuộc kiểu câu nào đã học?',KIEU,0,'Câu theo mẫu Ai là gì? → câu giới thiệu.'),
+F('Những từ nào tả giọng nói của cô giáo?',['nhẹ nhàng, ấm áp','rộn rã, rực rỡ','cao lớn, trắng tinh'],0,'“Cô giáo… có giọng nói nhẹ nhàng, ấm áp.”'),
+O('Viết một câu giới thiệu về cô giáo (hoặc thầy giáo) của em.','Cô Lan là cô giáo chủ nhiệm lớp em.','Câu giới thiệu theo mẫu: Ai là gì?'),
+F('Câu nào dưới đây là câu nêu hoạt động?',['Sân trường rộn rã.','Mai theo mẹ đến trường.','Mai là học sinh lớp 2B.'],1,'“theo mẹ đến trường” cho biết Mai làm gì → câu nêu hoạt động.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Mai mang cặp sách hộp bút thước kẻ và vở mới.',[3,5],'Ngăn cách các đồ dùng: cặp sách, hộp bút, thước kẻ và vở mới.')]},
+{ten:'Bữa cơm gia đình',text:`Tối nào, cả nhà Hùng cũng quây quần bên mâm cơm. Bố nấu canh cua, mẹ rán cá, còn Hùng nhặt rau và xếp bát đũa. Em gái Hùng mới ba tuổi cũng lon ton mang thìa ra bàn.
+Trong bữa cơm, ông kể chuyện ngày xưa, bà gắp thức ăn cho các cháu. Bố hỏi Hùng chuyện học hành ở lớp. Hùng khoe hôm nay em được cô khen viết chữ đẹp. Cả nhà cười vui vẻ. Hùng thấy bữa cơm gia đình thật ấm áp.`,
+qs:()=>[
+F('Bố Hùng nấu món gì?',['Canh cua','Cá rán','Thịt kho'],0,'“Bố nấu canh cua, mẹ rán cá…”'),
+F('Hùng giúp bố mẹ làm gì?',['Rửa bát','Nhặt rau và xếp bát đũa','Quét nhà'],1,'“…còn Hùng nhặt rau và xếp bát đũa.”'),
+F('Em gái Hùng mấy tuổi?',['Hai tuổi','Ba tuổi','Năm tuổi'],1,'“Em gái Hùng mới ba tuổi…”'),
+F('Trong bữa cơm, ông làm gì?',['Kể chuyện ngày xưa','Đọc báo','Xem ti vi'],0,'“…ông kể chuyện ngày xưa…”'),
+F('Hôm nay Hùng được cô khen điều gì?',['Hát hay','Viết chữ đẹp','Chạy nhanh'],1,'“Hùng khoe hôm nay em được cô khen viết chữ đẹp.”'),
+F('Câu “Bà gắp thức ăn cho các cháu.” thuộc kiểu câu nào?',KIEU,1,'Câu cho biết bà làm gì → câu nêu hoạt động.'),
+F('Từ chỉ đặc điểm trong câu “Hùng thấy bữa cơm gia đình thật ấm áp.” là từ nào?',['bữa cơm','ấm áp','thấy'],1,'“bữa cơm” là sự vật, “thấy” là hoạt động. Từ chỉ đặc điểm: ấm áp.'),
+O('Viết 1–2 câu kể về một việc em làm giúp bố mẹ trong bữa cơm.','Em lấy bát đũa và mời cả nhà ăn cơm. Ăn xong, em giúp mẹ cất bát.','Đầu câu viết hoa, cuối câu có dấu chấm.'),
+F('Dòng nào gồm các từ chỉ người trong gia đình?',['ông, bà, bố, mẹ','ông, bạn, cô giáo','bố, bác sĩ, em gái'],0,'“bạn, cô giáo, bác sĩ” không phải người trong gia đình.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Cả nhà Hùng gồm ông bà bố mẹ Hùng và em gái.',[4,5,6,7],'Ngăn cách những người được kể ra: ông, bà, bố, mẹ, Hùng và em gái.')]},
+{ten:'Hạt đậu nhỏ',text:`Cô giáo phát cho mỗi bạn một hạt đậu. Cô dặn: “Các em mang về gieo vào cốc đất, tưới nước mỗi ngày và quan sát nhé.” Về nhà, Bin gieo hạt đậu vào chiếc cốc nhựa, đặt bên cửa sổ đầy nắng. Sáng nào Bin cũng tưới cho cây một chút nước.
+Ba ngày sau, hạt đậu nứt vỏ, nhú ra một cái mầm trắng nhỏ xíu. Một tuần sau, cây đậu đã có hai chiếc lá xanh non. Bin vẽ cây đậu vào vở và ghi lại từng ngày. Đến lớp, Bin khoe với cô và các bạn. Cô khen Bin chăm chỉ và biết quan sát.`,
+qs:()=>[
+F('Cô giáo phát cho mỗi bạn cái gì?',['Một hạt đậu','Một cây hoa','Một quyển vở'],0,'“Cô giáo phát cho mỗi bạn một hạt đậu.”'),
+F('Bin đặt cốc đất ở đâu?',['Trong tủ','Bên cửa sổ đầy nắng','Dưới gầm bàn'],1,'“…đặt bên cửa sổ đầy nắng.”'),
+F('Ba ngày sau, hạt đậu thế nào?',['Đã ra hoa','Nứt vỏ, nhú ra một cái mầm trắng nhỏ xíu','Đã có hai chiếc lá'],1,'“Ba ngày sau, hạt đậu nứt vỏ, nhú ra một cái mầm trắng nhỏ xíu.”'),
+F('Bin theo dõi cây đậu lớn lên bằng cách nào?',['Kể cho mẹ nghe','Vẽ cây đậu vào vở và ghi lại từng ngày','Chụp ảnh'],1,'“Bin vẽ cây đậu vào vở và ghi lại từng ngày.”'),
+F('Cô khen Bin điều gì?',['Chăm chỉ và biết quan sát','Hát hay','Chạy nhanh'],0,'“Cô khen Bin chăm chỉ và biết quan sát.”'),
+F('Câu “Mầm đậu trắng và nhỏ xíu.” thuộc kiểu câu nào?',KIEU,2,'“trắng, nhỏ xíu” cho biết mầm đậu thế nào → câu nêu đặc điểm.'),
+F('Dòng nào gồm các từ chỉ đặc điểm?',['trắng, nhỏ xíu, xanh non','hạt đậu, tưới, xanh non','gieo, nứt, nhú'],0,'“hạt đậu” là sự vật; “tưới, gieo, nứt, nhú” là hoạt động.'),
+O('Viết một câu nêu hoạt động em làm để chăm sóc cây.','Em tưới nước cho cây hoa mỗi buổi sáng.','Câu nêu hoạt động: Em làm gì?'),
+F('Đâu là các từ chỉ sự vật?',['hạt đậu, cốc nhựa, cửa sổ','hạt đậu, tưới, nắng','gieo, cửa sổ, vở'],0,'“tưới, gieo” là hoạt động. Dòng A toàn từ chỉ sự vật.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp trong câu sau:','Cây cần có đất nước và ánh nắng.',[3],'Ngăn cách các thứ cây cần: đất, nước và ánh nắng.')]}];
+LUYENTHEM.forEach((p,i)=>DE.push({n:`Đề luyện thêm ${i+1}`,...p}));
+
+/* mở rộng ngân hàng câu: các trạm luyện và trò chơi tự dùng thêm */
+CB.gt.push(['Bác sĩ','là người chữa bệnh cho mọi người','Ai'],['Thước kẻ','là đồ dùng để kẻ đường thẳng','Cái gì'],['Con trâu','là bạn của nhà nông','Con gì'],['Bà ngoại','là người kể chuyện hay nhất nhà em','Ai'],['Ông em','là bộ đội đã nghỉ hưu','Ai'],['Kéo co','là trò chơi cần sức mạnh của cả đội','Cái gì']);
+CB.hd.push(['Mẹ','nấu cơm cho cả nhà','Ai'],['Chú mèo','rình bắt chuột','Con gì'],['Ông','tưới cây cảnh','Ai'],['Các bạn nữ','chơi nhảy dây','Ai'],['Chú bướm','bay lượn trên khóm hoa','Con gì'],['Em','gấp quần áo giúp mẹ','Ai']);
+CB.dd.push(['Bộ lông chú thỏ','trắng muốt','Cái gì'],['Bà ngoại','rất hiền','Ai'],['Lớp học của em','sáng sủa và sạch sẽ','Cái gì'],['Con đường làng','nhỏ và quanh co','Cái gì'],['Chú voi','to và khỏe','Con gì'],['Quả cam','tròn và vàng óng','Cái gì']);
+DC1.push(['Hôm nay bạn có đi học không{0}','?'],['Ôi, chiếc áo mới đẹp quá{0}','!'],['Em giúp mẹ tưới cây{0}','.'],['Ai là lớp trưởng lớp bạn{0}','?'],['Chà, con diều bay cao quá{0}','!'],['Bố em là kĩ sư{0}','.'],['Vì sao bạn đến muộn{0}','?'],['Ôi, trời mưa to quá{0}','!'],['Bạn thích con vật nào nhất{0}','?'],['Chiều nay em đi đá bóng{0}','.']);
+LOI.push(['Bà kể chuyện cổ tích cho em nghe.','kể','cể'],['Em ngồi ngay ngắn trong lớp.','ngồi','nghồi'],['Mẹ nghỉ làm để chăm em.','nghỉ','ngỉ'],['Chú gấu ăn mật ong.','gấu','ghấu'],['Cô giáo khen em chăm chỉ.','chăm','trăm'],['Hoa sen nở trong hồ.','sen','xen'],['Bé lon ton chạy ra sân.','lon','non'],['Bố mua cho em chiếc xe đạp.','xe','se'],['Em gái em rất ngoan.','gái','ghái'],['Ông trồng cây cam ngoài vườn.','trồng','chồng']);
+HOA.push('^tết này, cả nhà em về quê ở ^nam ^định.','^chú chó nhà em tên là ^vàng.','^bạn ^mai và bạn ^hà ngồi cùng bàn.','^em yêu thủ đô ^hà ^nội.','^cô giáo ^lan dạy em môn ^toán.','^thỏ và ^sóc là đôi bạn thân.');
+TAGS.push('Bố:sv nấu:hd canh_cua:sv rất:x ngon:dd.','Chú_chó:sv sủa:hd ngoài:x cổng:sv.','Hoa_mai:sv nở:hd vàng_rực:dd trong:x vườn:sv.','Em:sv gấp:hd quần_áo:sv gọn_gàng:dd.','Cô_giáo:sv có:x giọng_nói:sv ấm_áp:dd.','Bạn_Lan:sv đọc:hd truyện:sv cho:x em:sv nghe:hd.','Mầm_đậu:sv trắng:dd và:x nhỏ_xíu:dd.','Các_bạn:sv chơi:hd kéo_co:sv vui_vẻ:dd.');
+DDM.push(['quả cam','tròn và vàng óng'],['bộ lông chú mèo','mượt như nhung'],['giọng nói của cô','nhẹ nhàng, ấm áp'],['chợ hoa ngày Tết','đông vui, nhộn nhịp']);
+
 home();
 H&&H.sync('tv',KEY,s=>{Object.assign(S,s);if(!$('home').hidden)home()});
 </script>
