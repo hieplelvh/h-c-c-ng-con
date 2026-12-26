@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teacher phát âm</title>
-<meta name="claude:search" content="Dashboard học phát âm tiếng Anh cho người Việt: chuỗi ngày học, số từ đã thuộc, tiến độ từng bài, biểu đồ lượt luyện 7 ngày và bộ luyện hôm nay, cùng 5 trò chơi: nghe chọn hình, cặp âm dễ nhầm, đuôi -s/-ed, tìm trọng âm, nghe và viết. Bấm từ hoặc câu để nghe đọc mẫu, đánh dấu từ đã thuộc. Gồm âm cuối, trọng âm, nối âm, âm th, âm sh/ch.">
+<meta name="claude:search" content="Dashboard học phát âm tiếng Anh cho người Việt: chuỗi ngày học, số từ đã thuộc, tiến độ từng bài, biểu đồ lượt luyện 7 ngày và bộ luyện hôm nay, cùng 5 trò chơi: nghe chọn hình, cặp âm dễ nhầm, đuôi -s/-ed, tìm trọng âm, nghe và viết. Bấm từ hoặc câu để nghe đọc mẫu, đánh dấu từ đã thuộc. Gồm âm cuối, trọng âm, nối âm, âm th, âm sh/ch. Có lối vào mục luyện tập bài Scots cho con.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0d);--ink:light-dark(#111,#f2f2f2);--mint:light-dark(#b8f5d0,#1f5a3a);--line:light-dark(#ddd,#333);--mute:light-dark(#555,#aaa);--card:light-dark(#f6f6f6,#181818)}
@@ -34,6 +34,7 @@ p{margin:6px 0;max-width:70ch}
 .ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 select,input[type=range]{font:inherit;font-size:16px;min-height:44px}
 select{padding:6px 10px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);max-width:100%}
+.scots{display:flex;align-items:center;gap:12px;background:#0b7f78;color:#fff;text-decoration:none;border-radius:14px;padding:16px 18px;margin-top:20px}.scots span{flex:1}.scots b{display:block;font:700 26px/1.15 "Space Grotesk",sans-serif;margin-bottom:4px}.scots img{width:72px;flex:none}.scots:focus-visible{outline:3px solid var(--ink);outline-offset:2px}@media(max-width:560px){.scots img+img{display:none}}
 .nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
 .nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:8px;align-items:center}
 .nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:20px;border:1px solid var(--line);font-weight:600;font-size:14px}
@@ -76,8 +77,9 @@ footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 <p>Bấm vào từ hay câu để nghe đọc mẫu, đọc to theo, rồi bấm ✓ khi đã đọc chuẩn.</p>
 <div class="stats" id="stats"></div>
 </div></header>
-<nav class="nav"><div class="w"><a href="#hom-nay">Hôm nay</a><a href="#tro-choi">Trò chơi</a><a href="#bai-1">Âm cuối</a><a href="#bai-2">Trọng âm, nối âm</a><a href="#bai-3">Âm th</a><a href="#bai-4">Âm sh, ch</a></div></nav>
+<nav class="nav"><div class="w"><a href="scots/">Bài Scots</a><a href="#hom-nay">Hôm nay</a><a href="#tro-choi">Trò chơi</a><a href="#bai-1">Âm cuối</a><a href="#bai-2">Trọng âm, nối âm</a><a href="#bai-3">Âm th</a><a href="#bai-4">Âm sh, ch</a></div></nav>
 <main class="w">
+<a class="scots" href="scots/"><span><b>Luyện tập bài Scots</b>Bài của con ở trung tâm, mới nhất: Pocket Money. Từ vựng có hình, luyện âm, truyện ngắn và 8 trò chơi.</span><img src="scots/hinh/candy.svg" alt=""><img src="scots/hinh/purse.svg" alt=""></a>
 <div class="grid">
 <section class="box" id="hom-nay"><h2>Luyện hôm nay</h2><p class="tip">5 từ chưa thuộc và 1 câu. Nghe, đọc theo 3 lần, rồi bấm ✓.</p><div id="today"></div><button class="btn alt" id="shuf" type="button">Đổi bộ khác</button></section>
 <div>

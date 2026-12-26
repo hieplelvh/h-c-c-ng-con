@@ -1,6 +1,6 @@
 # Học cùng Con – Ôn thi học kì 1 lớp 2
 
-Trang chủ (`index.html`) để chọn môn. Mỗi môn nằm trong một thư mục riêng: `toan/`, `tieng-viet/`, `am-nhac/`, `tieng-anh/`.
+Trang chủ (`index.html`) để chọn môn. Mỗi môn nằm trong một thư mục riêng: `toan/`, `tieng-viet/`, `am-nhac/`.
 
 ## Toán
 
@@ -14,7 +14,7 @@ Chỉ cần mở trang bằng trình duyệt, không cần cài đặt.
 
 ## Tiếng Anh
 
-Trang ôn theo từng bài (`tieng-anh/`). Thêm bài mới bằng cách thêm một khối vào đầu mảng trong `tieng-anh/bai-hoc.js`, trang tự tạo thẻ từ, trò chơi và bài ôn.
+Trang tiếng Anh ở `phat-am/`, mục luyện tập bài Scots ở `phat-am/scots/` (không có thẻ ở trang chủ). Thêm bài mới bằng cách thêm một khối vào đầu mảng trong `phat-am/scots/bai-hoc.js`, trang tự tạo thẻ từ, trò chơi và bài ôn.
 
 ## Tài khoản phụ huynh và báo cáo
 

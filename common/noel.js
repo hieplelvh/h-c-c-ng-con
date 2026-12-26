@@ -9,7 +9,7 @@
   const root = document.documentElement;
   root.classList.add('noel');
 
-  const PAGE = /\/toan\//.test(location.pathname) ? 'toan' : /\/tieng-viet\//.test(location.pathname) ? 'tv' : /\/am-nhac\//.test(location.pathname) ? 'an' : /\/tieng-anh\//.test(location.pathname) ? 'ta' : 'home';
+  const PAGE = /\/toan\//.test(location.pathname) ? 'toan' : /\/tieng-viet\//.test(location.pathname) ? 'tv' : /\/am-nhac\//.test(location.pathname) ? 'an' : /\/scots\//.test(location.pathname) ? 'ta' : 'home';
 
   /* ---------- lời chúc ---------- */
   const WISH = {
