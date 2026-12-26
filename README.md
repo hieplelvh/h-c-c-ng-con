@@ -1,6 +1,6 @@
 # Học cùng Con – Ôn thi học kì 1 lớp 2
 
-Trang chủ (`index.html`) để chọn môn. Mỗi môn nằm trong một thư mục riêng: `toan/`, `tieng-viet/`.
+Trang chủ (`index.html`) để chọn môn. Mỗi môn nằm trong một thư mục riêng: `toan/`, `tieng-viet/`, `am-nhac/`, `tieng-anh/`.
 
 ## Toán
 
@@ -11,6 +11,10 @@ Trò chơi ôn thi cuối học kì 1 môn Toán lớp 2 (sách Kết nối tri 
 - 5 trò chơi: bắn bóng bay, lật thẻ ghép đôi, đua xe tính nhẩm, ếch nhảy tia số, vặn kim đồng hồ
 
 Chỉ cần mở trang bằng trình duyệt, không cần cài đặt.
+
+## Tiếng Anh
+
+Trang ôn theo từng bài (`tieng-anh/`). Thêm bài mới bằng cách thêm một khối vào đầu mảng trong `tieng-anh/bai-hoc.js`, trang tự tạo thẻ từ, trò chơi và bài ôn.
 
 ## Tài khoản phụ huynh và báo cáo
 

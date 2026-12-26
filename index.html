@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Học cùng Con – Ôn thi lớp 2</title>
-<meta name="claude:search" content="Trang chủ ôn thi cuối học kì 1 lớp 2: chọn môn Toán, Tiếng Việt hoặc Âm nhạc để vào trò chơi ôn tập. Thẻ môn học lớn màu vàng, xanh, đỏ, có lịch thi.">
+<meta name="claude:search" content="Trang chủ ôn thi cuối học kì 1 lớp 2: chọn môn Toán, Tiếng Việt, Âm nhạc hoặc Tiếng Anh để vào trò chơi ôn tập. Thẻ môn học lớn màu vàng, xanh, đỏ, có lịch thi.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff8e1,#121a3a);--band:light-dark(#ffcf33,#1d2a5c);--ink:light-dark(#1b2250,#f3f1e6);--card:light-dark(#fff,#1b2550);--line:light-dark(#e6dcc0,#33406f);--mut:light-dark(#5b6283,#b3b8d4)}
@@ -18,7 +18,7 @@ main{padding:22px 16px 60px}
 a.sub,div.sub{display:flex;gap:16px;align-items:center;padding:20px;border-radius:24px;color:#fff;text-decoration:none;min-height:140px}
 .sub b{font-size:30px;line-height:1.1;display:block}.sub span{font-size:16px;opacity:.95}
 .sub svg{flex:none}
-.t{background:#2350d8}.v{background:#ff5a4e}.m{background:#7b4ddb}.soon{opacity:.6}
+.t{background:#2350d8}.v{background:#ff5a4e}.m{background:#7b4ddb}.e{background:#0b7f78}.soon{opacity:.6}
 a.sub:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 h2{font-size:26px;margin:28px 0 10px}
 table{border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;width:100%}
@@ -65,14 +65,16 @@ details summary{cursor:pointer;font-weight:700;margin-top:12px}
 <script>
 {
 const IC={
+ta:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="60" height="60" rx="16" fill="#fff"/><path d="M17 50l9-28 9 28M20 41h12" stroke="#0b7f78" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 22v28M43 22h6a6.500 6.500 0 0 1 0 13h-6M43 35h8a7.500 7.500 0 0 1 0 15h-8" stroke="#1b2250" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>',
 toan:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="60" height="60" rx="16" fill="#fff"/><path d="M22 26h14M29 19v14M40 26h12M22 48h12M44 44l8 8M52 44l-8 8" stroke="#2350d8" stroke-width="5" stroke-linecap="round"/></svg>',
 an:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="60" height="60" rx="16" fill="#fff"/><path d="M30 48V22l20-5v26" fill="none" stroke="#7b4ddb" stroke-width="5" stroke-linejoin="round"/><circle cx="25" cy="49" r="7" fill="#7b4ddb"/><circle cx="45" cy="44" r="7" fill="#7b4ddb"/></svg>',
 tv:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="60" height="60" rx="16" fill="#fff"/><path d="M18 52l12-32 12 32M22 42h16" stroke="#ff5a4e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 30h10M46 40h10M46 50h10" stroke="#1b2250" stroke-width="4" stroke-linecap="round"/></svg>'};
 const SUBS=[
 {id:'toan',name:'Toán',href:'toan/',cls:'t',d:'8 trạm luyện, thi thử 40 phút, 5 đề của cô, 24 đề luyện và 8 trò chơi'},
 {id:'tv',name:'Tiếng Việt',href:'tieng-viet/',cls:'v',d:'Đọc hiểu, luyện từ và câu, chính tả'},
-{id:'an',name:'Âm nhạc',href:'am-nhac/',cls:'m',d:'Hát theo 2 bài hát, gõ đệm, bài đọc nhạc số 2'}];
-const TOPIC={an:{loi1:'Lời ca: Học sinh lớp Hai chăm ngoan',loi2:'Lời ca: Chú chim nhỏ dễ thương',hieu:'Hiểu bài hát',tt:'Tiết tấu bài đọc nhạc số 2',nghe:'Nghe nhạc đoán bài',cao:'Cao độ Đô – La',tay:'Ký hiệu bàn tay',thi:'Kiểm tra thử',xep:'Xếp câu hát',go:'Gõ đệm'},tv:{doc:'Đọc hiểu',sgk:'Bài đọc SGK',tu:'Từ chỉ sự vật, hoạt động, đặc điểm',cau:'Kiểu câu',von:'Vốn từ',dau:'Dấu câu',phay:'Dấu phẩy',ct:'Chính tả',dien:'Điền từ vào đoạn văn',nv:'Nghe – viết',on:'Ôn câu sai',hoa:'Viết hoa và sửa lỗi sai',mix:'Thử thách nhiều dạng'},toan:{so:'Số và tia số',bang:'Bảng cộng, trừ qua 10',tinh:'Cộng trừ có nhớ',tp:'Tên gọi trong phép tính',lv:'Toán có lời văn',dl:'Ki-lô-gam và lít',hinh:'Hình phẳng',gio:'Đồng hồ và lịch',khac:'Câu khác'}};
+{id:'an',name:'Âm nhạc',href:'am-nhac/',cls:'m',d:'Hát theo 2 bài hát, gõ đệm, bài đọc nhạc số 2'},
+{id:'ta',name:'Tiếng Anh',href:'tieng-anh/',cls:'e',d:'Luyện tập bài Scots: từ vựng có hình, luyện âm, đọc câu, truyện ngắn và 8 trò chơi'}];
+const TOPIC={ta:{e_nghe:'Nghe hiểu',e_tu:'Từ vựng',e_am:'Phát âm: phân biệt âm',e_cau:'Xếp câu',e_doc:'Đọc truyện'},an:{loi1:'Lời ca: Học sinh lớp Hai chăm ngoan',loi2:'Lời ca: Chú chim nhỏ dễ thương',hieu:'Hiểu bài hát',tt:'Tiết tấu bài đọc nhạc số 2',nghe:'Nghe nhạc đoán bài',cao:'Cao độ Đô – La',tay:'Ký hiệu bàn tay',thi:'Kiểm tra thử',xep:'Xếp câu hát',go:'Gõ đệm'},tv:{doc:'Đọc hiểu',sgk:'Bài đọc SGK',tu:'Từ chỉ sự vật, hoạt động, đặc điểm',cau:'Kiểu câu',von:'Vốn từ',dau:'Dấu câu',phay:'Dấu phẩy',ct:'Chính tả',dien:'Điền từ vào đoạn văn',nv:'Nghe – viết',on:'Ôn câu sai',hoa:'Viết hoa và sửa lỗi sai',mix:'Thử thách nhiều dạng'},toan:{so:'Số và tia số',bang:'Bảng cộng, trừ qua 10',tinh:'Cộng trừ có nhớ',tp:'Tên gọi trong phép tính',lv:'Toán có lời văn',dl:'Ki-lô-gam và lít',hinh:'Hình phẳng',gio:'Đồng hồ và lịch',khac:'Câu khác'}};
 const $=i=>document.getElementById(i),E=HCC.esc;
 let ui={step:'email',email:'',msg:'',busy:false,edit:null};
 function subs(){const c=HCC.child();
@@ -101,7 +103,7 @@ async function report(){const c=HCC.child();if(!c){$('rep').hidden=true;return}
   const pct=s.total?Math.round(s.right/s.total*100):0;
   let h=`<p>Con đã luyện <b>${Math.max(1,Math.round(s.secs/60))} phút</b>, ${s.sessions} lượt, làm <b>${s.total} câu</b>, đúng <b>${s.right} câu (${pct}%)</b>.</p>`;
   const ks=Object.keys(s.topics).filter(k=>s.topics[k].n).sort((a,b)=>s.topics[a].c/s.topics[a].n-s.topics[b].c/s.topics[b].n);
-  if(ks.length)h+='<div class="rep">'+ks.map(k=>{const[sub,tp]=k.split(':'),t=s.topics[k],p=Math.round(t.c/t.n*100),col=p>=80?'#18a058':p>=60?'#e09a00':'#e0453a';return `<div class="tp"><span>${E(TOPIC[sub]?.[tp]||tp)}<small class="note"> · ${({tv:'Tiếng Việt',an:'Âm nhạc'})[sub]||'Toán'}</small></span><i><b style="width:${p}%;background:${col}"></b></i><span>${p}%</span></div>`}).join('')+'</div>';
+  if(ks.length)h+='<div class="rep">'+ks.map(k=>{const[sub,tp]=k.split(':'),t=s.topics[k],p=Math.round(t.c/t.n*100),col=p>=80?'#18a058':p>=60?'#e09a00':'#e0453a';return `<div class="tp"><span>${E(TOPIC[sub]?.[tp]||tp)}<small class="note"> · ${({tv:'Tiếng Việt',an:'Âm nhạc',ta:'Tiếng Anh'})[sub]||'Toán'}</small></span><i><b style="width:${p}%;background:${col}"></b></i><span>${p}%</span></div>`}).join('')+'</div>';
   const weak=ks.filter(k=>s.topics[k].n>=3&&s.topics[k].c/s.topics[k].n<.7).slice(0,3);
   if(weak.length)h+=`<p class="weak">Con cần luyện thêm: <b>${weak.map(k=>E(TOPIC[k.split(':')[0]]?.[k.split(':')[1]]||k)).join(', ')}</b>. Vào môn học, bấm “Luyện phần con còn yếu” để game tự chọn bài phù hợp.</p>`;
   if(s.exams.length)h+=`<p>Thi thử: ${s.exams.slice(-5).map(e=>E(e.label)+' <b>'+String(e.score).replace('.',',')+'</b>').join(' · ')}</p>`;
