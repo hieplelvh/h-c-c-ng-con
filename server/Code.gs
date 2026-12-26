@@ -31,6 +31,7 @@ const TOPICS = {
     tt: 'Tiết tấu bài đọc nhạc số 2', nghe: 'Nghe nhạc đoán bài', cao: 'Cao độ Đô – La', tay: 'Ký hiệu bàn tay',
     thi: 'Kiểm tra thử', xep: 'Xếp câu hát', go: 'Gõ đệm'
   },
+  ta: { e_nghe: 'Nghe hiểu', e_tu: 'Từ vựng', e_am: 'Phát âm: phân biệt âm', e_cau: 'Xếp câu', e_doc: 'Đọc truyện' },
   toan: {
     so: 'Số và tia số', bang: 'Bảng cộng, trừ qua 10', tinh: 'Cộng trừ có nhớ trong phạm vi 100',
     tp: 'Tên gọi trong phép tính', lv: 'Toán có lời văn', dl: 'Ki-lô-gam và lít',
@@ -56,7 +57,7 @@ const TIPS = {
   nv: 'Đọc chậm cho con nghe – viết khoảng 40 chữ trong 15–20 phút.',
   khac: 'Cho con làm lại các câu sai trong mục "Ôn lại câu sai".'
 };
-const SUBJECT_NAME = { toan: 'Toán', tv: 'Tiếng Việt', an: 'Âm nhạc' };
+const SUBJECT_NAME = { toan: 'Toán', tv: 'Tiếng Việt', an: 'Âm nhạc', ta: 'Tiếng Anh' };
 
 /* ===================== HTTP ===================== */
 

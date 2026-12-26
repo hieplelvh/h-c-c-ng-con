@@ -9,7 +9,7 @@
   const root = document.documentElement;
   root.classList.add('noel');
 
-  const PAGE = /\/toan\//.test(location.pathname) ? 'toan' : /\/tieng-viet\//.test(location.pathname) ? 'tv' : /\/am-nhac\//.test(location.pathname) ? 'an' : 'home';
+  const PAGE = /\/toan\//.test(location.pathname) ? 'toan' : /\/tieng-viet\//.test(location.pathname) ? 'tv' : /\/am-nhac\//.test(location.pathname) ? 'an' : /\/scots\//.test(location.pathname) ? 'ta' : 'home';
 
   /* ---------- lời chúc ---------- */
   const WISH = {
@@ -54,6 +54,10 @@
     an: [
       'Leng keng, leng keng! Ông chúc {ten} hát thật hay và gõ đệm thật đều!',
       'Tuần lộc của ông đang nhún nhảy chờ {ten} hát đấy. Chúc con học nhạc thật vui!'
+    ],
+    ta: [
+      'Hello {ten}! Ông chúc con nói tiếng Anh thật to, thật rõ và thật tự tin!',
+      'Ho ho ho! Mỗi ngày {ten} nhớ thêm vài từ mới là ông vui lắm!'
     ]
   };
   const RESULT = {
@@ -66,7 +70,7 @@
 
   function wishes() {
     const w = M === 1 || D === 31 ? WISH.namMoi : D < 24 ? WISH.truoc : D === 24 ? WISH.dem24 : D === 25 ? WISH.ngay25 : WISH.sau;
-    const own = WISH[PAGE] || [], thi = M === 12 && D <= 30 && PAGE !== 'an' ? WISH.thi : [];
+    const own = WISH[PAGE] || [], thi = M === 12 && D <= 30 && PAGE !== 'an' && PAGE !== 'ta' ? WISH.thi : [];
     // câu đầu luôn là lời chúc theo ngày, các câu sau xen kẽ
     const out = [], n = Math.max(w.length, own.length, thi.length);
     for (let i = 0; i < n; i++) [w, own, thi].forEach(a => a[i] && out.push(a[i]));

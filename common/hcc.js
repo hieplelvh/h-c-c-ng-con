@@ -12,7 +12,7 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
     del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  const SUBJECT_KEYS = { toan: 'toan2-hk1', tv: 'tv2-hk1', an: 'an2-hk1' };
+  const SUBJECT_KEYS = { toan: 'toan2-hk1', tv: 'tv2-hk1', an: 'an2-hk1', ta: 'ta2' };
 
   async function api(a, data, opt) {
     if (!API) throw new Error('Chưa cài máy chủ');
