@@ -44,6 +44,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .say{border:0;background:none;padding:8px 12px;min-height:44px;text-align:left}
 .say:hover,.say.on{background:var(--mint)}
 .say small{display:block;color:var(--mute);font-size:13px}
+.pic{display:block;font-size:38px;line-height:1.1;margin-bottom:2px}
+.words .say{text-align:center;min-width:7.5em}
 .tick{border:0;border-left:1px solid var(--line);background:none;min-width:44px;font-size:18px}
 .sent .it{margin:8px 0}.sent .say{flex:1;font-size:18px}
 .sent b{text-decoration:underline;text-decoration-thickness:2px}
@@ -103,6 +105,7 @@ tip:'Soi gương: phải thấy đầu lưỡi thò ra một chút khi đọc th
 {h:'Cặp dễ nhầm',w:[['see','/s/'],['she','/ʃ/'],['sip','/s/'],['ship','/ʃ/'],['share','/ʃ/'],['chair','/tʃ/']]}],
 s:['<b>She</b> <b>sells</b> <b>shoes</b> at the <b>shop</b>.','My <b>teacher</b> <b>checks</b> my <b>English</b> after <b>lunch</b>.','<b>Wash</b> your <b>hands</b> before you <b>eat</b>.'],
 tip:'Đọc /ʃ/ môi chu tròn ra trước, đọc /s/ môi dẹt, cười nhẹ.'}];
+const P={"cats": ["🐱", "con mèo"], "books": ["📚", "quyển sách"], "likes": ["👍", "thích"], "stops": ["🛑", "dừng lại"], "dogs": ["🐶", "con chó"], "plays": ["⚽", "chơi"], "cars": ["🚗", "ô tô"], "calls": ["📞", "gọi điện"], "watches": ["⌚", "đồng hồ đeo tay"], "buses": ["🚌", "xe buýt"], "boxes": ["📦", "cái hộp"], "worked": ["💼", "đã làm việc"], "stopped": ["✋", "đã dừng"], "watched": ["📺", "đã xem"], "played": ["🎮", "đã chơi"], "called": ["📱", "đã gọi"], "rained": ["🌧️", "trời đã mưa"], "wanted": ["🙋", "đã muốn"], "needed": ["🆘", "đã cần"], "table": ["🍽️", "cái bàn"], "happy": ["😊", "vui vẻ"], "a project": ["📋", "dự án"], "begin": ["🏁", "bắt đầu"], "relax": ["🛋️", "thư giãn"], "to project": ["📽️", "chiếu (lên màn)"], "information": ["ℹ️", "thông tin"], "economic": ["💹", "thuộc kinh tế"], "pick it up": ["🫳", "nhặt nó lên"], "an apple": ["🍎", "quả táo"], "turn it off": ["💡", "tắt nó đi"], "think": ["🤔", "nghĩ"], "three": ["3️⃣", "số ba"], "thank you": ["🙏", "cảm ơn"], "month": ["📅", "tháng"], "this": ["👇", "cái này"], "that": ["👉", "cái kia"], "mother": ["👩", "mẹ"], "weather": ["⛅", "thời tiết"], "sink": ["🚰", "bồn rửa"], "tree": ["🌳", "cái cây"], "they": ["👥", "họ"], "day": ["☀️", "ngày"], "she": ["👧", "cô ấy"], "shop": ["🏪", "cửa hàng"], "wash": ["🧼", "rửa"], "English": ["🇬🇧", "tiếng Anh"], "check": ["✅", "kiểm tra"], "chair": ["🪑", "cái ghế"], "lunch": ["🍱", "bữa trưa"], "teacher": ["🧑‍🏫", "giáo viên"], "see": ["👀", "nhìn thấy"], "sip": ["🥤", "nhấp một ngụm"], "ship": ["🚢", "con tàu"], "share": ["🤝", "chia sẻ"]};
 const items=[];L.forEach(l=>{l.parts.forEach(p=>p.w.forEach(([w,i])=>items.push({k:l.id+'|'+w+'|'+i,t:w,i,l:l.id})));l.s.forEach(s=>items.push({k:l.id+'|s|'+s.replace(/<[^>]+>/g,''),t:s.replace(/<[^>]+>/g,''),h:s,l:l.id,s:1}))});
 const byK=Object.fromEntries(items.map(x=>[x.k,x]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -114,7 +117,7 @@ try{const loc=JSON.parse(localStorage.getItem(LS)||'null');if(loc&&loc.updated>S
 S.mastered=S.mastered||{};S.days=S.days||{};
 let dirty=typeof pend!=='undefined';
 const touch=()=>{S.updated=Date.now();dirty=true;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){};$('save').hidden=!art};
-const cell=x=>`<div class="it${S.mastered[x.k]?' ok':''}" data-k="${esc(x.k)}"><button class="say" type="button">${x.s?'🔊 '+x.h:esc(x.t)+`<small>${esc(x.i)}</small>`}</button><button class="tick" type="button" aria-label="Đánh dấu đã thuộc">${S.mastered[x.k]?'✓':'○'}</button></div>`;
+const cell=x=>`<div class="it${S.mastered[x.k]?' ok':''}" data-k="${esc(x.k)}"><button class="say" type="button">${x.s?'🔊 '+x.h:(P[x.t]?`<span class="pic" aria-hidden="true">${P[x.t][0]}</span>`:'')+esc(x.t)+`<small>${esc(x.i)}${P[x.t]?' · '+esc(P[x.t][1]):''}</small>`}</button><button class="tick" type="button" aria-label="Đánh dấu đã thuộc">${S.mastered[x.k]?'✓':'○'}</button></div>`;
 const lessons=()=>{$('m').innerHTML=L.map(l=>`<section id="${l.id}"><h2>${l.t}</h2>${l.parts.map(p=>`<h3>${p.h}</h3><div class="words">${p.w.map(([w,i])=>cell(byK[l.id+'|'+w+'|'+i])).join('')}</div>`).join('')}<h3>Đọc câu</h3>${l.tip?`<p class="tip">${l.tip}</p>`:''}<div class="sent">${l.s.map(s=>cell(byK[l.id+'|s|'+s.replace(/<[^>]+>/g,'')])).join('')}</div></section>`).join('')};
 let pick=[];
 const shuffle=()=>{const left=items.filter(x=>!x.s&&!S.mastered[x.k]),pool=left.length?left:items.filter(x=>!x.s);const w=[...pool].sort(()=>Math.random()-.5).slice(0,5);const ss=items.filter(x=>x.s&&!S.mastered[x.k]);const sp=(ss.length?ss:items.filter(x=>x.s));pick=[...w.map(x=>x.k),sp[Math.floor(Math.random()*sp.length)].k]};
