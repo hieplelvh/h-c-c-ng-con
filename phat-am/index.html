@@ -117,7 +117,7 @@ footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 <div class="stg" id="stg"></div>
 <div class="box"><h2>Một buổi luyện 15 phút</h2><div id="loop"></div></div>
 <div class="box" id="rec"><h2>Ghi âm và so sánh</h2><p>Chọn một từ hay câu, nghe mẫu, ghi giọng của anh rồi nghe lại liền nhau để tìm chỗ khác.</p>
-<div class="gr"><input class="gi" id="rtxt" value="I think the weather is nice this month." aria-label="Câu để luyện"><button class="btn alt" type="button" id="rplay">🔊 Nghe mẫu</button><button class="btn" type="button" id="rrec">⏺ Ghi âm</button><button class="btn alt" type="button" id="rme" disabled>▶ Nghe giọng anh</button></div><p class="fb" id="rmsg" role="status"></p></div>
+<div class="gr"><input class="gi" id="rtxt" value="I think the weather is nice this month." aria-label="Câu để luyện"><button class="btn alt" type="button" id="rplay">🔊 Nghe mẫu</button><button class="btn" type="button" id="rrec">⏺ Ghi âm</button><button class="btn alt" type="button" id="rme" disabled>▶ Nghe giọng anh</button><button class="btn alt" type="button" id="rnext">🔀 Câu khác</button></div><p class="fb" id="rmsg" role="status"></p></div>
 </section>
 <section id="cham-diem"><h2>Chấm điểm phát âm</h2>
 <div class="box sc"><div class="gr"><select id="sct" aria-label="Chọn câu hoặc từ để đọc"></select><input class="gi" id="scc" placeholder="Hoặc gõ câu anh muốn đọc" hidden></div>
@@ -244,6 +244,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 document.addEventListener('change',e=>{const c=e.target.closest('[data-stg]');if(!c)return;if(c.checked)S.stage[c.dataset.stg]=1;else delete S.stage[c.dataset.stg];touch();stg();glist()});
 // recorder
 {let mr=null,url=null,ch=[];const msg=t=>$('rmsg').textContent=t;
+$('rnext').addEventListener('click',()=>{const pool=[...new Set([...items.filter(x=>x.s).map(x=>x.t),...INT.map(x=>x[0]),...CH.map(x=>x[0].replace(/ \/ /g,' ')),...LK.map(x=>x[0])])].filter(t=>t!==$('rtxt').value);$('rtxt').value=pool[Math.floor(Math.random()*pool.length)];if(url){URL.revokeObjectURL(url);url=null}$('rme').disabled=true;$('rrec').textContent='⏺ Ghi âm';msg('Câu mới. Bấm Nghe mẫu trước rồi ghi âm.')});
 $('rplay').addEventListener('click',()=>{const t=$('rtxt').value.trim();if(t)speak(t,null)});
 $('rme').addEventListener('click',()=>{if(url)new Audio(url).play().catch(()=>msg('Không phát được bản ghi.'))});
 $('rrec').addEventListener('click',async()=>{const b=$('rrec');
