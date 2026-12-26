@@ -18,6 +18,8 @@ Trang tiếng Anh ở `phat-am/`, mục luyện tập bài Scots ở `phat-am/sc
 
 Trang `phat-am/moi-ngay/` là phần học khoảng 10 phút mỗi ngày của hai bố con: ôn từ theo lịch giãn cách, nghe chép, đọc đuổi, đóng vai và câu nói trong nhà. Từ của con lấy từ `scots/bai-hoc.js`; từ của bố lấy từ `moi-ngay/noi-dung.js` và `tu-vung.js`; đoạn nghe, hội thoại cũng ở `moi-ngay/noi-dung.js`.
 
+Trang `phat-am/dung-thu/` là bản dùng thử cho người lớn, không có phần học của con. `index.html` ở đó được tạo tự động: sau khi sửa `phat-am/index.html`, chạy `node cong-cu/tao-ban-dung-thu.mjs`. Phần đồng ý, kết quả và góp ý nằm ở `phat-am/dung-thu/thu.js`.
+
 ## Tài khoản phụ huynh và báo cáo
 
 - Phụ huynh đăng nhập bằng email (nhận mã 6 số, không cần mật khẩu), tạo hồ sơ riêng cho từng con. Kết quả lưu theo tài khoản, mở máy nào cũng thấy.
