@@ -45,8 +45,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .say{border:0;background:none;padding:8px 12px;min-height:44px;text-align:left}
 .say:hover,.say.on{background:var(--mint)}
 .say small{display:block;color:var(--mute);font-size:13px}
-.pic{display:block;font-size:38px;line-height:1.1;margin-bottom:2px}
-.words .say{text-align:center;min-width:7.5em}
+.pic{display:block;width:110px;height:110px;margin:2px auto 6px}
+.gimg{display:block;width:min(120px,100%);height:auto;margin:auto}
+.words .say{text-align:center;min-width:9em;padding:10px 14px}
 .tick{border:0;border-left:1px solid var(--line);background:none;min-width:44px;font-size:18px}
 .sent .it{margin:8px 0}.sent .say{flex:1;font-size:18px}
 .sent b{text-decoration:underline;text-decoration-thickness:2px}
@@ -89,7 +90,7 @@ footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 <div class="box gb" id="gb" hidden></div></section>
 <div id="m"></div>
 </main>
-<footer class="w">Tiến độ tự lưu trên trình duyệt của máy này. Giọng đọc lấy từ máy, giọng "Google US English" hoặc "Samantha" thường rõ nhất.</footer>
+<footer class="w">Tiến độ tự lưu trên trình duyệt của máy này. Giọng đọc lấy từ máy, giọng "Google US English" hoặc "Samantha" thường rõ nhất.<br>Hình minh họa: Fluent Emoji 3D của Microsoft (giấy phép MIT).</footer>
 <button class="btn" id="save" type="button" hidden>Lưu tiến độ</button>
 <script>
 {
@@ -121,7 +122,8 @@ tip:'Soi gương: phải thấy đầu lưỡi thò ra một chút khi đọc th
 {h:'Cặp dễ nhầm',w:[['see','/s/'],['she','/ʃ/'],['sip','/s/'],['ship','/ʃ/'],['share','/ʃ/'],['chair','/tʃ/']]}],
 s:['<b>She</b> <b>sells</b> <b>shoes</b> at the <b>shop</b>.','My <b>teacher</b> <b>checks</b> my <b>English</b> after <b>lunch</b>.','<b>Wash</b> your <b>hands</b> before you <b>eat</b>.'],
 tip:'Đọc /ʃ/ môi chu tròn ra trước, đọc /s/ môi dẹt, cười nhẹ.'}];
-const P={"cats": ["🐱", "con mèo"], "books": ["📚", "quyển sách"], "likes": ["👍", "thích"], "stops": ["🛑", "dừng lại"], "dogs": ["🐶", "con chó"], "plays": ["⚽", "chơi"], "cars": ["🚗", "ô tô"], "calls": ["📞", "gọi điện"], "watches": ["⌚", "đồng hồ đeo tay"], "buses": ["🚌", "xe buýt"], "boxes": ["📦", "cái hộp"], "worked": ["💼", "đã làm việc"], "stopped": ["✋", "đã dừng"], "watched": ["📺", "đã xem"], "played": ["🎮", "đã chơi"], "called": ["📱", "đã gọi"], "rained": ["🌧️", "trời đã mưa"], "wanted": ["🙋", "đã muốn"], "needed": ["🆘", "đã cần"], "table": ["🍽️", "cái bàn"], "happy": ["😊", "vui vẻ"], "a project": ["📋", "dự án"], "begin": ["🏁", "bắt đầu"], "relax": ["🛋️", "thư giãn"], "to project": ["📽️", "chiếu (lên màn)"], "information": ["ℹ️", "thông tin"], "economic": ["💹", "thuộc kinh tế"], "pick it up": ["🫳", "nhặt nó lên"], "an apple": ["🍎", "quả táo"], "turn it off": ["💡", "tắt nó đi"], "think": ["🤔", "nghĩ"], "three": ["3️⃣", "số ba"], "thank you": ["🙏", "cảm ơn"], "month": ["📅", "tháng"], "this": ["👇", "cái này"], "that": ["👉", "cái kia"], "mother": ["👩", "mẹ"], "weather": ["⛅", "thời tiết"], "sink": ["🚰", "bồn rửa"], "tree": ["🌳", "cái cây"], "they": ["👥", "họ"], "day": ["☀️", "ngày"], "she": ["👧", "cô ấy"], "shop": ["🏪", "cửa hàng"], "wash": ["🧼", "rửa"], "English": ["🇬🇧", "tiếng Anh"], "check": ["✅", "kiểm tra"], "chair": ["🪑", "cái ghế"], "lunch": ["🍱", "bữa trưa"], "teacher": ["🧑‍🏫", "giáo viên"], "see": ["👀", "nhìn thấy"], "sip": ["🥤", "nhấp một ngụm"], "ship": ["🚢", "con tàu"], "share": ["🤝", "chia sẻ"]};
+const P={"cats": ["🐱", "con mèo", "1f431"], "books": ["📚", "quyển sách", "1f4da"], "likes": ["👍", "thích", "1f44d"], "stops": ["🛑", "dừng lại", "1f6d1"], "dogs": ["🐶", "con chó", "1f436"], "plays": ["⚽", "chơi", "26bd"], "cars": ["🚗", "ô tô", "1f697"], "calls": ["📞", "gọi điện", "1f4de"], "watches": ["⌚", "đồng hồ đeo tay", "231a"], "buses": ["🚌", "xe buýt", "1f68c"], "boxes": ["📦", "cái hộp", "1f4e6"], "worked": ["💼", "đã làm việc", "1f4bc"], "stopped": ["✋", "đã dừng", "270b"], "watched": ["📺", "đã xem", "1f4fa"], "played": ["🎮", "đã chơi", "1f3ae"], "called": ["📱", "đã gọi", "1f4f1"], "rained": ["🌧️", "trời đã mưa", "1f327-fe0f"], "wanted": ["🙋", "đã muốn", "1f64b"], "needed": ["🆘", "đã cần", "1f198"], "table": ["🍽️", "cái bàn", "1f37d-fe0f"], "happy": ["😊", "vui vẻ", "1f60a"], "a project": ["📋", "dự án", "1f4cb"], "begin": ["🏁", "bắt đầu", "1f3c1"], "relax": ["🛋️", "thư giãn", "1f6cb-fe0f"], "to project": ["📽️", "chiếu (lên màn)", "1f4fd-fe0f"], "information": ["ℹ️", "thông tin", "2139-fe0f"], "economic": ["💹", "thuộc kinh tế", "1f4b9"], "pick it up": ["🫳", "nhặt nó lên", "1faf3"], "an apple": ["🍎", "quả táo", "1f34e"], "turn it off": ["💡", "tắt nó đi", "1f4a1"], "think": ["🤔", "nghĩ", "1f914"], "three": ["3️⃣", "số ba", "0033-fe0f-20e3"], "thank you": ["🙏", "cảm ơn", "1f64f"], "month": ["📅", "tháng", "1f4c5"], "this": ["👇", "cái này", "1f447"], "that": ["👉", "cái kia", "1f449"], "mother": ["👩", "mẹ", "1f469"], "weather": ["⛅", "thời tiết", "26c5"], "sink": ["🚰", "bồn rửa", "1f6b0"], "tree": ["🌳", "cái cây", "1f333"], "they": ["👥", "họ", "1f465"], "day": ["☀️", "ngày", "2600-fe0f"], "she": ["👧", "cô ấy", "1f467"], "shop": ["🏪", "cửa hàng", "1f3ea"], "wash": ["🧼", "rửa", "1f9fc"], "English": ["🇬🇧", "tiếng Anh", "1f1ec-1f1e7"], "check": ["✅", "kiểm tra", "2705"], "chair": ["🪑", "cái ghế", "1fa91"], "lunch": ["🍱", "bữa trưa", "1f371"], "teacher": ["🧑‍🏫", "giáo viên", "1f9d1-200d-1f3eb"], "see": ["👀", "nhìn thấy", "1f440"], "sip": ["🥤", "nhấp một ngụm", "1f964"], "ship": ["🚢", "con tàu", "1f6a2"], "share": ["🤝", "chia sẻ", "1f91d"]};
+const im=(w,c)=>P[w]?`<img class="${c}" src="img/${P[w][2]}.webp" alt="" width="256" height="256" loading="lazy">`:'';
 const items=[];L.forEach(l=>{l.parts.forEach(p=>p.w.forEach(([w,i])=>items.push({k:l.id+'|'+w+'|'+i,t:w,i,l:l.id})));l.s.forEach(s=>items.push({k:l.id+'|s|'+s.replace(/<[^>]+>/g,''),t:s.replace(/<[^>]+>/g,''),h:s,l:l.id,s:1}))});
 const byK=Object.fromEntries(items.map(x=>[x.k,x]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -133,7 +135,7 @@ try{const loc=JSON.parse(localStorage.getItem(LS)||'null');if(loc&&loc.updated>S
 S.mastered=S.mastered||{};S.days=S.days||{};
 let dirty=typeof pend!=='undefined';
 const touch=()=>{S.updated=Date.now();dirty=true;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){};$('save').hidden=!art};
-const cell=x=>`<div class="it${S.mastered[x.k]?' ok':''}" data-k="${esc(x.k)}"><button class="say" type="button">${x.s?'🔊 '+x.h:(P[x.t]?`<span class="pic" aria-hidden="true">${P[x.t][0]}</span>`:'')+esc(x.t)+`<small>${esc(x.i)}${P[x.t]?' · '+esc(P[x.t][1]):''}</small>`}</button><button class="tick" type="button" aria-label="Đánh dấu đã thuộc">${S.mastered[x.k]?'✓':'○'}</button></div>`;
+const cell=x=>`<div class="it${S.mastered[x.k]?' ok':''}" data-k="${esc(x.k)}"><button class="say" type="button">${x.s?'🔊 '+x.h:(P[x.t]?im(x.t,'pic'):'')+esc(x.t)+`<small>${esc(x.i)}${P[x.t]?' · '+esc(P[x.t][1]):''}</small>`}</button><button class="tick" type="button" aria-label="Đánh dấu đã thuộc">${S.mastered[x.k]?'✓':'○'}</button></div>`;
 const lessons=()=>{$('m').innerHTML=L.map(l=>`<section id="${l.id}"><h2>${l.t}</h2>${l.parts.map(p=>`<h3>${p.h}</h3><div class="words">${p.w.map(([w,i])=>cell(byK[l.id+'|'+w+'|'+i])).join('')}</div>`).join('')}<h3>Đọc câu</h3>${l.tip?`<p class="tip">${l.tip}</p>`:''}<div class="sent">${l.s.map(s=>cell(byK[l.id+'|s|'+s.replace(/<[^>]+>/g,'')])).join('')}</div></section>`).join('')};
 let pick=[];
 const shuffle=()=>{const left=items.filter(x=>!x.s&&!S.mastered[x.k]),pool=left.length?left:items.filter(x=>!x.s);const w=[...pool].sort(()=>Math.random()-.5).slice(0,5);const ss=items.filter(x=>x.s&&!S.mastered[x.k]);const sp=(ss.length?ss:items.filter(x=>x.s));pick=[...w.map(x=>x.k),sp[Math.floor(Math.random()*sp.length)].k]};
@@ -175,7 +177,7 @@ const STR=[['table','ta ble',0],['happy','hap py',0],['begin','be gin',1],['rela
 const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>[...a].sort(()=>Math.random()-.5);
 const PW=Object.keys(P);
 const mk={
-pic:()=>{const w=rnd(PW),o=mix([w,...mix(PW.filter(x=>x!==w&&P[x][0]!==P[w][0])).slice(0,3)]);return{say:w,q:'Từ vừa nghe là hình nào?',o:o.map(x=>({v:x,h:P[x][0],big:1})),a:w,ex:w+' = '+P[w][1]}},
+pic:()=>{const w=rnd(PW),o=mix([w,...mix(PW.filter(x=>x!==w&&P[x][0]!==P[w][0])).slice(0,3)]);return{say:w,q:'Từ vừa nghe là hình nào?',o:o.map(x=>({v:x,h:im(x,'gimg'),big:1})),a:w,ex:w+' = '+P[w][1]}},
 cap:()=>{const pr=rnd(PAIRS),w=rnd(pr);return{say:w,q:'Anh nghe thấy từ nào?',o:mix(pr).map(x=>({v:x,h:esc(x)})),a:w,ex:'Đáp án: '+w+(P[w]?' ('+P[w][1]+')':'')}},
 duoi:()=>{const ed=Math.random()<.5,ks=ed?['/t/','/d/','/ɪd/']:['/s/','/z/','/ɪz/'],k=rnd(ks),w=rnd(END[k].split(' '));return{say:w,show:w,q:'Đuôi của từ này đọc là?',o:ks.map(x=>({v:x,h:x})),a:k,ex:w+' đọc đuôi '+k+(ed?(k=='/ɪd/'?' vì trước -ed là t hoặc d.':k=='/t/'?' vì trước -ed là âm vô thanh (p, k, f, s, sh, ch).':' vì trước -ed là âm hữu thanh hoặc nguyên âm.'):(k=='/ɪz/'?' vì từ gốc tận cùng s, x, sh, ch, ge, ce.':k=='/s/'?' vì trước -s là âm vô thanh (p, t, k, f).':' vì trước -s là âm hữu thanh hoặc nguyên âm.'))}},
 nhan:()=>{const [w,sy,i]=rnd(STR),a=sy.split(' ');return{say:w,show:w,q:'Nhấn vào âm tiết nào?',o:a.map((x,j)=>({v:String(j),h:esc(x)})),a:String(i),ex:a.map((x,j)=>j==i?x.toUpperCase():x).join('-')}},
