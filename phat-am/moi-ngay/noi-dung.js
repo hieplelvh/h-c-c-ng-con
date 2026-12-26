@@ -1,0 +1,98 @@
+/* Nội dung trang "Mỗi ngày". Từ của con KHÔNG nằm ở đây: trang tự lấy từ ../scots/bai-hoc.js, thêm bài Scots là có từ mới để ôn.
+ * CUM:  cụm từ cho bố: [cụm từ, nghĩa, câu ví dụ, nghĩa câu ví dụ]. Tiến độ lưu theo cụm từ, nên sửa chữ là tính thành cụm mới.
+ * DOAN: đoạn ngắn để nghe chép và đọc đuổi: id (giữ nguyên), t tên, vi, s = [[câu, nghĩa]]
+ * VAI:  hội thoại hai bố con: id (giữ nguyên), t, vi, pic (tệp trong hinh/), l = [[vai 'B' bố hoặc 'C' con, câu, nghĩa]], thay = gợi ý đổi từ
+ * NOI:  câu dùng ngay trong nhà: [câu, nghĩa, lúc nào thì nói]
+ */
+window.CUM = [
+['Could you say that again?', 'Anh/chị nói lại giúp tôi được không?', 'Sorry, could you say that again?', 'Xin lỗi, anh nói lại giúp tôi được không?'],
+['It depends on', 'tùy vào', 'It depends on the price.', 'Còn tùy vào giá.'],
+['look forward to', 'mong chờ (điều sắp tới)', 'I look forward to meeting you.', 'Tôi rất mong được gặp anh.'],
+['run out of', 'hết, dùng hết', 'We ran out of milk.', 'Nhà mình hết sữa rồi.'],
+['on my way', 'đang trên đường đến', 'I am on my way home.', 'Tôi đang trên đường về nhà.'],
+['take care of', 'chăm sóc, lo việc gì', 'I will take care of the tickets.', 'Tôi sẽ lo phần vé.'],
+['get used to', 'quen dần với', 'You will get used to the traffic.', 'Bạn sẽ quen dần với giao thông ở đây.'],
+['figure out', 'tìm ra, hiểu ra', 'We need to figure out the problem.', 'Chúng ta cần tìm ra vấn đề.'],
+['make sure', 'bảo đảm, kiểm tra cho chắc', 'Make sure the door is locked.', 'Nhớ kiểm tra là cửa đã khóa.'],
+['in charge of', 'phụ trách', 'She is in charge of sales.', 'Cô ấy phụ trách bán hàng.'],
+['catch up', 'theo kịp; hỏi thăm sau lâu ngày', 'Let’s have coffee and catch up.', 'Đi cà phê hỏi thăm nhau nhé.'],
+['as soon as possible', 'càng sớm càng tốt', 'Please reply as soon as possible.', 'Vui lòng trả lời sớm nhất có thể.'],
+['I’m not sure', 'tôi không chắc', 'I’m not sure about the date.', 'Tôi không chắc về ngày.'],
+['Do you mind if', 'anh/chị có phiền nếu…', 'Do you mind if I open the window?', 'Tôi mở cửa sổ có phiền anh không?'],
+['give someone a hand', 'giúp ai một tay', 'Can you give me a hand?', 'Anh giúp tôi một tay được không?'],
+['be about to', 'sắp sửa', 'I was about to call you.', 'Tôi vừa định gọi cho anh.'],
+['be good at', 'giỏi về', 'My brother is good at drawing.', 'Em trai tôi vẽ giỏi.'],
+['call it a day', 'nghỉ, dừng việc hôm nay', 'It’s late. Let’s call it a day.', 'Muộn rồi. Hôm nay nghỉ thôi.'],
+['come up with', 'nghĩ ra (ý tưởng)', 'She came up with a great idea.', 'Cô ấy nghĩ ra một ý rất hay.'],
+['deal with', 'xử lý, giải quyết', 'I have to deal with this first.', 'Tôi phải xử lý việc này trước.'],
+['fill out', 'điền (mẫu đơn)', 'Please fill out this form.', 'Vui lòng điền vào mẫu này.'],
+['find out', 'tìm hiểu, biết được', 'I will find out and call you back.', 'Tôi sẽ hỏi rồi gọi lại cho anh.'],
+['get along with', 'hòa hợp với', 'He gets along with everyone.', 'Anh ấy hòa hợp với mọi người.'],
+['have a point', 'nói có lý', 'You have a point.', 'Anh nói có lý.'],
+['How long does it take', 'mất bao lâu', 'How long does it take to get there?', 'Đến đó mất bao lâu?'],
+['in the meantime', 'trong lúc chờ', 'In the meantime, have some tea.', 'Trong lúc chờ, mời anh uống trà.'],
+['keep in touch', 'giữ liên lạc', 'Let’s keep in touch.', 'Mình giữ liên lạc nhé.'],
+['keep in mind', 'ghi nhớ, lưu ý', 'Keep in mind that the shop closes early.', 'Lưu ý là cửa hàng đóng cửa sớm.'],
+['let someone know', 'báo cho ai biết', 'Let me know if you need help.', 'Cần giúp thì báo tôi biết nhé.'],
+['look into', 'xem xét, tìm hiểu kỹ', 'We will look into it today.', 'Chúng tôi sẽ xem xét việc này hôm nay.'],
+['make up your mind', 'quyết định', 'Have you made up your mind?', 'Anh quyết định chưa?'],
+['no wonder', 'thảo nào', 'No wonder you are tired.', 'Thảo nào anh mệt.'],
+['on time', 'đúng giờ', 'The bus is never on time.', 'Xe buýt chẳng bao giờ đúng giờ.'],
+['pick someone up', 'đón ai', 'I pick the kids up at five.', 'Tôi đón bọn trẻ lúc năm giờ.'],
+['put off', 'hoãn lại', 'They put off the meeting.', 'Họ hoãn cuộc họp.'],
+['point out', 'chỉ ra', 'She pointed out a mistake.', 'Cô ấy chỉ ra một lỗi.'],
+['set up', 'thiết lập, sắp xếp', 'Can we set up a call tomorrow?', 'Mai mình hẹn một cuộc gọi được không?'],
+['so far', 'cho đến giờ', 'So far, everything is fine.', 'Cho đến giờ mọi thứ vẫn ổn.'],
+['stuck in traffic', 'kẹt xe', 'Sorry, I’m stuck in traffic.', 'Xin lỗi, tôi đang kẹt xe.'],
+['take a break', 'nghỉ giải lao', 'Let’s take a short break.', 'Mình nghỉ một lát nhé.'],
+['take turns', 'thay phiên nhau', 'We take turns cooking.', 'Chúng tôi thay phiên nhau nấu ăn.'],
+['That makes sense', 'nghe hợp lý, tôi hiểu rồi', 'Oh, that makes sense now.', 'À, giờ thì tôi hiểu rồi.'],
+['think twice', 'nghĩ kỹ', 'Think twice before you buy it.', 'Nghĩ kỹ trước khi mua nhé.'],
+['turn down', 'từ chối; vặn nhỏ', 'Could you turn down the music?', 'Anh vặn nhỏ nhạc được không?'],
+['used to', 'trước đây từng', 'I used to live near the sea.', 'Trước đây tôi sống gần biển.'],
+['What do you do for a living?', 'Anh/chị làm nghề gì?', 'So, what do you do for a living?', 'Thế anh làm nghề gì?'],
+['would rather', 'thích … hơn', 'I would rather stay home tonight.', 'Tối nay tôi thích ở nhà hơn.'],
+['work out', 'tập thể dục; ổn thỏa', 'Don’t worry, it will work out.', 'Đừng lo, rồi sẽ ổn thôi.'],
+['on the other hand', 'mặt khác', 'On the other hand, it is cheaper.', 'Mặt khác, nó rẻ hơn.'],
+['to be honest', 'nói thật thì', 'To be honest, I forgot.', 'Nói thật là tôi quên.']
+];
+window.DOAN = [
+{ id: 'sang', t: 'My morning', vi: 'Buổi sáng', s: [['I get up at six every morning.', 'Sáng nào tôi cũng dậy lúc sáu giờ.'], ['I make breakfast and wake the kids.', 'Tôi làm bữa sáng rồi gọi các con dậy.'], ['We leave the house at seven.', 'Chúng tôi ra khỏi nhà lúc bảy giờ.'], ['The streets are already busy.', 'Đường phố đã đông rồi.']] },
+{ id: 'caphe', t: 'At the coffee shop', vi: 'Ở quán cà phê', s: [['Can I have a black coffee, please?', 'Cho tôi một cà phê đen nhé.'], ['Would you like it hot or iced?', 'Anh dùng nóng hay đá ạ?'], ['Iced, please, with less sugar.', 'Đá nhé, ít đường.'], ['That will be two dollars.', 'Của anh hết hai đô la.']] },
+{ id: 'hop', t: 'A short meeting', vi: 'Cuộc họp ngắn', s: [['Thank you all for coming.', 'Cảm ơn mọi người đã đến.'], ['We have three things to discuss today.', 'Hôm nay chúng ta có ba việc cần bàn.'], ['First, let’s look at last month’s results.', 'Đầu tiên, hãy xem kết quả tháng trước.'], ['Please ask questions at any time.', 'Mọi người cứ hỏi bất cứ lúc nào.']] },
+{ id: 'duong', t: 'Asking the way', vi: 'Hỏi đường', s: [['Excuse me, how do I get to the station?', 'Xin lỗi, đến nhà ga đi thế nào ạ?'], ['Go straight and turn left at the bank.', 'Đi thẳng rồi rẽ trái ở ngân hàng.'], ['It is next to the post office.', 'Nó ở cạnh bưu điện.'], ['It takes about ten minutes on foot.', 'Đi bộ mất khoảng mười phút.']] },
+{ id: 'dienthoai', t: 'On the phone', vi: 'Nghe điện thoại', s: [['Hello, may I speak to Anna?', 'Xin chào, cho tôi gặp Anna ạ.'], ['She is in a meeting right now.', 'Hiện cô ấy đang họp.'], ['Could you ask her to call me back?', 'Nhờ chị nhắn cô ấy gọi lại cho tôi nhé?'], ['Sure, I will give her the message.', 'Vâng, tôi sẽ chuyển lời.']] },
+{ id: 'cuoituan', t: 'The weekend', vi: 'Cuối tuần', s: [['Last weekend, we visited my parents.', 'Cuối tuần trước, nhà tôi về thăm ông bà.'], ['My mother cooked a big lunch.', 'Mẹ tôi nấu một bữa trưa thịnh soạn.'], ['The kids played outside all afternoon.', 'Bọn trẻ chơi ngoài trời cả buổi chiều.'], ['We drove home before dark.', 'Chúng tôi lái xe về trước khi trời tối.']] },
+{ id: 'khachsan', t: 'At the hotel', vi: 'Ở khách sạn', s: [['I have a reservation for two nights.', 'Tôi đã đặt phòng hai đêm.'], ['May I see your passport, please?', 'Cho tôi xem hộ chiếu ạ.'], ['Breakfast is served from six to ten.', 'Bữa sáng phục vụ từ sáu đến mười giờ.'], ['Your room is on the fifth floor.', 'Phòng của anh ở tầng năm.']] },
+{ id: 'bacsi', t: 'Seeing the doctor', vi: 'Đi khám bệnh', s: [['What seems to be the problem?', 'Anh thấy trong người thế nào?'], ['I have had a cough for three days.', 'Tôi bị ho ba ngày nay.'], ['Take this medicine twice a day.', 'Anh uống thuốc này ngày hai lần.'], ['Drink more water and get some rest.', 'Uống nhiều nước và nghỉ ngơi nhé.']] },
+{ id: 'thoitiet', t: 'The weather', vi: 'Thời tiết', s: [['It was cold and windy this morning.', 'Sáng nay trời lạnh và nhiều gió.'], ['The sun came out after lunch.', 'Sau bữa trưa thì trời nắng.'], ['They say it will rain tomorrow.', 'Người ta nói ngày mai sẽ mưa.'], ['Don’t forget your umbrella.', 'Đừng quên mang ô nhé.']] },
+{ id: 'tet', t: 'Tet holiday', vi: 'Ngày Tết', s: [['Tet is the biggest holiday of the year.', 'Tết là ngày lễ lớn nhất trong năm.'], ['We clean the house and buy flowers.', 'Chúng tôi dọn nhà và mua hoa.'], ['Children get lucky money in red envelopes.', 'Trẻ con được lì xì trong phong bao đỏ.'], ['The whole family eats together.', 'Cả nhà cùng ăn với nhau.']] }
+];
+window.VAI = [
+{ id: 'an-sang', t: 'Breakfast time', vi: 'Giờ ăn sáng', pic: 'cooking', l: [['B', 'Good morning! Did you sleep well?', 'Chào buổi sáng! Con ngủ ngon không?'], ['C', 'Yes, I did. I am hungry!', 'Dạ có ạ. Con đói rồi!'], ['B', 'What do you want for breakfast?', 'Con muốn ăn sáng món gì?'], ['C', 'I want eggs, please.', 'Con muốn ăn trứng ạ.'], ['B', 'Here you are. Be careful, it is hot.', 'Của con đây. Cẩn thận, nóng đấy.'], ['C', 'Thank you, Dad!', 'Con cảm ơn bố!']], thay: 'eggs → bread, rice, noodles' },
+{ id: 'mua-do', t: 'At the toy shop', vi: 'Ở cửa hàng đồ chơi', pic: 'shopping-bags', l: [['B', 'Hello! What do you want to buy?', 'Xin chào! Cháu muốn mua gì?'], ['C', 'I want to buy a kite.', 'Cháu muốn mua một con diều.'], ['B', 'The kite is five dollars.', 'Con diều giá năm đô la.'], ['C', 'My money is inside my purse.', 'Tiền của cháu ở trong ví.'], ['B', 'Thank you. Here is your kite.', 'Cảm ơn cháu. Diều của cháu đây.'], ['C', 'Thank you. Goodbye!', 'Cháu cảm ơn. Cháu chào ạ!']], thay: 'kite → doll, ball, jeep' },
+{ id: 'cap-sach', t: 'Ready for school', vi: 'Chuẩn bị đi học', pic: 'backpack', l: [['B', 'It is time for school. Are you ready?', 'Đến giờ đi học rồi. Con xong chưa?'], ['C', 'Wait! Where is my book?', 'Chờ con! Sách của con đâu rồi?'], ['B', 'Is it on the table?', 'Có ở trên bàn không?'], ['C', 'No, it is under the bed!', 'Không ạ, nó ở dưới gầm giường!'], ['B', 'Put it inside your bag.', 'Con cất vào cặp đi.'], ['C', 'OK. Let’s go!', 'Vâng. Mình đi thôi!']], thay: 'book → pencil, hat, water bottle' },
+{ id: 'troi-mua', t: 'A rainy day', vi: 'Ngày mưa', pic: 'umbrella-with-rain-drops', l: [['C', 'Dad, can we go to the park?', 'Bố ơi, mình ra công viên được không?'], ['B', 'Look outside. It is raining.', 'Con nhìn ra ngoài xem. Trời đang mưa.'], ['C', 'Oh no! What can we do?', 'Ôi không! Thế mình làm gì ạ?'], ['B', 'We can play a game at home.', 'Mình có thể chơi ở nhà.'], ['C', 'I want to play cards!', 'Con muốn chơi thẻ bài!'], ['B', 'Good idea. You go first.', 'Ý hay đấy. Con đi trước nhé.']], thay: 'play cards → draw, read a book, sing' },
+{ id: 'so-thu', t: 'At the zoo', vi: 'Ở vườn thú', pic: 'elephant', l: [['B', 'What animal do you see?', 'Con nhìn thấy con vật nào?'], ['C', 'I see an elephant. It is big!', 'Con thấy con voi. Nó to quá!'], ['B', 'What color is it?', 'Nó màu gì?'], ['C', 'It is gray.', 'Nó màu xám ạ.'], ['B', 'Do you like it?', 'Con có thích nó không?'], ['C', 'Yes, I do. I like its long nose.', 'Có ạ. Con thích cái vòi dài của nó.']], thay: 'an elephant, gray → a lion, yellow; a frog, green' },
+{ id: 'bac-si', t: 'Play doctor', vi: 'Chơi trò bác sĩ', pic: 'stethoscope', l: [['C', 'Hello. I am the doctor.', 'Xin chào. Tôi là bác sĩ.'], ['B', 'Hello, Doctor. I feel sick.', 'Chào bác sĩ. Tôi thấy mệt.'], ['C', 'Open your mouth, please.', 'Mời anh há miệng ra.'], ['B', 'Aah! Is it bad?', 'Aaa! Có nặng không ạ?'], ['C', 'No. Drink water and go to bed.', 'Không ạ. Anh uống nước rồi đi ngủ nhé.'], ['B', 'Thank you. I feel better now.', 'Cảm ơn bác sĩ. Tôi thấy đỡ rồi.']], thay: 'mouth → eyes, hand; Hai bố con đổi vai bác sĩ' },
+{ id: 'pizza', t: 'Pizza night', vi: 'Tối ăn pizza', pic: 'pizza', l: [['B', 'Welcome! Are you hungry?', 'Chào quý khách! Quý khách đói chưa?'], ['C', 'Yes. Can I have a pizza, please?', 'Rồi ạ. Cho cháu một cái pizza ạ.'], ['B', 'Big or small?', 'To hay nhỏ?'], ['C', 'Big, please! I can share it.', 'Cái to ạ! Cháu chia cho mọi người được.'], ['B', 'Do you want some juice, too?', 'Cháu có muốn nước ép nữa không?'], ['C', 'No, thank you. Just water.', 'Không ạ, cháu cảm ơn. Nước lọc thôi ạ.']], thay: 'pizza → soup, cake, noodles' },
+{ id: 'don-phong', t: 'Clean up', vi: 'Dọn phòng', pic: 'teddy-bear', l: [['B', 'Your room is messy. Let’s clean up!', 'Phòng con bừa quá. Mình dọn nào!'], ['C', 'OK. Where do I put the doll?', 'Vâng. Con để búp bê ở đâu ạ?'], ['B', 'Put it in the box.', 'Con để vào hộp nhé.'], ['C', 'And this bike?', 'Còn cái xe đạp này ạ?'], ['B', 'Put it by the door.', 'Để cạnh cửa nhé.'], ['C', 'All done! My room is clean.', 'Xong rồi! Phòng con sạch rồi.']], thay: 'doll → ball, books; Làm thật với đồ trong phòng' },
+{ id: 'dao-xe', t: 'A bike ride', vi: 'Đi xe đạp', pic: 'bicycle', l: [['C', 'Dad, let’s ride our bikes!', 'Bố ơi, mình đi xe đạp đi!'], ['B', 'Sure. Where do you want to go?', 'Được chứ. Con muốn đi đâu?'], ['C', 'Let’s go to the lake.', 'Mình ra hồ đi ạ.'], ['B', 'It is far. Do you need water?', 'Xa đấy. Con có cần nước không?'], ['C', 'Yes, I do. I need my hat, too.', 'Có ạ. Con cần cả mũ nữa.'], ['B', 'Great. Follow me!', 'Tốt lắm. Đi theo bố nhé!']], thay: 'lake → park, shop, school' },
+{ id: 'di-ngu', t: 'Good night', vi: 'Giờ đi ngủ', pic: 'crescent-moon', l: [['B', 'It is nine o’clock. Time for bed.', 'Chín giờ rồi. Đến giờ đi ngủ.'], ['C', 'Can you read me a story?', 'Bố đọc truyện cho con được không?'], ['B', 'Yes. Did you brush your teeth?', 'Được. Con đánh răng chưa?'], ['C', 'Yes, I did. My teeth are clean.', 'Con đánh rồi ạ. Răng con sạch rồi.'], ['B', 'Good job. Good night!', 'Giỏi lắm. Chúc con ngủ ngon!'], ['C', 'Good night, Dad. I love you!', 'Chúc bố ngủ ngon. Con yêu bố!']], thay: 'read me a story → sing me a song' }
+];
+window.NOI = [
+['Time to get up!', 'Đến giờ dậy rồi!', 'buổi sáng, gọi con dậy'],
+['Wash your hands, please.', 'Con rửa tay đi nhé.', 'trước bữa ăn'],
+['What did you do at school today?', 'Hôm nay ở trường con làm gì?', 'lúc đón con hoặc ăn tối'],
+['Are you hungry?', 'Con đói chưa?', 'trước bữa ăn'],
+['Can you help me, please?', 'Con giúp bố được không?', 'lúc làm việc nhà'],
+['Put on your shoes.', 'Con đi giày vào nhé.', 'trước khi ra khỏi nhà'],
+['It is your turn.', 'Đến lượt con.', 'khi chơi cùng nhau'],
+['How much is it?', 'Cái này bao nhiêu tiền?', 'khi đi chợ, đi siêu thị'],
+['What color is it?', 'Nó màu gì?', 'trên đường đi, thấy xe hay hoa'],
+['Let’s count together.', 'Mình cùng đếm nào.', 'khi lên cầu thang, xếp đồ'],
+['Turn off the light, please.', 'Con tắt đèn giúp bố.', 'khi ra khỏi phòng'],
+['I am proud of you.', 'Bố tự hào về con.', 'khi con làm tốt một việc'],
+['Do you want some more?', 'Con có muốn thêm không?', 'trong bữa ăn'],
+['Sweet dreams!', 'Mơ đẹp nhé!', 'lúc đi ngủ']
+];

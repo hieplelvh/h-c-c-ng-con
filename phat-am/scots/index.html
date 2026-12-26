@@ -107,19 +107,12 @@ select{background:var(--card);color:var(--ink);border:2px solid var(--line);bord
 </main>
 <script src="../../common/config.js"></script>
 <script src="../../common/hcc.js"></script>
+<script src="hinh-ve.js"></script>
 <script src="bai-hoc.js"></script>
 <script>
 {
-/* ---------- hình vẽ ---------- */
-const coin=(x,y,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e09a00"/><circle cx="${x-1}" cy="${y-1}" r="${r-2}" fill="#ffcf33"/><text x="${x-1}" y="${y+r*.42}" font-size="${r*1.25}" font-weight="800" text-anchor="middle" fill="#a86c00" font-family="sans-serif">$</text>`;
-const bill=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect width="58" height="30" rx="4" fill="#3f9d63"/><rect x="4" y="4" width="50" height="22" rx="2" fill="#bfe8c9"/><circle cx="29" cy="15" r="9" fill="#3f9d63"/><text x="29" y="20" font-size="14" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">$</text></g>`;
-const doll=`<path d="M41 40c-6-34 44-34 38 0l3 16H38Z" fill="#8a4a24"/><path d="M48 58h24l14 32H34Z" fill="#ff5a7a"/><path d="M60 58h12l14 32H60Z" fill="#e0405f"/><path d="M48 60 36 74M72 60l12 14" stroke="#ffd3b5" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="38" r="17" fill="#ffd3b5"/><path d="M43 36c4-16 30-16 34 0-10 0-14-4-17-8-3 4-8 8-17 8Z" fill="#8a4a24"/><circle cx="54" cy="40" r="2.500" fill="#2a2233"/><circle cx="66" cy="40" r="2.500" fill="#2a2233"/><path d="M55 46q5 5 10 0" stroke="#c23a50" stroke-width="2" fill="none" stroke-linecap="round"/><path d="m60 20-9-6v11ZM60 20l9-6v11Z" fill="#ffcf33"/>`;
-const PIC={
-doll,
-inside:`<path d="M24 40h72v50H24Z" fill="#c98a4b"/><path d="M34 40h52v40H34Z" fill="#7c4d22"/><circle cx="60" cy="63" r="17" fill="#ff5a4e"/><path d="M44 58q16 12 32 0M60 46v34" stroke="#fff" stroke-width="3" fill="none"/><path d="M24 40 10 26h26l-2 14ZM96 40l14-14H84l2 14Z" fill="#e0a566"/><path d="M60 6v22m-9-9 9 10 9-10" stroke="#0b7f78" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-piggy:`<path d="M36 78h12v14H36ZM72 78h12v14H72Z" fill="#d95c86"/><ellipse cx="60" cy="58" rx="38" ry="27" fill="#ff8fb0"/><path d="M26 70c16 18 52 18 68 0-6 10-18 15-34 15s-28-5-34-15Z" fill="#ee6f97"/><path d="m82 38 14-10v20Z" fill="#ee6f97"/><ellipse cx="99" cy="60" rx="8" ry="10" fill="#ffb5cb"/><circle cx="97" cy="57" r="1.800" fill="#a33a5e"/><circle cx="101" cy="63" r="1.800" fill="#a33a5e"/><circle cx="83" cy="52" r="3" fill="#2a2233"/><path d="M22 54c-10-2-10-14-2-12" stroke="#ee6f97" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="48" y="33" width="22" height="4" rx="2" fill="#a33a5e"/>${coin(59,18)}`,
-pocket:`<path d="M22 26h76v40c0 20-14 28-38 28S22 86 22 66Z" fill="#2f5fc4"/><path d="M30 42h60v24c0 14-12 20-30 20s-30-6-30-20Z" fill="none" stroke="#ffcf33" stroke-width="2.500" stroke-dasharray="6 4"/><g transform="translate(2 -14)">${bill(30,18,-10)}</g>${coin(84,20)}<path d="M22 32h76v12H22Z" fill="#244c9f"/>`};
-PIC.piggyg=PIC.piggy.replace(/#ff8fb0/g,'#5cc47a').replace(/#ee6f97/g,'#3fa55f').replace(/#d95c86/g,'#348c50').replace(/#ffb5cb/g,'#a5e3b6').replace(/#a33a5e/g,'#1f6b3a');
+/* ---------- hình: hình vẽ riêng ở hinh-ve.js, còn lại là tệp trong hinh/ ---------- */
+const PIC=window.PIC;
 const pic=(k,c='')=>`<span class="pic ${c}" aria-hidden="true">${PIC[k]?`<svg viewBox="0 0 120 100">${PIC[k]}</svg>`:`<img src="hinh/${k}.svg" alt="">`}</span>`;
 
 /* ---------- tiện ích, lưu điểm ---------- */
@@ -248,6 +241,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.rm){g.sel.splice(+d.rm,1);return tiles()}
  if(b.id==='chk'){const q=g.q;answer(q.pay?g.sel.reduce((a,x)=>a+x,0):(s=>q.sep===''&&s===q.a.replace(/ /g,'')?q.a:s)(g.sel.map(j=>q.tiles[j]).join(q.sep)))}});
 document.addEventListener('change',e=>{if(e.target.id==='rate'){rate=+e.target.value;HCC.LS.set('ta2-rate',rate)}});
+/* trang Mỗi ngày ghi chung khoá này, nên đọc lại khi quay về bằng nút Back */
+addEventListener('pageshow',e=>{if(e.persisted){S=HCC.LS.get(KEY,{});fix();if(!g)home()}});
 home();
 HCC.sync('ta',KEY,s=>{S=s;fix();if(!g)home()});
 if(window.claude&&window.claude.use)window.claude.use('tts').then(t=>{if(t){tts=t;loadV()}}).catch(()=>{});
