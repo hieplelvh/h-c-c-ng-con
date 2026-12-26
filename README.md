@@ -18,6 +18,13 @@ Trang tiếng Anh ở `phat-am/`, mục luyện tập bài Scots ở `phat-am/sc
 
 Trang `phat-am/moi-ngay/` là phần học khoảng 10 phút mỗi ngày của hai bố con: ôn từ theo lịch giãn cách, nghe chép, đọc đuổi, đóng vai và câu nói trong nhà. Từ của con lấy từ `scots/bai-hoc.js`; từ của bố lấy từ `moi-ngay/noi-dung.js` và `tu-vung.js`; đoạn nghe, hội thoại cũng ở `moi-ngay/noi-dung.js`.
 
+## App cài trên điện thoại
+
+- Trang cài được như app trên iPhone, Android và máy tính (`manifest.webmanifest`, `common/app.js`, `sw.js`). Trang tiếng Anh cài được thành app riêng (`phat-am/manifest.webmanifest`).
+- Có mạng thì trang luôn lấy bài mới nhất. App đã cài tự tải sẵn các tệp trong `tep.json` để học khi mất mạng.
+- **Mỗi khi thêm hoặc sửa bài, hình, nhạc:** chạy `node cong-cu/tao-tep.mjs` rồi commit `tep.json`.
+- Trang mới: chép các dòng `manifest`, `apple-touch-icon`, `theme-color`, `common/app.js` từ một trang có sẵn vào `<head>`.
+
 ## Tài khoản phụ huynh và báo cáo
 
 - Phụ huynh đăng nhập bằng email (nhận mã 6 số, không cần mật khẩu), tạo hồ sơ riêng cho từng con. Kết quả lưu theo tài khoản, mở máy nào cũng thấy.

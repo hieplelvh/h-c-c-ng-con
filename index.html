@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Học cùng Con – Ôn thi lớp 2</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="common/app/hcc-192.png">
+<link rel="apple-touch-icon" href="common/app/hcc-180.png">
+<meta name="apple-mobile-web-app-title" content="Học cùng Con">
+<meta name="theme-color" content="#ffcf33">
+<script src="common/app.js"></script>
 <meta name="claude:search" content="Trang chủ ôn thi cuối học kì 1 lớp 2: chọn môn Toán, Tiếng Việt hoặc Âm nhạc để vào trò chơi ôn tập. Thẻ môn học lớn màu vàng, xanh, đỏ, có lịch thi.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +65,8 @@ details summary{cursor:pointer;font-weight:700;margin-top:12px}
 <tr><td>Thứ Tư 30/12/2026</td><td>Tiết 1, 2</td><td>Tiếng Việt (Viết)</td></tr>
 <tr><td>Thứ Tư 30/12/2026</td><td>Tiết 5</td><td>Toán</td></tr></table>
 <p class="note" id="note">Chưa đăng nhập thì điểm, sao và kỷ lục chỉ được lưu trên máy này.</p>
+<section id="caiapp" class="acc" data-dangnhap hidden></section>
+<p class="note"><a href="quyen-rieng-tu.html" style="color:inherit">Quyền riêng tư</a></p>
 </main>
 <script src="common/config.js"></script>
 <script src="common/hcc.js"></script>
@@ -80,7 +88,7 @@ function subs(){const c=HCC.child();
 function acc(){const el=$('acc');if(!HCC.API){el.hidden=true;return}el.hidden=false;const s=HCC.session(),m=ui.msg?`<p class="${ui.ok?'ok':'err'}" role="status">${E(ui.msg)}</p>`:'';
  if(!s){$('note').textContent='Chưa đăng nhập thì điểm, sao và kỷ lục chỉ được lưu trên máy này.';
   el.innerHTML=ui.step=='email'?`<h2>Phụ huynh đăng nhập</h2><p>Để lưu kết quả riêng cho từng con trên mọi máy và nhận báo cáo luyện tập qua email. Không cần mật khẩu: hệ thống gửi mã 6 số vào email.</p>
-  <form class="f" id="fEmail"><input type="email" id="iEmail" required placeholder="Email của phụ huynh" autocomplete="email" value="${E(ui.email)}"><button class="go"${ui.busy?' disabled':''}>${ui.busy?'Đang gửi mã…':'Gửi mã đăng nhập'}</button></form>${m}<p class="note">Con vẫn có thể chơi ngay bên dưới mà không cần đăng nhập.</p>`
+  <form class="f" id="fEmail"><input type="email" id="iEmail" required placeholder="Email của phụ huynh" autocomplete="email" value="${E(ui.email)}"><button class="go"${ui.busy?' disabled':''}>${ui.busy?'Đang gửi mã…':'Gửi mã đăng nhập'}</button></form>${m}<p class="note">Khi đăng nhập, phụ huynh đồng ý cho trang lưu email, tên con và kết quả luyện tập như nêu ở <a href="quyen-rieng-tu.html" style="color:inherit">Quyền riêng tư</a>. Con vẫn có thể chơi ngay bên dưới mà không cần đăng nhập.</p>`
   :`<h2>Nhập mã đăng nhập</h2><p>Mã 6 số vừa được gửi tới <b>${E(ui.email)}</b>. Phụ huynh xem cả hộp thư Quảng cáo hoặc Spam nếu chưa thấy.</p>
   <form class="f" id="fCode"><input id="iCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="Mã 6 số"><button class="go"${ui.busy?' disabled':''}>${ui.busy?'Đang kiểm tra…':'Đăng nhập'}</button></form>${m}<p><button class="lnk" id="bBack">Đổi email khác</button> <button class="lnk" id="bResend">Gửi lại mã</button></p>`;
   return}
@@ -92,7 +100,7 @@ function acc(){const el=$('acc');if(!HCC.API){el.hidden=true;return}el.hidden=fa
   h+=`<p>${kids.length?(e?'Sửa hồ sơ':'Thêm hồ sơ cho con'):'Phụ huynh tạo hồ sơ cho con để bắt đầu. Có nhiều con thì tạo mỗi con một hồ sơ, kết quả được tính riêng.'}</p>
   <form class="f" id="fKid"><input id="iName" required maxlength="40" placeholder="Tên của con" value="${e?E(e.name):''}"><input id="iCls" maxlength="12" placeholder="Lớp, ví dụ 2A7" value="${e?E(e.cls):''}" style="flex:0 1 160px"><button class="go"${ui.busy?' disabled':''}>${e?'Lưu':'Tạo hồ sơ'}</button>${kids.length?'<button type="button" class="ghost" id="bCancel">Thôi</button>':''}</form>${e?`<p><button class="lnk" id="bDel" data-id="${e.id}">${ui.delAsk?'Bấm lần nữa để xoá hẳn hồ sơ và kết quả của '+E(e.name):'Xoá hồ sơ này'}</button></p>`:''}`}
  else if(c)h+=`<p class="note">Bấm tên để đổi người học. <button class="lnk" data-edit="${c.id}">Sửa tên, lớp</button></p>`;
- h+=`<details${ui.openSet?' open':''}><summary>Báo cáo qua email</summary><div class="f"><select id="sRep"><option value="daily"${s.report=='daily'?' selected':''}>Gửi mỗi tối (khoảng 20 giờ) nếu con có luyện</option><option value="weekly"${s.report=='weekly'?' selected':''}>Gửi tổng kết tuần vào tối Chủ nhật</option><option value="off"${s.report=='off'?' selected':''}>Không gửi</option></select><button class="ghost" id="bSend"${ui.busy?' disabled':''}>Gửi báo cáo ngay</button></div></details>${m}`;
+ h+=`<details${ui.openSet?' open':''}><summary>Báo cáo qua email</summary><div class="f"><select id="sRep"><option value="daily"${s.report=='daily'?' selected':''}>Gửi mỗi tối (khoảng 20 giờ) nếu con có luyện</option><option value="weekly"${s.report=='weekly'?' selected':''}>Gửi tổng kết tuần vào tối Chủ nhật</option><option value="off"${s.report=='off'?' selected':''}>Không gửi</option></select><button class="ghost" id="bSend"${ui.busy?' disabled':''}>Gửi báo cáo ngay</button></div></details><details${ui.openDel?' open':''}><summary>Xoá tài khoản</summary><p>Xoá hẳn tài khoản, hồ sơ các con, kết quả và lịch sử luyện tập trên máy chủ. Không lấy lại được.</p><button class="ghost" id="bDelAcc"${ui.busy?' disabled':''}>${ui.accAsk?'Bấm lần nữa để xoá hẳn mọi dữ liệu':'Xoá tài khoản và mọi dữ liệu'}</button></details>${m}`;
  el.innerHTML=h}
 async function report(){const c=HCC.child();if(!c){$('rep').hidden=true;return}
  $('rep').hidden=false;$('repT').textContent=`Kết quả 7 ngày qua của ${c.name}`;$('repB').innerHTML='<p class="note">Đang tải…</p>';
@@ -125,7 +133,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(id=='bResend')return call(async()=>{await HCC.api('requestCode',{email:ui.email});ui.msg='Đã gửi lại mã';ui.ok=true});
  if(id=='bOut'){HCC.api('logout').catch(()=>{});HCC.LS.del('hcc-session');HCC.LS.del('hcc-child');ui={step:'email',email:'',msg:''};$('rep').hidden=true;return render()}
  if(id=='bSend'){ui.openSet=1;return call(async()=>{const r=await HCC.api('report',{days:7});ui.msg=r.sent?'Đã gửi báo cáo 7 ngày qua vào email':'Chưa có hồ sơ nào để báo cáo';ui.ok=r.sent})}
- if(id=='bDel'){if(!ui.delAsk){ui.delAsk=1;return render()}const cid=b.dataset.id;return call(async()=>{const r=await HCC.api('deleteChild',{id:cid});const s=HCC.session();s.children=r.children;HCC.LS.set('hcc-session',s);ui.edit=null;ui.delAsk=0;if(HCC.LS.get('hcc-child')==cid){HCC.LS.del('hcc-child');if(r.children[0])await pick(r.children[0].id);else $('rep').hidden=true}})}
+ if(id=='bDelAcc'){ui.openDel=1;if(!ui.accAsk){ui.accAsk=1;return render()}ui.accAsk=0;return call(async()=>{await HCC.api('deleteAccount').catch(e=>{throw e.message=='Không rõ thao tác'?new Error('Máy chủ chưa được cập nhật để xoá tài khoản, phụ huynh nhắn người quản lý giúp nhé.'):e});HCC.wipe();ui={step:'email',email:'',msg:'Đã xoá tài khoản và mọi dữ liệu',ok:true};$('rep').hidden=true})}
+ if(id=='bDel'){if(!ui.delAsk){ui.delAsk=1;return render()}const cid=b.dataset.id;return call(async()=>{const r=await HCC.api('deleteChild',{id:cid});const s=HCC.session();s.children=r.children;HCC.LS.set('hcc-session',s);HCC.wipe(cid);ui.edit=null;ui.delAsk=0;if(HCC.LS.get('hcc-child')==cid){HCC.LS.del('hcc-child');if(r.children[0])await pick(r.children[0].id);else $('rep').hidden=true}})}
 });
 render();
 if(HCC.API&&HCC.session()){const s=HCC.session();if(!HCC.child()&&s.children?.length)pick(s.children[0].id);else if(HCC.child()){report();HCC.pullAll(HCC.child().id).catch(()=>{})}

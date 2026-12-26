@@ -160,10 +160,21 @@ const ACTIONS = {
     const row = findRow(t, 0, r.id);
     if (!row || row.v[1] !== email) throw new Error('Không tìm thấy hồ sơ');
     t.deleteRow(row.i);
-    const s = tab('States');
-    const all = s.getDataRange().getValues();
-    for (let i = all.length - 1; i >= 1; i--) if (all[i][0] === r.id) s.deleteRow(i + 1);
+    deleteWhere('States', v => v[0] === r.id);
+    deleteWhere('Logs', v => v[2] === r.id);
     return me(email);
+  },
+
+  /** Xoá tài khoản và mọi dữ liệu đi kèm. Trang Allow (danh sách được mời) do người quản lý giữ. */
+  deleteAccount: function (r, email) {
+    const ids = rows(tab('Children')).filter(v => v[1] === email).map(v => v[0]);
+    deleteWhere('Logs', v => v[1] === email || ids.indexOf(v[2]) >= 0);
+    deleteWhere('States', v => ids.indexOf(v[0]) >= 0);
+    deleteWhere('Children', v => v[1] === email);
+    deleteWhere('Codes', v => v[0] === email);
+    deleteWhere('Users', v => v[0] === email);
+    deleteWhere('Sessions', v => v[1] === email);
+    return {};
   },
 
   setReport: function (r, email) {
@@ -247,6 +258,18 @@ function rows(t) {
   const v = t.getDataRange().getValues();
   v.shift();
   return v;
+}
+
+/** Xoá các dòng thoả điều kiện, gộp dòng liền nhau thành một lần xoá cho nhanh. */
+function deleteWhere(name, test) {
+  const t = tab(name);
+  const v = t.getDataRange().getValues();
+  for (let i = v.length - 1; i >= 1; i--) {
+    if (!test(v[i])) continue;
+    const end = i;
+    while (i > 1 && test(v[i - 1])) i--;
+    t.deleteRows(i + 1, end - i + 1);
+  }
 }
 
 function findRow(t, col, val) {
