@@ -26,6 +26,6 @@ Trang tiếng Anh ở `phat-am/`, mục luyện tập bài Scots ở `phat-am/sc
 Phần máy chủ nằm ở `server/` (Google Apps Script). Cách cài: [server/HUONG-DAN.md](server/HUONG-DAN.md).
 Các trang môn học dùng chung `common/hcc.js` (xem chú thích đầu tệp để gắn vào môn mới).
 
-## Giao diện Giáng sinh
+## Giao diện Tết 2027
 
-`common/noel.js` tự bật cảnh Giáng sinh và lời chúc của ông già Noel từ 1/12 đến hết 1/1, ngoài thời gian đó trang về giao diện thường. Sửa hoặc thêm lời chúc ở `WISH` và `RESULT` đầu tệp.
+`common/tet.js` bật cảnh Tết Đinh Mùi và lời chúc của bạn Dê Vàng, tự tắt sau Rằm tháng Giêng (20/2/2027). Sửa hoặc thêm lời chúc ở `WISH` và `RESULT` đầu tệp. Giao diện Giáng sinh cũ nằm ở `common/noel.js` trong commit e9df93a.
