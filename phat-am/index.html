@@ -87,6 +87,11 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .scw .y{background:light-dark(#b8f5d0,#1f5a3a)}.scw .n{background:light-dark(#ffd6d2,#5a1f1f);text-decoration:line-through wavy #e0453a}
 .scr ul{margin:6px 0;padding-left:20px}.note2{color:var(--mute);font-size:14px;margin-top:14px}
 .wk{display:flex;flex-wrap:wrap;gap:6px}.wk button{border:1px solid var(--ink);background:var(--bg);border-radius:20px;padding:6px 12px;min-height:40px}
+.crs{display:grid;gap:8px}.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,30%) 3.5em;gap:10px;align-items:center}
+.cr small{display:block;color:var(--mute);font-size:13px;line-height:1.35}.cr i{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.cr i b{display:block;height:100%;background:var(--ink)}.cr em{font-style:normal;font-weight:700;text-align:right}
+.sbs{display:grid;gap:10px}.sb{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.sb p{margin:4px 0}
+.sw{font:700 26px/1.3 "Space Grotesk",Inter,sans-serif}.sw i{color:var(--mute);font-style:normal;margin:0 2px}.sw small{font:400 15px Inter,sans-serif;color:var(--mute)}
+.sx{color:#e0453a;text-decoration:underline wavy #e0453a;text-decoration-thickness:2px}.scr h3{margin:18px 0 8px}
 #save{position:fixed;right:16px;bottom:16px;z-index:5;box-shadow:0 4px 16px #0004}
 footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -119,7 +124,14 @@ footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 <p class="sctxt" id="sctxt"></p>
 <div class="gr"><button class="btn alt" type="button" id="scplay">🔊 Nghe mẫu</button><button class="btn" type="button" id="scmic">🎙 Đọc và chấm</button><button class="btn alt" type="button" id="scnext">Câu khác</button></div>
 <div id="scres" role="status"></div>
-<p class="note2">Cách chấm: trình duyệt nhận dạng giọng anh thành chữ, rồi trang so từng từ với câu mẫu. Điểm = tỉ lệ từ máy nghe đúng, nhân với độ chắc chắn của máy. Máy không đo từng âm như giáo viên, nhưng từ bị nghe nhầm (sheep thành ship, think thành sink) thường chỉ đúng chỗ phát âm chưa chuẩn. Âm thanh được gửi tới máy chủ của hãng trình duyệt (Google trên Chrome, Apple trên Safari) để nhận dạng. Chạy trên Chrome, Edge, Safari; không chạy trên Firefox và trong ứng dụng Claude trên máy tính.</p></div>
+<details class="note2"><summary>Tiêu chí chấm điểm</summary><ul>
+<li><b>Từ đọc đúng (60 điểm):</b> phần trăm từ trong câu mà máy nghe ra đúng.</li>
+<li><b>Âm cuối (15 điểm):</b> các từ tận cùng bằng phụ âm, máy có nghe ra đúng âm cuối không. Đây là lỗi hay gặp nhất của người Việt.</li>
+<li><b>Âm khó với người Việt (15 điểm):</b> các từ có th, sh, ch, r, v, z, j hoặc nguyên âm dài ee, oo, ea.</li>
+<li><b>Độ rõ (10 điểm):</b> độ chắc chắn của máy khi nhận dạng.</li>
+<li>Câu không có từ thuộc một nhóm thì nhóm đó không tính, điểm quy về thang 100.</li>
+<li><b>Âm tiết chưa rõ:</b> trang chia từ đọc sai thành âm tiết theo chữ viết, rồi so với chữ máy nghe được. Âm tiết có chữ khác đi được tô đỏ. Đây là suy ra từ chữ máy nghe được, không phải số đo âm thanh: máy không trả về điểm từng âm.</li></ul></details>
+<p class="note2">Trang không đo từng âm như giáo viên, nhưng từ và âm tiết bị nghe nhầm (sheep thành ship, think thành sink) thường chỉ đúng chỗ phát âm chưa chuẩn. Âm thanh được gửi tới máy chủ của hãng trình duyệt (Google trên Chrome, Apple trên Safari) để nhận dạng. Chạy trên Chrome, Edge, Safari; không chạy trên Firefox và trong ứng dụng Claude trên máy tính.</p></div>
 <div class="grid"><div class="box"><h2>Điểm 7 ngày</h2><div class="days" id="scdays"></div></div><div class="box"><h2>Từ cần luyện lại</h2><div id="scweak"></div></div></div>
 </section>
 <section id="ipa"><h2>Bảng IPA: 44 âm</h2><p>Bấm một ô để nghe từ ví dụ. Âm được gạch chân trong từ. Học theo hàng: so sánh từng cặp ngắn và dài, vô thanh và hữu thanh.</p><div id="ipat"></div></section>
@@ -325,9 +337,9 @@ $('scnext').addEventListener('click',()=>{const o=[...sel2.options].filter(o=>o.
 $('scplay').addEventListener('click',()=>{const t=tgt();if(t)speak(t,null)});
 const CONF=[...PAIRS,...VP.map(r=>[r[0],r[1]]),...FS.flatMap(r=>[[r[0],r[1]],[r[1],r[2]],[r[0],r[2]]])];
 const tipFor=(w,h)=>{if(!h)return 'Máy không nghe ra từ này: đọc rõ và to hơn, đừng nuốt âm.';
-if(h===w.replace(/(e?s|e?d)$/,'')||h+'s'===w||h+'es'===w||h+'d'===w||h+'ed'===w)return 'Thiếu âm cuối. Đọc rõ đuôi '+(/s$/.test(w)?'-s':'-ed')+' (xem bài Âm cuối).';
-if(/^th/.test(w)&&!/^th/.test(h))return 'Âm th: đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi, đừng đọc thành t, d hay s.';
-if(/^sh/.test(w)&&/^s[^h]/.test(h))return 'Âm sh /ʃ/: chu môi tròn, "suỵt", không đọc thành s.';
+if(h===w.replace(/(e?s|e?d)$/,'')&&/(s|d)$/.test(w)||h+'s'===w||h+'es'===w||h+'d'===w||h+'ed'===w)return 'Thiếu âm cuối. Đọc rõ đuôi '+(/s$/.test(w)?'-s':'-ed')+' (xem bài Âm cuối).';
+if(/th/.test(w)&&!/th/.test(h))return 'Âm th: đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi, đừng đọc thành t, d hay s.';
+if(/sh/.test(w)&&!/sh/.test(h)&&/s/.test(h))return 'Âm sh /ʃ/: chu môi tròn, "suỵt", không đọc thành s.';
 if(/^s[^h]/.test(w)&&/^sh/.test(h))return 'Âm s: môi dẹt như cười, không chu môi.';
 if(/^ch/.test(w)&&/^sh/.test(h))return 'Âm ch /tʃ/: bật mạnh đầu lưỡi, không đọc thành sh.';
 if(/^r/.test(w)&&/^l/.test(h)||/^l/.test(w)&&/^r/.test(h))return 'Phân biệt r (cong lưỡi, không chạm vòm) và l (đầu lưỡi chạm lợi trên).';
@@ -335,18 +347,39 @@ if(/^v/.test(w)&&/^[fbw]/.test(h))return 'Âm v: răng trên chạm môi dưới
 const v=VP.find(r=>(r[0]===w&&r[1]===h)||(r[1]===w&&r[0]===h));if(v){const i=v[0]===w?2:3;return 'Nguyên âm /'+v[i]+'/: máy nghe thành '+h+' /'+v[i===2?3:2]+'/. '+((IPAI.find(x=>x[0]===v[i])||[])[3]||'')}
 const f=FS.find(r=>r.includes(w)&&r.includes(h));if(f)return 'Âm cuối chưa rõ: '+w+' bị nghe thành '+h+'.';
 if(CONF.some(c=>c.includes(w)&&c.includes(h)))return 'Hai từ này chỉ khác một âm, nghe mẫu và tập chậm lại.';
-return 'Máy nghe thành "'+h+'". Nghe mẫu rồi đọc chậm từng âm tiết.'};
+return 'Nghe mẫu rồi đọc chậm từng âm tiết, chú ý phần tô đỏ.'};
 const align=(a,b)=>{const n=a.length,m=b.length,D=[...Array(n+1)].map((_,i)=>[...Array(m+1)].map((_,j)=>i?j?0:i:j));
 for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
-const r=[];let i=n,j=m;while(i>0){if(j>0&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){r.unshift([a[i-1],b[j-1]]);i--;j--}else if(D[i][j]===D[i-1][j]+1){r.unshift([a[i-1],null]);i--}else j--}return r};
+const r=[];let i=n,j=m;while(i>0){if(j>0&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){r.unshift([a[i-1],b[j-1]]);i--;j--}else if(D[i][j]===D[i-1][j]+1){r.unshift([a[i-1],null]);i--}else{r.unshift([null,b[j-1]]);j--}}
+const o=[];let ins=[];r.forEach(e=>{if(e[0]==null){ins.push(e[1]);return}const h=e[0]===e[1]?e[1]:[...ins,e[1]].filter(Boolean).join(' ')||null;o.push([e[0],h]);ins=[]});return o};
+const SYLK=Object.fromEntries([...STR.map(r=>[r[0].toLowerCase(),r[1]]),...RS.map(r=>[r[0].toLowerCase(),r[1]])].map(([w,x])=>[w,x.toLowerCase().split(' ')]).filter(([w,x])=>x.join('')===w));
+const DG={th:'Θ',sh:'Σ',ch:'Χ',ph:'Φ',ck:'Κ',ng:'Ŋ',wh:'Ω'},UD=Object.fromEntries(Object.entries(DG).map(([k,v])=>[v,k]));
+const syl=w=>{w=w.toLowerCase();if(SYLK[w])return SYLK[w];let z=w.replace(/th|sh|ch|ph|ck|ng|wh/g,m=>DG[m]);let p=z.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy]*$|[^aeiouy](?=[^aeiouy]))?/g)||[z];
+if(p.join('')!==z)p=[z];
+const last=p[p.length-1];if(p.length>1&&(/^[^aeiouy]e$/.test(last)&&!/le$/.test(z)||/^[^aeiouy]?ed$/.test(last)&&!/[td]ed$/.test(z)||/^[^aeiouy]es$/.test(last)&&!/(s|x|z|Σ|Χ|ge|ce)es$/.test(z)))p=[...p.slice(0,-2),p[p.length-2]+last];
+return p.map(x=>x.replace(/[ΘΣΧΦΚŊΩ]/g,c=>UD[c]))};
+const charBad=(w,h)=>{const a=w.toLowerCase(),b=(h||'').toLowerCase().replace(/ /g,''),n=a.length,m=b.length;const bad=Array(n).fill(!h);if(!h)return bad;
+const D=[...Array(n+1)].map((_,i)=>[...Array(m+1)].map((_,j)=>i?j?0:i:j));for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+let i=n,j=m;while(i>0||j>0){if(i>0&&j>0&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){if(a[i-1]!==b[j-1])bad[i-1]=true;i--;j--}else if(i>0&&D[i][j]===D[i-1][j]+1){bad[i-1]=true;i--}else{bad[Math.max(0,Math.min(n-1,i-1))]=true;j--}}return bad};
+const sylBad=(w,h)=>{const sy=syl(w),cb=charBad(w,h);let k=0;return sy.map(x=>{const r=[x,cb.slice(k,k+x.length).some(Boolean)];k+=x.length;return r})};
+const HARD=/th|sh|ch|r|v|z|j|ee|oo|ea/;
+const CRIT=[['Từ đọc đúng',60,'Phần trăm từ trong câu mà máy nghe ra đúng.'],['Âm cuối',15,'Các từ tận cùng bằng phụ âm (cats, worked, month): máy có nghe ra đúng âm cuối không.'],['Âm khó với người Việt',15,'Các từ có th, sh, ch, r, v, z, j hoặc nguyên âm dài ee, oo, ea: máy có nghe ra đúng không.'],['Độ rõ',10,'Độ chắc chắn của máy khi nhận dạng. Nếu máy phải chọn phương án thứ hai thì bị trừ.']];
 const grade=(t,alts)=>{const tw=norm(t);let best=null;
 alts.forEach((al,k)=>{const al2=align(tw,norm(al.t)),ok=al2.filter(x=>x[0]===x[1]).length;const sc=ok/tw.length*(k?0.85:1);if(!best||sc>best.sc)best={sc,al:al2,t:al.t,c:al.c,k}});
-const conf=best.c>0?best.c:null;const score=Math.round(100*best.sc*(conf!=null?(0.75+0.25*conf):0.95));return{...best,score,conf}};
+const al=best.al,conf=best.c>0?best.c:null,frac=(xs,f)=>xs.length?xs.filter(f).length/xs.length:null;
+const fin=al.filter(x=>/[bcdfgklmnpqrstvxz]$/.test(x[0])),hard=al.filter(x=>HARD.test(x[0]));
+const parts=[frac(al,x=>x[0]===x[1]),frac(fin,x=>x[0]===x[1]||(x[1]&&x[1].slice(-1)===x[0].slice(-1))),frac(hard,x=>x[0]===x[1]),conf!=null?conf*(best.k?0.8:1):(best.k?0.6:0.8)];
+const pts=parts.map((v,i)=>v==null?null:Math.round(v*CRIT[i][1]));
+const max=CRIT.reduce((s,c,i)=>s+(pts[i]==null?0:c[1]),0),got=pts.reduce((s,v)=>s+(v||0),0);
+return{...best,conf,pts,n:[al.length,fin.length,hard.length],score:Math.round(100*got/max)}};
+const ipaOf=w=>{const x=items.find(y=>y.t.toLowerCase()===w&&/^\//.test(y.i));return x?x.i:''};
 const render=(t,r)=>{const bad=r.al.filter(x=>x[0]!==x[1]);
-$('scres').innerHTML=`<div class="scr"><p><span class="big">${r.score}</span> / 100 · ${r.score>=90?'Rất chuẩn!':r.score>=75?'Khá tốt, sửa thêm chút nữa.':r.score>=50?'Đạt một nửa, xem các từ đỏ.':'Cần luyện lại, nghe mẫu rồi đọc chậm.'}</p>
+const rows=CRIT.map(([n,mx,d],i)=>r.pts[i]==null?`<div class="cr"><span><b>${n}</b><small>Câu này không có từ thuộc nhóm này, không tính.</small></span><i></i><em>–</em></div>`:`<div class="cr"><span><b>${n}</b><small>${d}${i==1||i==2?' ('+r.n[i]+' từ)':''}${i==3&&r.conf==null?' Trình duyệt không báo độ chắc chắn, điểm phần này là ước lượng.':''}</small></span><i><b style="width:${r.pts[i]/mx*100}%"></b></i><em>${r.pts[i]}/${mx}</em></div>`).join('');
+$('scres').innerHTML=`<div class="scr"><p><span class="big">${r.score}</span> / 100 · ${r.score>=90?'Rất chuẩn!':r.score>=75?'Khá tốt, sửa thêm chút nữa.':r.score>=50?'Đạt một nửa, xem các âm tiết đỏ.':'Cần luyện lại, nghe mẫu rồi đọc chậm.'}</p>
 <div class="scw">${(()=>{const o=t.split(/\s+/).filter(w=>norm(w).length);return r.al.map((x,i)=>`<span class="${x[0]===x[1]?'y':'n'}">${esc(o.length===r.al.length?o[i]:x[0])}</span>`).join('')})()}</div>
 <p>Máy nghe được: <b>${esc(r.t)}</b>${r.conf!=null?' · độ chắc chắn '+Math.round(r.conf*100)+'%':''}</p>
-${bad.length?`<ul>${bad.map(x=>`<li><b>${esc(x[0])}</b>: ${esc(tipFor(x[0],x[1]))}</li>`).join('')}</ul>`:''}</div>`};
+<h3>Điểm theo tiêu chí</h3><div class="crs">${rows}</div>
+${bad.length?`<h3>Âm tiết chưa rõ</h3><div class="sbs">${bad.map(x=>{const sb=sylBad(x[0],x[1]),ip=ipaOf(x[0]);return `<div class="sb"><p class="sw">${sb.map(([y,b])=>`<span class="${b?'sx':'so'}">${esc(y)}</span>`).join('<i>·</i>')}${ip?` <small>${esc(ip)}</small>`:''}</p><p>${x[1]?'Máy nghe thành <b>'+esc(x[1])+'</b>. ':'Máy không nghe ra từ này. '}${sb.length>1&&sb.some(z=>z[1])&&x[1]?'Âm tiết tô đỏ là phần khác với chữ máy nghe được. ':''}${esc(tipFor(x[0],x[1]))}</p><button class="btn alt" type="button" data-say="${esc(x[0])}">🔊 Nghe ${esc(x[0])}</button></div>`}).join('')}</div>`:'<p>Không có âm tiết nào bị nghe sai.</p>'}</div>`};
 let rec=null;
 $('scmic').addEventListener('click',()=>{const b=$('scmic'),t=tgt();if(!t)return;
 if(rec){rec.stop();return}
