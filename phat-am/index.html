@@ -92,6 +92,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .sbs{display:grid;gap:10px}.sb{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.sb p{margin:4px 0}
 .sw{font:700 26px/1.3 "Space Grotesk",Inter,sans-serif}.sw i{color:var(--mute);font-style:normal;margin:0 2px}.sw small{font:400 15px Inter,sans-serif;color:var(--mute)}
 .sx{color:#e0453a;text-decoration:underline wavy #e0453a;text-decoration-thickness:2px}.scr h3{margin:18px 0 8px}
+#vlv{margin-top:10px}#vlv .chip.on{background:var(--ink);color:var(--bg)}.lv{font-weight:700;color:var(--ink)}
 #vtop .chip.on{background:var(--ink);color:var(--bg)}.vg{margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:10px}
 .vc{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}.vc.ok{background:var(--mint);border-color:light-dark(#1a9e57,#7be3a6)}
@@ -142,7 +143,7 @@ footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 <p class="note2">Trang không đo từng âm như giáo viên, nhưng từ và âm tiết bị nghe nhầm (sheep thành ship, think thành sink) thường chỉ đúng chỗ phát âm chưa chuẩn. Âm thanh được gửi tới máy chủ của hãng trình duyệt (Google trên Chrome, Apple trên Safari) để nhận dạng. Chạy trên Chrome, Edge, Safari; không chạy trên Firefox và trong ứng dụng Claude trên máy tính.</p></div>
 <div class="grid"><div class="box"><h2>Điểm 7 ngày</h2><div class="days" id="scdays"></div></div><div class="box"><h2>Từ cần luyện lại</h2><div id="scweak"></div></div></div>
 </section>
-<section id="ipa"><h2>Bảng IPA: 44 âm</h2><p>Bấm một ô để nghe từ ví dụ. Âm được gạch chân trong từ. Học theo hàng: so sánh từng cặp ngắn và dài, vô thanh và hữu thanh.</p><div id="ipat"></div></section>
+<section id="ipa"><h2>Bảng IPA: 44 âm</h2><p>Bảng theo hệ 44 âm quen dùng ở Việt Nam (có cả âm Anh-Anh như /ɒ/, /əʊ/). Phiên âm từ vựng trên trang dùng giọng Mỹ. Bấm một ô để nghe từ ví dụ. Âm được gạch chân trong từ. Học theo hàng: so sánh từng cặp ngắn và dài, vô thanh và hữu thanh.</p><div id="ipat"></div></section>
 <section id="quy-tac"><h2>Quy tắc cần nhớ</h2><div id="qt"></div><p class="src">Tổng hợp và diễn đạt lại từ: <a href="https://prepedu.com/vi/blog/quy-tac-phat-am-tieng-anh">Prep, Quy tắc phát âm tiếng Anh</a> · <a href="https://ece.edu.vn/bang-phien-am-ipa/">ECE, Bảng phiên âm IPA</a> · <a href="https://zim.vn/thuc-hanh-phat-am-tap-trung-vao-do-chinh-xac-bc6b">ZIM, Thực hành phát âm tập trung vào độ chính xác</a>.</p></section>
 <section id="tro-choi"><h2>Trò chơi luyện tập</h2><p>Trò chơi xếp theo 6 giai đoạn của lộ trình. Mỗi trò 10 câu, bấm 🔊 để nghe lại bao nhiêu lần cũng được. Bài kiểm tra cuối giai đoạn đạt từ 8/10 thì giai đoạn được tự đánh dấu xong.</p>
 <div id="gl"></div>
@@ -150,9 +151,10 @@ footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 <section id="tu-vung"><h2>Từ vựng theo chủ đề</h2>
 <p>Chọn chủ đề, bấm hình để nghe từ, bấm 🔊 để nghe câu ví dụ, rồi đánh dấu ✓ khi đã nhớ và đọc chuẩn. Câu ví dụ của từng chủ đề cũng có trong phần Ghi âm và Chấm điểm.</p>
 <div class="chips" id="vtop"></div>
+<div class="chips" id="vlv" aria-label="Lọc theo cấp độ"></div>
 <div class="gl vg" id="vgames"></div>
 <div class="vgrid" id="vgrid"></div>
-<p class="src">Danh sách chủ đề tham khảo bài <a href="https://zim.vn/1000-tu-vung-tieng-anh-theo-chu-de">1000 từ vựng tiếng Anh theo chủ đề của ZIM</a>. Từ, phiên âm Anh-Mỹ và câu ví dụ do Teacher tự soạn.</p></section>
+<p class="src">Danh sách chủ đề tham khảo bài <a href="https://zim.vn/1000-tu-vung-tieng-anh-theo-chu-de">1000 từ vựng tiếng Anh theo chủ đề của ZIM</a>. Từ, phiên âm Anh-Mỹ và câu ví dụ do Teacher tự soạn. Phiên âm đã đối chiếu với <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a> (giọng Mỹ), cách ghi theo kiểu từ điển Oxford Learner's (bản Mỹ). Cấp độ theo <a href="https://github.com/openlanguageprofiles/olp-en-cefrj">CEFR-J Wordlist 1.5</a> (Tono Laboratory, TUFS); từ không có trong danh sách ghi "chưa xếp cấp".</p></section>
 <div id="m"></div>
 </main>
 <footer class="w">Tiến độ tự lưu trên trình duyệt của máy này. Giọng đọc lấy từ máy, giọng "Google US English" hoặc "Samantha" thường rõ nhất.<br>Hình minh họa: Fluent Emoji 3D của Microsoft (giấy phép MIT).</footer>
@@ -162,12 +164,12 @@ footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 {
 const L=[
 {id:'bai-1',t:'Âm cuối',parts:[
-{h:'Đuôi -s đọc /s/ (bật hơi, không rung cổ)',w:[['cats','/kæts/'],['books','/bʊks/'],['likes','/laɪks/'],['stops','/stɒps/']]},
-{h:'Đuôi -s đọc /z/ (rung cổ như tiếng ong)',w:[['dogs','/dɒɡz/'],['plays','/pleɪz/'],['cars','/kɑːrz/'],['calls','/kɔːlz/']]},
-{h:'Đuôi -es đọc /ɪz/ (thêm một âm tiết)',w:[['watches','/ˈwɒtʃɪz/'],['buses','/ˈbʌsɪz/'],['boxes','/ˈbɒksɪz/']]},
-{h:'Đuôi -ed đọc /t/',w:[['worked','/wɜːkt/'],['stopped','/stɒpt/'],['watched','/wɒtʃt/']]},
+{h:'Đuôi -s đọc /s/ (bật hơi, không rung cổ)',w:[['cats','/kæts/'],['books','/bʊks/'],['likes','/laɪks/'],['stops','/stɑːps/']]},
+{h:'Đuôi -s đọc /z/ (rung cổ như tiếng ong)',w:[['dogs','/dɔːɡz/'],['plays','/pleɪz/'],['cars','/kɑːrz/'],['calls','/kɔːlz/']]},
+{h:'Đuôi -es đọc /ɪz/ (thêm một âm tiết)',w:[['watches','/ˈwɑːtʃɪz/'],['buses','/ˈbʌsɪz/'],['boxes','/ˈbɑːksɪz/']]},
+{h:'Đuôi -ed đọc /t/',w:[['worked','/wɜːrkt/'],['stopped','/stɑːpt/'],['watched','/wɑːtʃt/']]},
 {h:'Đuôi -ed đọc /d/',w:[['played','/pleɪd/'],['called','/kɔːld/'],['rained','/reɪnd/']]},
-{h:'Đuôi -ed đọc /ɪd/ (chỉ sau t, d)',w:[['wanted','/ˈwɒntɪd/'],['needed','/ˈniːdɪd/']]}],
+{h:'Đuôi -ed đọc /ɪd/ (chỉ sau t, d)',w:[['wanted','/ˈwɑːntɪd/'],['needed','/ˈniːdɪd/']]}],
 s:['She <b>likes</b> <b>cats</b> and <b>dogs</b>.','I <b>worked</b> late and <b>watched</b> a movie.','He <b>wanted</b> to play, but it <b>rained</b>.']},
 {id:'bai-2',t:'Trọng âm và nối âm',parts:[
 {h:'Danh từ, tính từ: nhấn âm đầu',w:[['table','TA-ble'],['happy','HAP-py'],['a project','PRO-ject (danh từ)']]},
@@ -183,8 +185,8 @@ tip:'Chữ gạch chân là chữ nhấn. Từ nhỏ như a, of, to, and đọc 
 s:['<b>Thank</b> you for <b>this</b> <b>thing</b>.','I <b>think</b> <b>the</b> <b>weather</b> is nice <b>this</b> <b>month</b>.','My <b>mother</b> and <b>father</b> live <b>there</b>.'],
 tip:'Soi gương: phải thấy đầu lưỡi thò ra một chút khi đọc th.'},
 {id:'bai-4',t:'Âm sh, ch',parts:[
-{h:'/ʃ/ (sh): chu môi tròn, thổi hơi "suỵt" (khác /s/ tiếng Việt)',w:[['she','/ʃiː/'],['shop','/ʃɒp/'],['wash','/wɒʃ/'],['English','/ˈɪŋɡlɪʃ/']]},
-{h:'/tʃ/ (ch): như /ʃ/ nhưng bật mạnh từ đầu lưỡi chạm lợi',w:[['check','/tʃek/'],['chair','/tʃeər/'],['lunch','/lʌntʃ/'],['teacher','/ˈtiːtʃər/']]},
+{h:'/ʃ/ (sh): chu môi tròn, thổi hơi "suỵt" (khác /s/ tiếng Việt)',w:[['she','/ʃiː/'],['shop','/ʃɑːp/'],['wash','/wɑːʃ/'],['English','/ˈɪŋɡlɪʃ/']]},
+{h:'/tʃ/ (ch): như /ʃ/ nhưng bật mạnh từ đầu lưỡi chạm lợi',w:[['check','/tʃek/'],['chair','/tʃer/'],['lunch','/lʌntʃ/'],['teacher','/ˈtiːtʃər/']]},
 {h:'Cặp dễ nhầm',w:[['see','/s/'],['she','/ʃ/'],['sip','/s/'],['ship','/ʃ/'],['share','/ʃ/'],['chair','/tʃ/']]}],
 s:['<b>She</b> <b>sells</b> <b>shoes</b> at the <b>shop</b>.','My <b>teacher</b> <b>checks</b> my <b>English</b> after <b>lunch</b>.','<b>Wash</b> your <b>hands</b> before you <b>eat</b>.'],
 tip:'Đọc /ʃ/ môi chu tròn ra trước, đọc /s/ môi dẹt, cười nhẹ.'}];
@@ -199,6 +201,7 @@ const LS='phatam-state';
 let S;try{S=JSON.parse($('st').textContent)}catch(e){S={mastered:{},days:{},updated:0}}
 try{const loc=JSON.parse(localStorage.getItem(LS)||'null');if(loc&&loc.updated>S.updated){S=loc;var pend=true}}catch(e){}
 S.mastered=S.mastered||{};S.days=S.days||{};
+{const KM={"bai-1|stops|/stɒps/": "bai-1|stops|/stɑːps/", "bai-1|dogs|/dɒɡz/": "bai-1|dogs|/dɔːɡz/", "bai-1|watches|/ˈwɒtʃɪz/": "bai-1|watches|/ˈwɑːtʃɪz/", "bai-1|boxes|/ˈbɒksɪz/": "bai-1|boxes|/ˈbɑːksɪz/", "bai-1|worked|/wɜːkt/": "bai-1|worked|/wɜːrkt/", "bai-1|stopped|/stɒpt/": "bai-1|stopped|/stɑːpt/", "bai-1|watched|/wɒtʃt/": "bai-1|watched|/wɑːtʃt/", "bai-1|wanted|/ˈwɒntɪd/": "bai-1|wanted|/ˈwɑːntɪd/", "bai-4|shop|/ʃɒp/": "bai-4|shop|/ʃɑːp/", "bai-4|wash|/wɒʃ/": "bai-4|wash|/wɑːʃ/", "bai-4|chair|/tʃeər/": "bai-4|chair|/tʃer/"};for(const[a,b]of Object.entries(KM))if(S.mastered[a]){S.mastered[b]=1;delete S.mastered[a]}}
 let dirty=typeof pend!=='undefined';
 const touch=()=>{S.updated=Date.now();dirty=true;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){};$('save').hidden=!art};
 const cell=x=>`<div class="it${S.mastered[x.k]?' ok':''}" data-k="${esc(x.k)}"><button class="say" type="button">${x.s?'🔊 '+x.h:(P[x.t]?im(x.t,'pic'):'')+esc(x.t)+`<small>${esc(x.i)}${P[x.t]?' · '+esc(P[x.t][1]):''}</small>`}</button><button class="tick" type="button" aria-label="Đánh dấu đã thuộc">${S.mastered[x.k]?'✓':'○'}</button></div>`;
@@ -323,7 +326,7 @@ ngudieu:()=>{const [t,u,why]=rnd(INT);return{say:t,show:t,q:'Cuối câu lên gi
 GS.forEach((a,i)=>mk['kt'+i]=()=>mk[rnd(a)]());
 let vt=0;S.voc=S.voc||{};
 const vimg=(w,c)=>w[4]?`<img class="${c}" src="img/${w[4]}.webp" alt="" width="256" height="256" loading="lazy">`:`<span class="${c}" style="font-size:60px">${w[3]}</span>`;
-const VW=()=>VOC[vt][1];
+let vl='';const VWA=()=>VOC[vt][1];const VW=()=>{const a=VWA().filter(w=>!vl||(w[6]||'?')===vl);return a.length>=4?a:VWA()};
 Object.assign(G,{v1:{n:'Nghe chọn hình',d:'Nghe từ, chọn đúng hình'},v2:{n:'Nhìn hình chọn từ',d:'Hình này là từ nào?'},v3:{n:'Nghĩa sang từ',d:'Đọc nghĩa tiếng Việt, chọn từ tiếng Anh'},v4:{n:'Nghe và viết',d:'Nghe rồi gõ lại từ'},v5:{n:'Điền từ vào câu',d:'Nghe câu ví dụ, chọn từ còn thiếu'}});
 const vopt=w=>mix([w,...mix(VW().filter(x=>x[0]!==w[0]&&x[3]!==w[3])).slice(0,3)]);
 Object.assign(mk,{
@@ -335,8 +338,10 @@ v5:()=>{const c=VW().filter(x=>new RegExp('\\b'+x[0]+'\\b','i').test(x[5]));cons
 const vrender=()=>{const ws=VW();
 $('vtop').innerHTML=VOC.map(([t,a],i)=>`<button class="chip${i==vt?' on':''}" type="button" data-vt="${i}">${esc(t)} · ${a.filter(w=>S.voc[t+'|'+w[0]]).length}/${a.length}</button>`).join('');
 $('vgames').innerHTML=['v1','v2','v3','v4','v5'].map(gcard).join('');
-$('vgrid').innerHTML=ws.map((w,i)=>{const k=VOC[vt][0]+'|'+w[0],ok=S.voc[k];return `<div class="vc${ok?' ok':''}"><button class="vw" type="button" data-say="${esc(w[0])}">${vimg(w,'')}<b>${esc(w[0])}</b><small>${esc(w[1])}</small></button><div class="vm">${esc(w[2])}</div><button class="vs" type="button" data-say="${esc(w[5])}">🔊 ${esc(w[5])}</button><button class="vt" type="button" data-vk="${esc(k)}">${ok?'✓ Đã nhớ':'○ Đánh dấu đã nhớ'}</button></div>`}).join('')};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-vt]');if(t){vt=+t.dataset.vt;try{localStorage.setItem('phatam-vt',vt)}catch(x){}vrender();return}
+const LV=['A1','A2','B1','B2','C1','C2','?'],cnt=l=>VWA().filter(w=>(w[6]||'?')===l).length;
+$('vlv').innerHTML=`<button class="chip${vl==''?' on':''}" type="button" data-vl="">Mọi cấp độ</button>`+LV.filter(l=>cnt(l)).map(l=>`<button class="chip${vl==l?' on':''}" type="button" data-vl="${l}">${l=='?'?'Chưa xếp cấp':l} · ${cnt(l)}</button>`).join('');
+$('vgrid').innerHTML=VWA().filter(w=>!vl||(w[6]||'?')===vl).map((w,i)=>{const k=VOC[vt][0]+'|'+w[0],ok=S.voc[k];return `<div class="vc${ok?' ok':''}"><button class="vw" type="button" data-say="${esc(w[0])}">${vimg(w,'')}<b>${esc(w[0])}</b><small>${esc(w[1])} · <span class="lv" title="${w[6]?'Cấp độ theo CEFR-J':'Từ này không có trong danh sách CEFR-J'}">${w[6]||'chưa xếp cấp'}</span></small></button><div class="vm">${esc(w[2])}</div><button class="vs" type="button" data-say="${esc(w[5])}">🔊 ${esc(w[5])}</button><button class="vt" type="button" data-vk="${esc(k)}">${ok?'✓ Đã nhớ':'○ Đánh dấu đã nhớ'}</button></div>`}).join('')};
+document.addEventListener('click',e=>{const lb=e.target.closest('[data-vl]');if(lb){vl=lb.dataset.vl;vrender();return}const t=e.target.closest('[data-vt]');if(t){vt=+t.dataset.vt;vl='';try{localStorage.setItem('phatam-vt',vt)}catch(x){}vrender();return}
 const k=e.target.closest('[data-vk]');if(k){const key=k.dataset.vk;if(S.voc[key])delete S.voc[key];else S.voc[key]=1;touch();vrender()}});
 try{const x=+localStorage.getItem('phatam-vt');if(x>0&&x<VOC.length)vt=x}catch(e){}
 let g=null;
