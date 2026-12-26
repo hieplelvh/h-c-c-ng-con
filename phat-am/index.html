@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teacher phát âm</title>
-<meta name="claude:search" content="Dashboard học phát âm tiếng Anh cho người Việt: chuỗi ngày học, số từ đã thuộc, tiến độ từng bài, biểu đồ lượt luyện 7 ngày và bộ luyện hôm nay, lộ trình học phát âm chuẩn 6 giai đoạn, bảng IPA 44 âm bấm nghe được, quy tắc trọng âm, nối âm, ngữ điệu, ghi âm so sánh, cùng 14 trò chơi xếp theo 6 giai đoạn (ký hiệu IPA, đọc phiên âm, vô thanh hữu thanh, nguyên âm ngắn dài, âm cuối, quy tắc trọng âm, nối âm, ngắt nhịp, ngữ điệu...) và bài kiểm tra cuối mỗi giai đoạn. Bấm từ hoặc câu để nghe đọc mẫu, đánh dấu từ đã thuộc. Gồm âm cuối, trọng âm, nối âm, âm th, âm sh/ch. Có lối vào mục luyện tập bài Scots cho con.">
+<meta name="claude:search" content="Dashboard học phát âm tiếng Anh cho người Việt: chuỗi ngày học, số từ đã thuộc, tiến độ từng bài, biểu đồ lượt luyện 7 ngày và bộ luyện hôm nay, chấm điểm phát âm bằng micro (nhận dạng giọng nói, tô đỏ từ đọc sai và gợi ý sửa), lộ trình học phát âm chuẩn 6 giai đoạn, bảng IPA 44 âm bấm nghe được, quy tắc trọng âm, nối âm, ngữ điệu, ghi âm so sánh, cùng 14 trò chơi xếp theo 6 giai đoạn (ký hiệu IPA, đọc phiên âm, vô thanh hữu thanh, nguyên âm ngắn dài, âm cuối, quy tắc trọng âm, nối âm, ngắt nhịp, ngữ điệu...) và bài kiểm tra cuối mỗi giai đoạn. Bấm từ hoặc câu để nghe đọc mẫu, đánh dấu từ đã thuộc. Gồm âm cuối, trọng âm, nối âm, âm th, âm sh/ch. Có lối vào mục luyện tập bài Scots cho con.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0d);--ink:light-dark(#111,#f2f2f2);--mint:light-dark(#b8f5d0,#1f5a3a);--line:light-dark(#ddd,#333);--mute:light-dark(#555,#aaa);--card:light-dark(#f6f6f6,#181818)}
@@ -82,6 +82,11 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{border:1px solid var(--ink);background:var(--bg);border-radius:20px;padding:6px 12px;min-height:40px;font-size:14px;font-weight:600}.chip:hover{background:var(--mint)}.chip.kt{background:var(--ink);color:var(--bg)}
 .gs h3{margin:22px 0 8px}.gc.kt{background:var(--ink);color:var(--bg)}.gc.kt span{color:inherit;opacity:.8}
 .ipaq{font:700 34px/1.2 "Space Grotesk",Inter,sans-serif}.gq u{text-decoration-thickness:3px}
+.sc select{width:100%;flex:1 1 260px}.sctxt{font:700 clamp(24px,5vw,34px)/1.25 "Space Grotesk",Inter,sans-serif;margin:14px 0}
+.big{font:700 56px/1 "Space Grotesk",sans-serif}.scw{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.scw span{padding:6px 10px;border-radius:8px;font-weight:600;font-size:18px}
+.scw .y{background:light-dark(#b8f5d0,#1f5a3a)}.scw .n{background:light-dark(#ffd6d2,#5a1f1f);text-decoration:line-through wavy #e0453a}
+.scr ul{margin:6px 0;padding-left:20px}.note2{color:var(--mute);font-size:14px;margin-top:14px}
+.wk{display:flex;flex-wrap:wrap;gap:6px}.wk button{border:1px solid var(--ink);background:var(--bg);border-radius:20px;padding:6px 12px;min-height:40px}
 #save{position:fixed;right:16px;bottom:16px;z-index:5;box-shadow:0 4px 16px #0004}
 footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -92,7 +97,7 @@ footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 <p>Bấm vào từ hay câu để nghe đọc mẫu, đọc to theo, rồi bấm ✓ khi đã đọc chuẩn.</p>
 <div class="stats" id="stats"></div>
 </div></header>
-<nav class="nav"><div class="w"><a href="scots/">Bài Scots</a><a href="#phuong-phap">Lộ trình</a><a href="#ipa">Bảng IPA</a><a href="#quy-tac">Quy tắc</a><a href="#hom-nay">Hôm nay</a><a href="#tro-choi">Trò chơi</a><a href="#bai-1">Âm cuối</a><a href="#bai-2">Trọng âm, nối âm</a><a href="#bai-3">Âm th</a><a href="#bai-4">Âm sh, ch</a></div></nav>
+<nav class="nav"><div class="w"><a href="scots/">Bài Scots</a><a href="#phuong-phap">Lộ trình</a><a href="#ipa">Bảng IPA</a><a href="#quy-tac">Quy tắc</a><a href="#cham-diem">Chấm điểm</a><a href="#hom-nay">Hôm nay</a><a href="#tro-choi">Trò chơi</a><a href="#bai-1">Âm cuối</a><a href="#bai-2">Trọng âm, nối âm</a><a href="#bai-3">Âm th</a><a href="#bai-4">Âm sh, ch</a></div></nav>
 <main class="w">
 <a class="scots" href="scots/"><span><b>Luyện tập bài Scots</b>Bài của con ở trung tâm, mới nhất: Pocket Money. Từ vựng có hình, luyện âm, truyện ngắn và 8 trò chơi.</span><img src="scots/hinh/candy.svg" alt=""><img src="scots/hinh/purse.svg" alt=""></a>
 <div class="grid">
@@ -108,6 +113,14 @@ footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 <div class="box"><h2>Một buổi luyện 15 phút</h2><div id="loop"></div></div>
 <div class="box" id="rec"><h2>Ghi âm và so sánh</h2><p>Chọn một từ hay câu, nghe mẫu, ghi giọng của anh rồi nghe lại liền nhau để tìm chỗ khác.</p>
 <div class="gr"><input class="gi" id="rtxt" value="I think the weather is nice this month." aria-label="Câu để luyện"><button class="btn alt" type="button" id="rplay">🔊 Nghe mẫu</button><button class="btn" type="button" id="rrec">⏺ Ghi âm</button><button class="btn alt" type="button" id="rme" disabled>▶ Nghe giọng anh</button></div><p class="fb" id="rmsg" role="status"></p></div>
+</section>
+<section id="cham-diem"><h2>Chấm điểm phát âm</h2>
+<div class="box sc"><div class="gr"><select id="sct" aria-label="Chọn câu hoặc từ để đọc"></select><input class="gi" id="scc" placeholder="Hoặc gõ câu anh muốn đọc" hidden></div>
+<p class="sctxt" id="sctxt"></p>
+<div class="gr"><button class="btn alt" type="button" id="scplay">🔊 Nghe mẫu</button><button class="btn" type="button" id="scmic">🎙 Đọc và chấm</button><button class="btn alt" type="button" id="scnext">Câu khác</button></div>
+<div id="scres" role="status"></div>
+<p class="note2">Cách chấm: trình duyệt nhận dạng giọng anh thành chữ, rồi trang so từng từ với câu mẫu. Điểm = tỉ lệ từ máy nghe đúng, nhân với độ chắc chắn của máy. Máy không đo từng âm như giáo viên, nhưng từ bị nghe nhầm (sheep thành ship, think thành sink) thường chỉ đúng chỗ phát âm chưa chuẩn. Âm thanh được gửi tới máy chủ của hãng trình duyệt (Google trên Chrome, Apple trên Safari) để nhận dạng. Chạy trên Chrome, Edge, Safari; không chạy trên Firefox và trong ứng dụng Claude trên máy tính.</p></div>
+<div class="grid"><div class="box"><h2>Điểm 7 ngày</h2><div class="days" id="scdays"></div></div><div class="box"><h2>Từ cần luyện lại</h2><div id="scweak"></div></div></div>
 </section>
 <section id="ipa"><h2>Bảng IPA: 44 âm</h2><p>Bấm một ô để nghe từ ví dụ. Âm được gạch chân trong từ. Học theo hàng: so sánh từng cặp ngắn và dài, vô thanh và hữu thanh.</p><div id="ipat"></div></section>
 <section id="quy-tac"><h2>Quy tắc cần nhớ</h2><div id="qt"></div><p class="src">Tổng hợp và diễn đạt lại từ: <a href="https://prepedu.com/vi/blog/quy-tac-phat-am-tieng-anh">Prep, Quy tắc phát âm tiếng Anh</a> · <a href="https://ece.edu.vn/bang-phien-am-ipa/">ECE, Bảng phiên âm IPA</a> · <a href="https://zim.vn/thuc-hanh-phat-am-tap-trung-vao-do-chinh-xac-bc6b">ZIM, Thực hành phát âm tập trung vào độ chính xác</a>.</p></section>
@@ -168,7 +181,7 @@ const shuffle=()=>{const left=items.filter(x=>!x.s&&!S.mastered[x.k]),pool=left.
 const today=()=>{const ws=pick.map(k=>byK[k]);$('today').innerHTML=`<div class="words">${ws.filter(x=>!x.s).map(cell).join('')}</div><div class="sent">${ws.filter(x=>x.s).map(cell).join('')}</div>`};
 const streak=()=>{let n=0,d=new Date();if(!S.days[ymd(d)])d.setDate(d.getDate()-1);while(S.days[ymd(d)]){n++;d.setDate(d.getDate()-1)}return n};
 const dash=()=>{const tot=items.length,ok=items.filter(x=>S.mastered[x.k]).length,td=S.days[ymd(new Date())]||0;
-$('stats').innerHTML=[[streak(),'ngày học liên tiếp'],[ok+'/'+tot,'từ và câu đã thuộc'],[td,'lượt nghe hôm nay'],[Math.round(ok/tot*100)+'%','hoàn thành khóa']].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('');
+$('stats').innerHTML=[[streak(),'ngày học liên tiếp'],[ok+'/'+tot,'từ và câu đã thuộc'],[td,'lượt nghe hôm nay'],[Math.round(ok/tot*100)+'%','hoàn thành khóa'],[(()=>{const a=(S.score||[]).slice(-20);return a.length?Math.round(a.reduce((s,x)=>s+x.s,0)/a.length):'–'})(),'điểm phát âm (20 lần gần nhất)']].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('');
 $('prog').innerHTML=L.map(l=>{const its=items.filter(x=>x.l===l.id),o=its.filter(x=>S.mastered[x.k]).length,p=Math.round(o/its.length*100);return `<div class="row"><a href="#${l.id}">${l.t}</a><div class="bar"><i style="width:${p}%"></i></div><span>${o}/${its.length}</span></div>`}).join('');
 const ds=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push([d,S.days[ymd(d)]||0])}const mx=Math.max(5,...ds.map(x=>x[1]));
 $('days').innerHTML=ds.map(([d,v],i)=>`<div class="day${i==6?' t':''}"><span>${v||''}</span><i style="height:${v/mx*90}%"></i><span>${i==6?'Nay':['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]}</span></div>`).join('')};
@@ -298,6 +311,62 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-g],#gs,#gx
 if(t.dataset.g)gstart(t.dataset.g);else if(t.id=='gs')speak(g.q.say,null);else if(t.id=='gx'){$('gb').hidden=true;g=null;$('tro-choi').scrollIntoView({block:'start'})}else if(t.id=='gnext')gnext();else gans(t.dataset.v)});
 document.addEventListener('submit',e=>{if(e.target.id!='gf')return;e.preventDefault();const v=$('gin').value;if(v.trim()){gans(v);$('gin').disabled=true}});
 glist();stg();
+// scoring
+{
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+S.score=S.score||[];
+const norm=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').trim().split(/\s+/).filter(Boolean);
+const TG=items.map(x=>x.t);const sel2=$('sct');
+sel2.innerHTML=L.map(l=>`<optgroup label="${l.t}">${items.filter(x=>x.l===l.id).map(x=>`<option value="${esc(x.t)}">${esc(x.t)}</option>`).join('')}</optgroup>`).join('')+'<option value="__">Tự nhập câu…</option>';
+const tgt=()=>sel2.value==='__'?$('scc').value.trim():sel2.value;
+const showT=()=>{$('scc').hidden=sel2.value!=='__';$('sctxt').textContent=tgt()||'…';$('scres').innerHTML=''};
+sel2.addEventListener('change',showT);$('scc').addEventListener('input',()=>$('sctxt').textContent=$('scc').value);
+$('scnext').addEventListener('click',()=>{const o=[...sel2.options].filter(o=>o.value!=='__'&&o.value!==sel2.value);sel2.value=rnd(o).value;showT()});
+$('scplay').addEventListener('click',()=>{const t=tgt();if(t)speak(t,null)});
+const CONF=[...PAIRS,...VP.map(r=>[r[0],r[1]]),...FS.flatMap(r=>[[r[0],r[1]],[r[1],r[2]],[r[0],r[2]]])];
+const tipFor=(w,h)=>{if(!h)return 'Máy không nghe ra từ này: đọc rõ và to hơn, đừng nuốt âm.';
+if(h===w.replace(/(e?s|e?d)$/,'')||h+'s'===w||h+'es'===w||h+'d'===w||h+'ed'===w)return 'Thiếu âm cuối. Đọc rõ đuôi '+(/s$/.test(w)?'-s':'-ed')+' (xem bài Âm cuối).';
+if(/^th/.test(w)&&!/^th/.test(h))return 'Âm th: đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi, đừng đọc thành t, d hay s.';
+if(/^sh/.test(w)&&/^s[^h]/.test(h))return 'Âm sh /ʃ/: chu môi tròn, "suỵt", không đọc thành s.';
+if(/^s[^h]/.test(w)&&/^sh/.test(h))return 'Âm s: môi dẹt như cười, không chu môi.';
+if(/^ch/.test(w)&&/^sh/.test(h))return 'Âm ch /tʃ/: bật mạnh đầu lưỡi, không đọc thành sh.';
+if(/^r/.test(w)&&/^l/.test(h)||/^l/.test(w)&&/^r/.test(h))return 'Phân biệt r (cong lưỡi, không chạm vòm) và l (đầu lưỡi chạm lợi trên).';
+if(/^v/.test(w)&&/^[fbw]/.test(h))return 'Âm v: răng trên chạm môi dưới và rung cổ.';
+const v=VP.find(r=>(r[0]===w&&r[1]===h)||(r[1]===w&&r[0]===h));if(v){const i=v[0]===w?2:3;return 'Nguyên âm /'+v[i]+'/: máy nghe thành '+h+' /'+v[i===2?3:2]+'/. '+((IPAI.find(x=>x[0]===v[i])||[])[3]||'')}
+const f=FS.find(r=>r.includes(w)&&r.includes(h));if(f)return 'Âm cuối chưa rõ: '+w+' bị nghe thành '+h+'.';
+if(CONF.some(c=>c.includes(w)&&c.includes(h)))return 'Hai từ này chỉ khác một âm, nghe mẫu và tập chậm lại.';
+return 'Máy nghe thành "'+h+'". Nghe mẫu rồi đọc chậm từng âm tiết.'};
+const align=(a,b)=>{const n=a.length,m=b.length,D=[...Array(n+1)].map((_,i)=>[...Array(m+1)].map((_,j)=>i?j?0:i:j));
+for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+const r=[];let i=n,j=m;while(i>0){if(j>0&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){r.unshift([a[i-1],b[j-1]]);i--;j--}else if(D[i][j]===D[i-1][j]+1){r.unshift([a[i-1],null]);i--}else j--}return r};
+const grade=(t,alts)=>{const tw=norm(t);let best=null;
+alts.forEach((al,k)=>{const al2=align(tw,norm(al.t)),ok=al2.filter(x=>x[0]===x[1]).length;const sc=ok/tw.length*(k?0.85:1);if(!best||sc>best.sc)best={sc,al:al2,t:al.t,c:al.c,k}});
+const conf=best.c>0?best.c:null;const score=Math.round(100*best.sc*(conf!=null?(0.75+0.25*conf):0.95));return{...best,score,conf}};
+const render=(t,r)=>{const bad=r.al.filter(x=>x[0]!==x[1]);
+$('scres').innerHTML=`<div class="scr"><p><span class="big">${r.score}</span> / 100 · ${r.score>=90?'Rất chuẩn!':r.score>=75?'Khá tốt, sửa thêm chút nữa.':r.score>=50?'Đạt một nửa, xem các từ đỏ.':'Cần luyện lại, nghe mẫu rồi đọc chậm.'}</p>
+<div class="scw">${(()=>{const o=t.split(/\s+/).filter(w=>norm(w).length);return r.al.map((x,i)=>`<span class="${x[0]===x[1]?'y':'n'}">${esc(o.length===r.al.length?o[i]:x[0])}</span>`).join('')})()}</div>
+<p>Máy nghe được: <b>${esc(r.t)}</b>${r.conf!=null?' · độ chắc chắn '+Math.round(r.conf*100)+'%':''}</p>
+${bad.length?`<ul>${bad.map(x=>`<li><b>${esc(x[0])}</b>: ${esc(tipFor(x[0],x[1]))}</li>`).join('')}</ul>`:''}</div>`};
+let rec=null;
+$('scmic').addEventListener('click',()=>{const b=$('scmic'),t=tgt();if(!t)return;
+if(rec){rec.stop();return}
+if(!SR){$('scres').innerHTML='<p>Trình duyệt này chưa nhận dạng giọng nói được. Anh mở trang bằng Chrome, Edge hoặc Safari nhé.</p>';return}
+rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=5;rec.continuous=false;
+let got=false;
+rec.onresult=e=>{got=true;const res=[...e.results].map(x=>[...x]);const alts=res[0].map((a,i)=>({t:res.map(r=>(r[i]||r[0]).transcript).join(' '),c:res.reduce((s,r)=>s+((r[i]||r[0]).confidence||0),0)/res.length}));
+const r=grade(t,alts);render(t,r);const d=ymd(new Date());S.days[d]=(S.days[d]||0)+1;
+S.score.push({d,t,s:r.score,bad:r.al.filter(x=>x[0]!==x[1]).map(x=>x[0])});if(S.score.length>200)S.score=S.score.slice(-200);touch();dash();scdash()};
+rec.onerror=e=>{$('scres').innerHTML=`<p>${e.error==='not-allowed'||e.error==='service-not-allowed'?'Micro hoặc nhận dạng giọng nói chưa được cho phép. Anh bấm Cho phép khi trình duyệt hỏi. Trong ứng dụng Claude trên máy tính, phần này không chạy được; anh mở trang trong trình duyệt.':e.error==='no-speech'?'Chưa nghe thấy gì. Anh bấm lại rồi đọc to, rõ hơn.':e.error==='audio-capture'?'Không tìm thấy micro.':'Có lỗi nhận dạng ('+esc(e.error)+'). Anh thử lại nhé.'}</p>`};
+rec.onend=()=>{rec=null;b.textContent='🎙 Đọc và chấm';if(!got&&!$('scres').innerHTML)$('scres').innerHTML='<p>Chưa nghe thấy gì. Anh bấm lại rồi đọc nhé.</p>'};
+$('scres').innerHTML='<p>Đang nghe… anh đọc câu trên rồi dừng lại một chút.</p>';b.textContent='⏹ Dừng';
+try{rec.start()}catch(e){rec=null;b.textContent='🎙 Đọc và chấm'}});
+const scdash=()=>{const ds=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=ymd(d),a=S.score.filter(x=>x.d===k);ds.push([d,a.length?Math.round(a.reduce((s,x)=>s+x.s,0)/a.length):0])}
+$('scdays').innerHTML=ds.map(([d,v],i)=>`<div class="day${i==6?' t':''}"><span>${v||''}</span><i style="height:${v*.9}%"></i><span>${i==6?'Nay':['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]}</span></div>`).join('');
+const c={};S.score.slice(-60).forEach(x=>(x.bad||[]).forEach(w=>c[w]=(c[w]||0)+1));const ws=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,12);
+$('scweak').innerHTML=ws.length?`<div class="wk">${ws.map(([w,n])=>`<button type="button" data-sw="${esc(w)}">${esc(w)} · ${n}</button>`).join('')}</div><p class="note2">Bấm một từ để chấm lại từ đó.</p>`:'<p class="note2">Chưa có. Đọc vài câu ở trên, từ nào máy nghe sai sẽ hiện ở đây.</p>'};
+$('scweak').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b)return;const w=b.dataset.sw,o=[...sel2.options].find(o=>o.value.toLowerCase()===w);if(o)sel2.value=o.value;else{sel2.value='__';$('scc').value=w}showT();$('cham-diem').scrollIntoView({block:'start'})});
+showT();scdash();
+}
 // save into the page
 $('save').addEventListener('click',async()=>{if(!art)return;const b=$('save');b.disabled=true;b.textContent='Đang lưu…';
 try{let src='';try{const r=await fetch('index.html');if(r.ok)src=await r.text()}catch(e){}
