@@ -109,6 +109,14 @@
     } catch (e) {} finally { flushing = false; }
   }
 
+  /** Xoá dữ liệu trên máy này: của một con (có childId), hoặc của cả tài khoản (không truyền gì). */
+  function wipe(childId) {
+    const ids = childId ? [childId] : ((session() || {}).children || []).map(c => c.id);
+    Object.keys(localStorage).filter(k => ids.some(id => k.endsWith(':' + id))).forEach(LS.del);
+    LS.set('hcc-logq', LS.get('hcc-logq', []).filter(l => !ids.includes(l.childId)));
+    if (!childId) ['hcc-session', 'hcc-child', 'hcc-logq'].forEach(LS.del);
+  }
+
   /* ---- thanh nhỏ ở đầu trang môn học: đang học là ai ---- */
   function badge() {
     const c = child();
@@ -117,6 +125,6 @@
   }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  window.HCC = { API, api, LS, session, child, key, saved, sync, pullAll, log, flushLogs, badge, esc, SUBJECT_KEYS };
+  window.HCC = { API, api, LS, session, child, key, saved, sync, pullAll, log, flushLogs, wipe, badge, esc, SUBJECT_KEYS };
   if (API && session()) setTimeout(flushLogs, 1500);
 })();

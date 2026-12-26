@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teacher phát âm</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../common/app/ta-192.png">
+<link rel="apple-touch-icon" href="../common/app/ta-180.png">
+<meta name="apple-mobile-web-app-title" content="Tiếng Anh">
+<meta name="theme-color" content="#0f7a6c">
+<script src="../common/app.js"></script>
 <meta name="claude:search" content="Dashboard học phát âm tiếng Anh cho người Việt: chuỗi ngày học, số từ đã thuộc, tiến độ từng bài, biểu đồ lượt luyện 7 ngày và bộ luyện hôm nay, chấm điểm phát âm bằng micro (nhận dạng giọng nói, tô đỏ từ đọc sai và gợi ý sửa), lộ trình học phát âm chuẩn 6 giai đoạn, bảng IPA 44 âm bấm nghe được, quy tắc trọng âm, nối âm, ngữ điệu, ghi âm so sánh, cùng 14 trò chơi xếp theo 6 giai đoạn (ký hiệu IPA, đọc phiên âm, vô thanh hữu thanh, nguyên âm ngắn dài, âm cuối, quy tắc trọng âm, nối âm, ngắt nhịp, ngữ điệu...) và bài kiểm tra cuối mỗi giai đoạn. Bấm từ hoặc câu để nghe đọc mẫu, đánh dấu từ đã thuộc. Gồm âm cuối, trọng âm, nối âm, âm th, âm sh/ch. Có lối vào mục luyện tập bài Scots cho con.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -154,6 +160,7 @@ footer{margin:40px 0 80px;color:var(--mute);font-size:14px}
 <div class="vgrid" id="vgrid"></div>
 <p class="src">Danh sách chủ đề tham khảo bài <a href="https://zim.vn/1000-tu-vung-tieng-anh-theo-chu-de">1000 từ vựng tiếng Anh theo chủ đề của ZIM</a>. Từ, phiên âm Anh-Mỹ và câu ví dụ do Teacher tự soạn.</p></section>
 <div id="m"></div>
+<section id="caiapp" class="box" data-ten="Tiếng Anh" hidden></section>
 </main>
 <footer class="w">Tiến độ tự lưu trên trình duyệt của máy này. Giọng đọc lấy từ máy, giọng "Google US English" hoặc "Samantha" thường rõ nhất.<br>Hình minh họa: Fluent Emoji 3D của Microsoft (giấy phép MIT).</footer>
 <button class="btn" id="save" type="button" hidden>Lưu tiến độ</button>

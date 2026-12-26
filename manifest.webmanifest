@@ -1,0 +1,17 @@
+{
+  "id": "/hoc-cung-con/",
+  "name": "Học cùng Con",
+  "short_name": "Học cùng Con",
+  "description": "Luyện tập Toán, Tiếng Việt, Âm nhạc lớp 2 cùng con.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8e1",
+  "theme_color": "#ffcf33",
+  "icons": [
+    { "src": "common/app/hcc-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "common/app/hcc-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "common/app/hcc-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
